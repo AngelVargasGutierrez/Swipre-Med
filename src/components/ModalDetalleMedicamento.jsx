@@ -25,15 +25,18 @@ export default function ModalDetalleMedicamento({ medicamento, onClose }) {
   // Formateo de fechas
   const formatFecha = (fechaStr) => {
     if (!fechaStr) return 'N/A';
-    try {
-      return new Date(fechaStr).toLocaleDateString('es-ES', {
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit'
-      });
-    } catch {
-      return fechaStr;
-    }
+    // Si ya viene formateado desde el backend (DD/MM/YYYY), lo devolvemos tal cual
+    if (fechaStr.includes('/')) return fechaStr;
+    
+    // Fallback por si viene en ISO
+    const d = new Date(fechaStr);
+    if (isNaN(d.getTime())) return fechaStr;
+
+    return d.toLocaleDateString('es-ES', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    });
   };
 
   return (

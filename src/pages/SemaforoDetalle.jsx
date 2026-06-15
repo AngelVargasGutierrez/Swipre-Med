@@ -4,6 +4,17 @@ import { ArrowLeft, Box, AlertTriangle, Calendar, Search } from 'lucide-react';
 import { api } from '../services/api';
 import Loader from '../components/Loader';
 
+function parseDateFromDDMMYYYY(fechaStr) {
+  if (!fechaStr) return new Date(NaN);
+  if (fechaStr.includes('/')) {
+    const parts = fechaStr.split('/');
+    if (parts.length === 3) {
+      return new Date(`${parts[2]}-${parts[1]}-${parts[0]}T00:00:00`);
+    }
+  }
+  return new Date(fechaStr);
+}
+
 export default function SemaforoDetalle({ tipo }) {
   const navigate = useNavigate();
   const onBack = () => navigate(-1);
@@ -24,7 +35,7 @@ export default function SemaforoDetalle({ tipo }) {
         limite.setDate(hoy.getDate() + 30);
         filtrados = data.filter(m => {
           if (!m.vencimiento) return false;
-          const v = new Date(m.vencimiento);
+          const v = parseDateFromDDMMYYYY(m.vencimiento);
           return v <= limite;
         });
       }
@@ -108,7 +119,7 @@ export default function SemaforoDetalle({ tipo }) {
                   estadoClase = isCritico ? 'status-critical' : isBajo ? 'status-warning' : 'status-normal';
                   estadoTexto = isCritico ? 'Crítico' : isBajo ? 'Bajo' : 'Normal';
                 } else {
-                  const v = new Date(m.vencimiento);
+                  const v = parseDateFromDDMMYYYY(m.vencimiento);
                   const hoy = new Date();
                   if (v < hoy) {
                     estadoClase = 'status-critical';
@@ -134,7 +145,7 @@ export default function SemaforoDetalle({ tipo }) {
                       <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Min: {stockMin}</div>
                     </td>
                     <td>
-                      {m.vencimiento ? new Date(m.vencimiento).toLocaleDateString() : '-'}
+                      {m.vencimiento ? (m.vencimiento.includes('/') ? m.vencimiento : new Date(m.vencimiento).toLocaleDateString()) : '-'}
                     </td>
                     <td>
                       <span className={`status-badge ${estadoClase}`}>

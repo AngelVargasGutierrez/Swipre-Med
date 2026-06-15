@@ -728,7 +728,7 @@ export default function Medicamentos({ onNuevo }) {
                       <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Min: {stockMin}</div>
                     </td>
                     <td>
-                      {m.vencimiento ? new Date(m.vencimiento).toLocaleDateString() : '-'}
+                      {m.vencimiento ? (m.vencimiento.includes('/') ? m.vencimiento : new Date(m.vencimiento).toLocaleDateString()) : '-'}
                     </td>
                     <td>
                       <span className={`status-badge ${estadoClase}`}>
