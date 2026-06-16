@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   Plus,
   Search,
@@ -101,6 +102,7 @@ function etiquetaMotor(motor) {
 }
 
 export default function Medicamentos({ onNuevo }) {
+  const navigate = useNavigate();
   const { user } = useAuth();
   const puedeEditar = ['admin', 'almacen', 'logistica'].includes(user?.role);
   
