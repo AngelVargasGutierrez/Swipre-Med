@@ -1,6 +1,6 @@
 @startuml Robustez_CU014_Negocio_MOPGIMED
 
-left to right direction
+top to bottom direction
 
 title "Diagrama de Robustez — CU014 (Lenguaje Natural)\nGenerar Reporte General de Medicamentos · MOPGIMED"
 
@@ -39,18 +39,35 @@ skinparam entity {
   FontColor          #064E3B
 }
 
+skinparam package {
+  BorderColor        #CBD5E1
+  BackgroundColor    #F8FAFC
+  FontStyle          Bold
+  FontSize           11
+  FontColor          #334155
+}
+
 actor "Jefatura de Farmacia" as ACTOR
 
-boundary "Módulo de Reportes" as B1
-boundary "Pestaña Reporte General" as B2
-boundary "Filtros de Tiempo" as B3
-boundary "Archivo Excel" as B4
+package "Entidad — Información guardada en el sistema" as PKG_E {
+  entity "Base de Datos Inventario\n────────────────\nRegistros y valores del\nstock general" as E1
+}
 
-control "Consultar Inventario General" as C1
-control "Procesar Indicadores de Valorización" as C2
-control "Generar Documento Descargable" as C3
+package "Frontera — Pantallas que ve el personal" as PKG_B {
+  boundary "Módulo de Reportes\n──────────────\nVista inicial" as B1
+  boundary "Pestaña Reporte General\n──────────────\nTabla y Resumen" as B2
+  boundary "Filtros de Tiempo\n──────────────\nSelectores de fecha" as B3
+  boundary "Archivo Excel\n──────────────\nReporte descargado" as B4
+}
 
-entity "Base de Datos Inventario" as E1
+package "Control — Procesos que ejecuta el sistema" as PKG_C {
+  control "Consultar Inventario General\n──────────────\nObtiene la lista" as C1
+  control "Procesar Indicadores de Valorización\n──────────────\nCalcula totales" as C2
+  control "Generar Documento Descargable\n──────────────\nPrepara el Excel" as C3
+}
+
+PKG_E -[hidden]down-> PKG_B
+PKG_B -[hidden]right-> PKG_C
 
 ACTOR --> B1 : 1. Ingresa al módulo
 B1 --> C1 : 2. Solicita listado de medicamentos

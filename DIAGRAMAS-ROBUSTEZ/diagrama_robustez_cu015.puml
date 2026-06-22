@@ -1,8 +1,8 @@
 @startuml Robustez_CU015_Negocio_MOPGIMED
 
-left to right direction
+top to bottom direction
 
-title "Diagrama de Robustez — CU015 (Lenguaje Natural)\nGenerar Reporte de Ingresos y Salidas · MOPGIMED"
+title "Diagrama de Robustez — CU015 (Lenguaje Natural)\nGenerar Reporte de Medicamentos por Vencer · MOPGIMED"
 
 skinparam {
   backgroundColor    #FFFFFF
@@ -39,30 +39,47 @@ skinparam entity {
   FontColor          #064E3B
 }
 
+skinparam package {
+  BorderColor        #CBD5E1
+  BackgroundColor    #F8FAFC
+  FontStyle          Bold
+  FontSize           11
+  FontColor          #334155
+}
+
 actor "Jefatura de Farmacia" as ACTOR
 
-boundary "Módulo de Reportes" as B1
-boundary "Pestaña Ingresos y Salidas" as B2
-boundary "Archivo Excel" as B3
+package "Entidad — Información guardada en el sistema" as PKG_E {
+  entity "Base de Datos Inventario\n────────────────\nFechas de expiración de lotes" as E1
+}
 
-control "Seleccionar Tipo de Reporte" as C1
-control "Consultar Historial de Movimientos" as C2
-control "Generar Documento Descargable" as C3
+package "Frontera — Pantallas que ve el personal" as PKG_B {
+  boundary "Módulo de Reportes\n──────────────\nVista inicial" as B1
+  boundary "Pestaña 'Por Vencer'\n──────────────\nTabla y Estados" as B2
+  boundary "Archivo Excel\n──────────────\nReporte descargado" as B3
+}
 
-entity "Registros de Inventario" as E1
+package "Control — Procesos que ejecuta el sistema" as PKG_C {
+  control "Seleccionar Tipo de Reporte\n──────────────\nCambia la vista" as C1
+  control "Consultar Próximos Vencimientos\n──────────────\nFiltra los lotes" as C2
+  control "Generar Documento Descargable\n──────────────\nPrepara el Excel" as C3
+}
+
+PKG_E -[hidden]down-> PKG_B
+PKG_B -[hidden]right-> PKG_C
 
 ACTOR --> B1 : 1. Ingresa al módulo
-B1 --> C2 : 2. Solicita datos iniciales
-C2 --> E1 : 3. Busca historial
-E1 --> C2 : 4. Retorna historial
-C2 --> B1 : 5. Muestra opciones listas
+B1 --> C2 : 2. Solicita lotes próximos a vencer
+C2 --> E1 : 3. Busca inventario con expiración <= 90 días
+E1 --> C2 : 4. Retorna resultados calculados
+C2 --> B1 : 5. Retiene la información en la vista base
 
-ACTOR --> B1 : 6. Elige "Ingresos y Salidas"
+ACTOR --> B1 : 6. Elige "Por Vencer"
 B1 --> C1 : 7. Cambia vista
-C1 --> B2 : 8. Despliega tabla de registros
+C1 --> B2 : 8. Despliega listado clasificado (Crítico/Alerta/Óptimo)
 
 ACTOR --> B2 : 9. Clic en "Exportar a Excel"
-B2 --> C3 : 10. Procesa datos mostrados
+B2 --> C3 : 10. Procesa el listado de riesgos
 C3 --> B3 : 11. Crea archivo Excel
 B3 --> ACTOR : 12. Descarga el archivo
 

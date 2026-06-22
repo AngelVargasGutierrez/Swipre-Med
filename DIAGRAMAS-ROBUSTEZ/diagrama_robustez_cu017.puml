@@ -1,6 +1,6 @@
 @startuml Robustez_CU017_Negocio_MOPGIMED
 
-left to right direction
+top to bottom direction
 
 title "Diagrama de Robustez — CU017 (Lenguaje Natural)\nVisualizar Dashboard Analítico (Operativo + Inteligente ML) · MOPGIMED"
 
@@ -39,17 +39,34 @@ skinparam entity {
   FontColor          #064E3B
 }
 
+skinparam package {
+  BorderColor        #CBD5E1
+  BackgroundColor    #F8FAFC
+  FontStyle          Bold
+  FontSize           11
+  FontColor          #334155
+}
+
 actor "Jefatura de Farmacia" as ACTOR
 
-boundary "Menú Lateral" as B1
-boundary "Interfaz Dashboard Operativo" as B2
-boundary "Interfaz Analytics Inteligente" as B3
+package "Entidad — Información guardada en el sistema" as PKG_E {
+  entity "Base de Datos de Inventario\n────────────────\nStock y alertas" as E1
+  entity "Motor de Machine Learning\n────────────────\nModelo predictivo" as E2
+}
 
-control "Consolidar Métricas en Tiempo Real" as C1
-control "Procesar Algoritmos Predictivos (IA/ML)" as C2
+package "Frontera — Pantallas que ve el personal" as PKG_B {
+  boundary "Menú Lateral\n──────────────\nNavegación" as B1
+  boundary "Interfaz Dashboard Operativo\n──────────────\nMétricas actuales" as B2
+  boundary "Interfaz Analytics Inteligente\n──────────────\nProyecciones" as B3
+}
 
-entity "Base de Datos de Inventario" as E1
-entity "Motor de Machine Learning" as E2
+package "Control — Procesos que ejecuta el sistema" as PKG_C {
+  control "Consolidar Métricas en Tiempo Real\n──────────────\nCalcula KPI operativos" as C1
+  control "Procesar Algoritmos Predictivos (IA/ML)\n──────────────\nGenera predicciones" as C2
+}
+
+PKG_E -[hidden]down-> PKG_B
+PKG_B -[hidden]right-> PKG_C
 
 ACTOR --> B1 : 1. Selecciona opción
 B1 --> C1 : 2. Solicita métricas actuales (Dashboard)

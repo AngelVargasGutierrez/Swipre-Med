@@ -1,6 +1,6 @@
 @startuml Robustez_CU016_Negocio_MOPGIMED
 
-left to right direction
+top to bottom direction
 
 title "Diagrama de Robustez — CU016 (Lenguaje Natural)\nGenerar Reporte de Mayor Rotación · MOPGIMED"
 
@@ -39,17 +39,34 @@ skinparam entity {
   FontColor          #064E3B
 }
 
+skinparam package {
+  BorderColor        #CBD5E1
+  BackgroundColor    #F8FAFC
+  FontStyle          Bold
+  FontSize           11
+  FontColor          #334155
+}
+
 actor "Jefatura de Farmacia" as ACTOR
 
-boundary "Módulo de Reportes" as B1
-boundary "Pestaña Mayor Rotación" as B2
-boundary "Archivo Excel" as B3
+package "Entidad — Información guardada en el sistema" as PKG_E {
+  entity "Registros de Ventas / Inventario\n────────────────\nHistórico de dispensaciones" as E1
+}
 
-control "Seleccionar Tipo de Reporte" as C1
-control "Consultar Ranking de Dispensaciones" as C2
-control "Generar Documento Descargable" as C3
+package "Frontera — Pantallas que ve el personal" as PKG_B {
+  boundary "Módulo de Reportes\n──────────────\nVista inicial" as B1
+  boundary "Pestaña Mayor Rotación\n──────────────\nRanking" as B2
+  boundary "Archivo Excel\n──────────────\nReporte descargado" as B3
+}
 
-entity "Registros de Ventas / Inventario" as E1
+package "Control — Procesos que ejecuta el sistema" as PKG_C {
+  control "Seleccionar Tipo de Reporte\n──────────────\nCambia la vista" as C1
+  control "Consultar Ranking de Dispensaciones\n──────────────\nExtrae top ventas" as C2
+  control "Generar Documento Descargable\n──────────────\nPrepara el Excel" as C3
+}
+
+PKG_E -[hidden]down-> PKG_B
+PKG_B -[hidden]right-> PKG_C
 
 ACTOR --> B1 : 1. Ingresa al módulo
 B1 --> C2 : 2. Solicita métricas de rotación
