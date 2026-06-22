@@ -1,168 +1,165 @@
 import { useState, useEffect } from 'react';
-import {
-  AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid,
-  Tooltip, ResponsiveContainer, Legend,
-} from 'recharts';
-import { TrendingUp, TrendingDown } from 'lucide-react';
+import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, BarChart, Bar } from 'recharts';
+import { TrendingUp, AlertTriangle, Lightbulb, TrendingDown, ArrowUpRight, ArrowDownRight } from 'lucide-react';
 import { api } from '../services/api';
 import Loader from '../components/Loader';
 
 export default function Analytics() {
-  const [data,    setData]    = useState(null);
+  const [analytics, setAnalytics] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
-    api.getAnalytics().then(setData).finally(() => setLoading(false));
+    api.getAnalytics()
+      .then(res => setAnalytics(res))
+      .catch(() => setError(true))
+      .finally(() => setLoading(false));
   }, []);
 
   if (loading) return <Loader />;
-  if (!data)   return <p style={{ color:'#ef4444' }}>Error al cargar datos.</p>;
+  if (error || !analytics) {
+    return (
+      <div style={{ textAlign: 'center', marginTop: '100px' }}>
+        <h2 style={{ color: '#ef4444' }}>Error al cargar datos.</h2>
+        <p style={{ color: '#64748b' }}>Compruebe la conexión con el servidor analítico de Machine Learning.</p>
+      </div>
+    );
+  }
 
-  const { prediccionDemanda, comparativaMensual, tendencias, prediccionesCriticas } = data;
+  const { prediccionDemanda, comparativaMensual, tendencias, prediccionesCriticas } = analytics;
 
   return (
     <>
-      <h1 className="page-title">ANALÍTICAS</h1>
-      <p className="page-subtitle">Predicciones y análisis avanzado impulsado por IA</p>
+      <h1 className="page-title">🧠 Analytics Inteligente</h1>
+      <p className="page-subtitle">Insights predictivos y recomendaciones impulsadas por Machine Learning</p>
 
-      {/* ── Insight cards ────────────────────────────── */}
-      <div className="insight-grid">
-        <div className="insight-card purple">
-          <div className="insight-card-title">Insight del Día</div>
-          <div className="insight-card-desc">
-            Se detectó un aumento del 22% en la demanda de antiinflamatorios.
-            Se recomienda incrementar el stock en un 15%.
+      {/* ── Tarjetas de Insights ─────────────────────── */}
+      <div className="insight-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px', marginBottom: '24px' }}>
+        <div style={{ background: '#f3e8ff', borderRadius: '12px', padding: '16px', border: '1px solid #d8b4fe' }}>
+          <div style={{ color: '#7e22ce', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
+            <Lightbulb size={20} /> Insight del Día
+          </div>
+          <div style={{ color: '#6b21a8', fontSize: '14px', lineHeight: 1.5 }}>
+            Se detectó un aumento del 22% en la demanda de antiinflamatorios, posiblemente ligado al cambio de clima de la temporada.
           </div>
         </div>
-        <div className="insight-card blue">
-          <div className="insight-card-title">Tendencia General</div>
-          <div className="insight-card-desc">
-            El consumo general presenta una tendencia alcista del 8.5%
-            comparado con el trimestre anterior.
+
+        <div style={{ background: '#eff6ff', borderRadius: '12px', padding: '16px', border: '1px solid #bfdbfe' }}>
+          <div style={{ color: '#1d4ed8', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
+            <TrendingUp size={20} /> Tendencia General
+          </div>
+          <div style={{ color: '#1e40af', fontSize: '14px', lineHeight: 1.5 }}>
+            El consumo presenta una tendencia alcista del 8.5% respecto al trimestre anterior, lo cual requerirá un aumento en presupuesto.
+          </div>
+        </div>
+
+        <div style={{ background: '#fff7ed', borderRadius: '12px', padding: '16px', border: '1px solid #fed7aa' }}>
+          <div style={{ color: '#c2410c', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
+            <AlertTriangle size={20} /> Alerta Predictiva
+          </div>
+          <div style={{ color: '#9a3412', fontSize: '14px', lineHeight: 1.5 }}>
+            <strong>{prediccionesCriticas?.length || 3} medicamentos</strong> alcanzarán stock crítico en los próximos 30 días. Revisar tabla de recomendaciones abajo.
           </div>
         </div>
       </div>
 
-      {/* ── Charts row ───────────────────────────────── */}
-      <div className="charts-grid">
-        {/* Area chart – Predicción */}
+      {/* ── Gráficos de Inteligencia Artificial ──────── */}
+      <div className="charts-grid" style={{ marginBottom: '24px' }}>
         <div className="chart-card">
-          <div className="chart-title" style={{ display:'flex', alignItems:'center', gap:8 }}>
-            Predicción de Demanda (IA)
+          <div className="chart-title" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            Predicción de Demanda (IA) - Próximos Meses
           </div>
-          <ResponsiveContainer width="100%" height={220}>
+          <ResponsiveContainer width="100%" height={260}>
             <AreaChart data={prediccionDemanda}>
               <defs>
                 <linearGradient id="predGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%"   stopColor="#8b5cf6" stopOpacity={0.35} />
+                  <stop offset="0%" stopColor="#8b5cf6" stopOpacity={0.35} />
                   <stop offset="100%" stopColor="#8b5cf6" stopOpacity={0.03} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
-              <XAxis dataKey="mes" tick={{ fontSize:12 }} />
-              <YAxis tick={{ fontSize:11 }} domain={[0, 600]} />
+              <XAxis dataKey="mes" tick={{ fontSize: 12 }} />
+              <YAxis tick={{ fontSize: 11 }} domain={[0, 'dataMax + 100']} />
               <Tooltip />
               <Legend />
               <Area
                 type="monotone" dataKey="real" stroke="#b91c1c" strokeWidth={2.5}
-                fill="none" dot={{ r:5, fill:'#b91c1c' }}
-                name="real" connectNulls={false}
+                fill="none" dot={{ r: 5, fill: '#b91c1c' }}
+                name="Demanda Real" connectNulls={false}
               />
               <Area
                 type="monotone" dataKey="prediccion" stroke="#8b5cf6" strokeWidth={2.5}
-                fill="url(#predGrad)" dot={{ r:5, fill:'#8b5cf6' }}
-                name="prediccion" connectNulls={false} strokeDasharray="6 3"
+                fill="url(#predGrad)" dot={{ r: 5, fill: '#8b5cf6' }}
+                name="Predicción IA" connectNulls={false} strokeDasharray="6 3"
               />
             </AreaChart>
           </ResponsiveContainer>
         </div>
 
-        {/* Grouped bar – Comparativa */}
         <div className="chart-card">
-          <div className="chart-title" style={{ display:'flex', alignItems:'center', gap:8 }}>
-            Comparativa Mensual
-          </div>
-          <ResponsiveContainer width="100%" height={220}>
-            <BarChart data={comparativaMensual} barGap={3}>
+          <div className="chart-title">Comparativa Mensual (Ventas vs Compras)</div>
+          <ResponsiveContainer width="100%" height={260}>
+            <BarChart data={comparativaMensual} margin={{ top: 10, right: 0, left: -20, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
-              <XAxis dataKey="mes" tick={{ fontSize:11 }} />
-              <YAxis tick={{ fontSize:11 }} />
+              <XAxis dataKey="mes" tick={{ fontSize: 12 }} />
+              <YAxis tick={{ fontSize: 11 }} />
               <Tooltip />
               <Legend />
-              <Bar dataKey="ventas"  fill="#10b981" radius={[4,4,0,0]} name="ventas"  />
-              <Bar dataKey="compras" fill="#b91c1c" radius={[4,4,0,0]} name="compras" />
+              <Bar dataKey="ventas" fill="#10b981" name="Ventas" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="compras" fill="#ef4444" name="Compras" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
       </div>
 
-      {/* ── Tendencias + Predicciones ─────────────────── */}
-      <div className="bottom-grid" style={{ marginBottom:24 }}>
-        {/* Tendencias */}
+      {/* ── Recomendaciones de Compra ────────────────── */}
+      <div className="bottom-grid">
         <div className="chart-card">
-          <div className="chart-title" style={{ display:'flex', alignItems:'center', gap:8 }}>
-            Tendencias de Consumo
+          <div className="chart-title">Tendencias de Consumo</div>
+          <div className="table-container" style={{ marginTop: '16px' }}>
+            <table>
+              <thead>
+                <tr>
+                  <th>Categoría</th>
+                  <th>Variación Proyectada</th>
+                  <th>Tendencia</th>
+                </tr>
+              </thead>
+              <tbody>
+                {tendencias?.map((t, idx) => (
+                  <tr key={idx}>
+                    <td style={{ fontWeight: 600 }}>{t.categoria}</td>
+                    <td style={{ fontWeight: 700, color: t.positivo ? '#10b981' : '#ef4444' }}>
+                      {t.positivo ? '+' : ''}{t.cambio}%
+                    </td>
+                    <td>
+                      {t.positivo ? <ArrowUpRight color="#10b981" size={18} /> : <ArrowDownRight color="#ef4444" size={18} />}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-          {tendencias.map(t => (
-            <div key={t.categoria} className="tendency-row">
-              <span>{t.categoria}</span>
-              <div className={`tendency-change ${t.positivo ? 'pos' : 'neg'}`}>
-                <strong>{t.positivo ? '+' : ''}{t.cambio}%</strong>
-                {t.positivo ? <TrendingUp size={16} /> : <TrendingDown size={16} />}
-              </div>
-            </div>
-          ))}
         </div>
 
-        {/* Predicciones críticas */}
-        <div className="chart-card">
-          <div className="chart-title" style={{ display:'flex', alignItems:'center', gap:8 }}>
-            Predicciones Críticas
-          </div>
-          {prediccionesCriticas.map((p, i) => (
-            <div key={i} className={`pred-card ${p.prioridad === 'Alta' ? 'alta' : 'media'}`}>
-              <div className="pred-card-header">
-                <div className="pred-card-title">{p.nombre}</div>
-                <span className={`badge ${p.prioridad === 'Alta' ? 'red' : 'yellow'}`}>
-                  {p.prioridad}
-                </span>
+        <div className="chart-card" style={{ background: '#f8fafc' }}>
+          <div className="chart-title" style={{ marginBottom: '16px' }}>Predicciones Críticas (Quiebre de Stock)</div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            {prediccionesCriticas?.map((p, idx) => (
+              <div key={idx} style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '16px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+                  <div style={{ fontWeight: 700, fontSize: '15px' }}>{p.nombre}</div>
+                  <span className={`badge ${p.prioridad === 'Alta' ? 'red' : 'yellow'}`}>Prioridad {p.prioridad}</span>
+                </div>
+                <div style={{ fontSize: '13px', color: '#64748b', marginBottom: '12px' }}>
+                  <div>Stock Actual: <span style={{ fontWeight: 600, color: '#334155' }}>{p.stockActual} u.</span></div>
+                  <div>Quiebre estimado: <span style={{ fontWeight: 600, color: '#b91c1c' }}>{p.fechaPredicha}</span></div>
+                </div>
+                <button className="btn btn-primary" style={{ width: '100%', background: '#8b5cf6', borderColor: '#8b5cf6', display: 'flex', justifyContent: 'center', gap: '8px' }}>
+                  <Lightbulb size={16} /> Ordenar {p.ordenar} unidades
+                </button>
               </div>
-              <div className="pred-card-info">Stock actual: <strong>{p.stockActual} unidades</strong></div>
-              <div className="pred-card-info">Fecha predicha: {p.fechaPredicha}</div>
-              <button className="pred-order-btn">
-                Ordenar {p.ordenar} unidades
-              </button>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* ── Recomendaciones IA ────────────────────────── */}
-      <div className="chart-card" style={{ marginBottom:0 }}>
-        <div className="chart-title" style={{ display:'flex', alignItems:'center', gap:8 }}>
-          Recomendaciones IA
-        </div>
-        <div className="recommend-grid">
-          <div className="recommend-card purple">
-            <div style={{ fontSize:15, fontWeight:700, marginBottom:8 }}>Optimización de Stock</div>
-            <div style={{ fontSize:13, color:'#64748b', lineHeight:1.6 }}>
-              Reducir el pedido de Antibióticos en un 10% el próximo trimestre. La demanda ha caído un 8%
-              y el stock actual cubre 4 meses.
-            </div>
-          </div>
-          <div className="recommend-card blue">
-            <div style={{ fontSize:15, fontWeight:700, marginBottom:8 }}>Ahorro de Costos</div>
-            <div style={{ fontSize:13, color:'#64748b', lineHeight:1.6 }}>
-              Renegociar contrato con GastroLab podría reducir costos un 12%. Compra promedio mensual
-              supera S/ 3,200.
-            </div>
-          </div>
-          <div className="recommend-card green">
-            <div style={{ fontSize:15, fontWeight:700, marginBottom:8 }}>Patrón Detectado</div>
-            <div style={{ fontSize:13, color:'#64748b', lineHeight:1.6 }}>
-              La demanda de Antihistamínicos sube un 35% en marzo-abril. Preparar stock adicional
-              para el próximo año.
-            </div>
+            ))}
           </div>
         </div>
       </div>

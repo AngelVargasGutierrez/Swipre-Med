@@ -10,6 +10,7 @@ import SemaforoDetalle from './pages/SemaforoDetalle';
 
 import Reportes from './pages/Reportes';
 import Usuarios from './pages/Usuarios';
+import Analytics from './pages/Analytics';
 import Sidebar from './components/Sidebar';
 
 function AppContent() {
@@ -43,6 +44,7 @@ function AppContent() {
           <Route path="/medicamentos" element={<Medicamentos />} />
           <Route path="/medicamentos/nuevo" element={<NuevoMedicamento />} />
           <Route path="/inventario" element={<ControlInventario />} />
+          <Route path="/analytics" element={<Analytics />} />
           <Route path="/reportes" element={<Reportes />} />
           <Route path="/usuarios" element={<Usuarios />} />
           <Route path="*" element={<Navigate to={`/${user.menu[0]}`} replace />} />

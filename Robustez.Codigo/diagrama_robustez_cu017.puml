@@ -1,0 +1,92 @@
+@startuml Robustez_CU017_Codigo_MOPGIMED
+
+left to right direction
+
+title "Diagrama de Robustez — CU017 (fiel al código)\nVisualizar Dashboard Analítico (Operativo + Inteligente ML) · RF-017 · MOPGIMED"
+
+skinparam {
+  backgroundColor    #FFFFFF
+  shadowing          false
+  defaultFontName    Segoe UI
+  defaultFontSize    10
+  defaultFontColor   #1E293B
+  ArrowColor         #B91C1C
+  ArrowThickness     1.5
+  ArrowFontSize      9
+}
+
+skinparam actor {
+  BorderColor        #B91C1C
+  BackgroundColor    #FFF1F2
+  FontColor          #7F1D1D
+  FontStyle          Bold
+}
+
+skinparam boundary {
+  BorderColor        #1D4ED8
+  BackgroundColor    #EFF6FF
+  FontColor          #1E3A8A
+}
+
+skinparam control {
+  BorderColor        #B45309
+  BackgroundColor    #FFFBEB
+  FontColor          #78350F
+}
+
+skinparam entity {
+  BorderColor        #065F46
+  BackgroundColor    #ECFDF5
+  FontColor          #064E3B
+}
+
+skinparam package {
+  BorderColor        #CBD5E1
+  BackgroundColor    #F8FAFC
+  FontStyle          Bold
+}
+
+actor "Usuario\n(Jefatura / Logística)" as ACTOR
+
+package "Frontera  —  Sidebar.jsx" as PKG_SIDE {
+  boundary "B1 — Botón Menú\n'Dashboard'" as B1
+  boundary "B2 — Botón Menú\n'Analytics Inteligente'" as B2
+}
+
+package "Frontera  —  Dashboard.jsx / Analytics.jsx" as PKG_B {
+  boundary "B3 — Vista Dashboard\nOperativo" as B3
+  boundary "B4 — Vista Analytics\nPredictivo" as B4
+}
+
+package "Control  —  Frontend / API" as PKG_CF {
+  control "C1 — api.getDashboard()\nLlamada HTTP GET" as C1
+  control "C2 — api.getAnalytics()\nLlamada HTTP GET" as C2
+}
+
+package "Control  —  Backend" as PKG_CB {
+  control "C3 — reporteController\ngetDashboard()" as C3
+  control "C4 — Microservicio IA\ngetAnalytics()" as C4
+}
+
+package "Entidad  —  Datos" as PKG_E {
+  entity "E1 — state: data\n(Stock, Alertas)" as E1
+  entity "E2 — state: analytics\n(Predicciones IA)" as E2
+}
+
+ACTOR --> B1 : 1. Clic en 'Dashboard'
+B1 --> B3 : 2. Renderiza Dashboard.jsx
+B3 --> C1 : 3. useEffect()
+C1 --> C3 : 4. GET /api/dashboard
+C3 --> E1 : 5. Retorna JSON operativo
+C3 --> C1 : 6. Responde 200 OK
+C1 --> B3 : 7. Actualiza Gráficos Recharts (Operativos)
+
+ACTOR --> B2 : 8. Clic en 'Analytics'
+B2 --> B4 : 9. Renderiza Analytics.jsx
+B4 --> C2 : 10. useEffect()
+C2 --> C4 : 11. GET /api/analytics
+C4 --> E2 : 12. Retorna JSON Insights y Predicción
+C4 --> C2 : 13. Responde 200 OK
+C2 --> B4 : 14. Dibuja AreaChart y Tarjetas IA
+
+@enduml

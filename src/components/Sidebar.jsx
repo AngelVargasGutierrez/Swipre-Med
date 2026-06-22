@@ -9,6 +9,7 @@ const ALL_ITEMS = [
   { key:'dashboard',      label:'Dashboard',          icon:LayoutDashboard },
   { key:'medicamentos',   label:'Medicamentos',        icon:Pill            },
   { key:'inventario',     label:'Control Inventario',  icon:ClipboardList   },
+  { key:'analytics',      label:'Analytics Inteligente', icon:BarChart2     },
 
   { key:'reportes',       label:'Reportes',            icon:FileText        },
   { key:'usuarios',       label:'Usuarios',            icon:Users           },

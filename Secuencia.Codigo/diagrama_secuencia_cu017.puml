@@ -1,0 +1,73 @@
+@startuml Secuencia_CU017_Codigo_MOPGIMED
+
+title "Diagrama de Secuencia — CU017 (fiel al código)\nVisualizar Dashboard Analítico (Operativo + Inteligente ML) · RF-017 · MOPGIMED"
+
+skinparam {
+  backgroundColor    #FFFFFF
+  shadowing          false
+  defaultFontName    Segoe UI
+  defaultFontSize    11
+  defaultFontColor   #1E293B
+  ParticipantPadding 20
+  BoxPadding         10
+  ArrowColor         #B91C1C
+  ArrowThickness     1.5
+}
+
+skinparam actor {
+  BorderColor        #B91C1C
+  BackgroundColor    #FFF1F2
+  FontColor          #7F1D1D
+}
+
+skinparam participant {
+  BorderColor        #1D4ED8
+  BackgroundColor    #EFF6FF
+  FontColor          #1E3A8A
+  FontStyle          Bold
+}
+
+actor "Usuario" as ACTOR
+participant "Sidebar.jsx" as SIDE
+participant "Dashboard.jsx" as DASH
+participant "Analytics.jsx" as ANA
+participant "api.js" as API
+participant "Backend / IA" as BACK
+
+autonumber
+
+ACTOR -> SIDE : Clic en 'Dashboard'
+activate SIDE
+SIDE -> DASH : Navega a /dashboard
+deactivate SIDE
+activate DASH
+DASH -> API : getDashboard()
+activate API
+API -> BACK : GET /api/dashboard
+activate BACK
+BACK --> API : JSON (Stock, Alertas, Movimientos)
+deactivate BACK
+API --> DASH : Promise.resolve(data)
+deactivate API
+DASH -> DASH : setData(data)
+DASH --> ACTOR : Renderiza Gráficos Operativos y Semáforos
+deactivate DASH
+
+ACTOR -> SIDE : Clic en 'Analytics Inteligente'
+activate SIDE
+SIDE -> ANA : Navega a /analytics
+deactivate SIDE
+activate ANA
+ANA -> API : getAnalytics()
+activate API
+API -> BACK : GET /api/analytics
+activate BACK
+BACK --> API : JSON (Predicción IA, Tendencias, Insights)
+deactivate BACK
+API --> ANA : Promise.resolve(analytics)
+deactivate API
+ANA -> ANA : setAnalytics(analytics)
+ANA --> ACTOR : Renderiza AreaChart de Predicción y Recomendaciones
+deactivate ANA
+
+@enduml

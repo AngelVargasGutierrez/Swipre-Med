@@ -2,9 +2,9 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
-  PieChart, Pie, Cell, LineChart, Line, Legend, AreaChart, Area
+  PieChart, Pie, Cell, LineChart, Line, Legend
 } from 'recharts';
-import { Package, AlertTriangle, Calendar, DollarSign, Activity, Box, TrendingDown, Clock, Eye, X, TrendingUp } from 'lucide-react';
+import { Package, AlertTriangle, Calendar, DollarSign, Activity, Box, TrendingDown, Clock, Eye, X } from 'lucide-react';
 import { api } from '../services/api';
 import Loader from '../components/Loader';
 
@@ -25,16 +25,14 @@ const renderCustomLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, percent
 
 export default function Dashboard() {
   const [data, setData] = useState(null);
-  const [analytics, setAnalytics] = useState(null);
   const [loading, setLoading] = useState(true);
   const [showPopup, setShowPopup] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
-    Promise.all([api.getDashboard(), api.getAnalytics()])
-      .then(([resDash, resAna]) => {
+    api.getDashboard()
+      .then(resDash => {
         setData(resDash);
-        setAnalytics(resAna);
         const hasCriticalAlerts = resDash.alertas && resDash.alertas.length > 0;
         if (hasCriticalAlerts && !sessionStorage.getItem('popups_vistos_v3')) {
           setShowPopup(true);
@@ -44,7 +42,7 @@ export default function Dashboard() {
   }, []);
 
   if (loading) return <Loader />;
-  if (!data || !analytics) return <p style={{ color:'#ef4444' }}>Error al cargar datos.</p>;
+  if (!data) return <p style={{ color:'#ef4444' }}>Error al cargar datos.</p>;
 
   const { stats, stockPorCategoria, estadoStock, movimientosSemana, top5Valor, alertas } = data;
   
@@ -61,68 +59,8 @@ export default function Dashboard() {
 
   return (
     <>
-      <h1 className="page-title">Dashboard Predictivo</h1>
-      <p className="page-subtitle">Visión general y análisis inteligente del inventario</p>
-
-      {/* ── Recomendaciones IA ────────────────────────── */}
-      <div className="chart-card" style={{ marginBottom: 24 }}>
-        <div className="chart-title" style={{ display:'flex', alignItems:'center', gap:8 }}>
-          <TrendingUp size={20} color="#8b5cf6" />
-          Recomendaciones Estratégicas (IA)
-        </div>
-        <div className="recommend-grid">
-          <div className="recommend-card purple">
-            <div style={{ fontSize:15, fontWeight:700, marginBottom:8 }}>Optimización de Stock</div>
-            <div style={{ fontSize:13, color:'#64748b', lineHeight:1.6 }}>
-              Reducir el pedido de Antibióticos en un 10% el próximo trimestre. La demanda ha caído un 8%.
-            </div>
-          </div>
-          <div className="recommend-card blue">
-            <div style={{ fontSize:15, fontWeight:700, marginBottom:8 }}>Patrón Detectado</div>
-            <div style={{ fontSize:13, color:'#64748b', lineHeight:1.6 }}>
-              La demanda de Antihistamínicos sube un 35% en los próximos meses. Preparar stock adicional.
-            </div>
-          </div>
-          <div className="recommend-card green">
-            <div style={{ fontSize:15, fontWeight:700, marginBottom:8 }}>Ahorro de Costos</div>
-            <div style={{ fontSize:13, color:'#64748b', lineHeight:1.6 }}>
-              Consolidar pedidos de analgésicos reduciría costos de transporte en un 12%.
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* ── Predicción de Demanda ─────────────────────── */}
-      <div className="chart-card" style={{ marginBottom: 24 }}>
-        <div className="chart-title" style={{ display:'flex', alignItems:'center', gap:8 }}>
-          Predicción de Demanda General (Próximos 6 meses)
-        </div>
-        <ResponsiveContainer width="100%" height={260}>
-          <AreaChart data={analytics.prediccionDemanda}>
-            <defs>
-              <linearGradient id="predGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%"   stopColor="#8b5cf6" stopOpacity={0.35} />
-                <stop offset="100%" stopColor="#8b5cf6" stopOpacity={0.03} />
-              </linearGradient>
-            </defs>
-            <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
-            <XAxis dataKey="mes" tick={{ fontSize:12 }} />
-            <YAxis tick={{ fontSize:11 }} domain={[0, 600]} />
-            <Tooltip />
-            <Legend />
-            <Area
-              type="monotone" dataKey="real" stroke="#b91c1c" strokeWidth={2.5}
-              fill="none" dot={{ r:5, fill:'#b91c1c' }}
-              name="Demanda Real" connectNulls={false}
-            />
-            <Area
-              type="monotone" dataKey="prediccion" stroke="#8b5cf6" strokeWidth={2.5}
-              fill="url(#predGrad)" dot={{ r:5, fill:'#8b5cf6' }}
-              name="Predicción IA" connectNulls={false} strokeDasharray="6 3"
-            />
-          </AreaChart>
-        </ResponsiveContainer>
-      </div>
+      <h1 className="page-title">Dashboard Operativo</h1>
+      <p className="page-subtitle">Visión general del inventario y estado en tiempo real</p>
 
       {/* ── Stat cards ─────────────────────────────────────── */}
       <div className="stats-grid">
