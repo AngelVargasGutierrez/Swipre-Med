@@ -21,5 +21,22 @@ async function getResumen(req, res) {
     res.status(500).json({ error: err.message });
   }
 }
+async function getMovimientos(req, res) {
+  try {
+    // Generar datos simulados de movimientos
+    const movimientos = [
+      { id: 1, fecha: '2026-04-15 09:30', codigo: 'FARM-ANL001', medicamento: 'Paracetamol 500mg', tipo: 'Ingreso', cantidad: 500, usuario: 'Pedro Almacén', motivo: 'Compra Proveedor' },
+      { id: 2, fecha: '2026-04-15 10:15', codigo: 'FARM-ANT001', medicamento: 'Amoxicilina 500mg', tipo: 'Salida', cantidad: 20, usuario: 'María González', motivo: 'Dispensación Receta' },
+      { id: 3, fecha: '2026-04-14 14:20', codigo: 'FARM-CAR001', medicamento: 'Atorvastatina 20mg', tipo: 'Salida', cantidad: 5, usuario: 'Ana López', motivo: 'Dispensación Receta' },
+      { id: 4, fecha: '2026-04-14 16:45', codigo: 'FARM-GAS001', medicamento: 'Omeprazol 20mg', tipo: 'Ingreso', cantidad: 200, usuario: 'Pedro Almacén', motivo: 'Compra Proveedor' },
+      { id: 5, fecha: '2026-04-13 08:10', codigo: 'FARM-DIA001', medicamento: 'Metformina 500mg', tipo: 'Salida', cantidad: 30, usuario: 'María González', motivo: 'Dispensación Receta' },
+      { id: 6, fecha: '2026-04-13 11:30', codigo: 'FARM-RES001', medicamento: 'Salbutamol 100mcg', tipo: 'Salida', cantidad: 10, usuario: 'Ana López', motivo: 'Uso Clínico' },
+      { id: 7, fecha: '2026-04-12 09:00', codigo: 'FARM-ALL001', medicamento: 'Loratadina 10mg', tipo: 'Ingreso', cantidad: 150, usuario: 'Pedro Almacén', motivo: 'Compra Proveedor' }
+    ];
+    res.json(movimientos);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+}
 
-module.exports = { getResumen };
+module.exports = { getResumen, getMovimientos };

@@ -16,43 +16,66 @@ export default function Reportes() {
   const [fechaHasta, setFechaHasta] = useState('2026-04-15');
   const [resumen,    setResumen]    = useState(null);
   const [medicamentos, setMedicamentos] = useState([]);
+  const [movimientos, setMovimientos] = useState([]);
   const [loading,    setLoading]    = useState(true);
 
   useEffect(() => {
-    Promise.all([api.getReporteResumen(), api.getMedicamentos()])
-      .then(([res, meds]) => { setResumen(res); setMedicamentos(meds); })
+    Promise.all([api.getReporteResumen(), api.getMedicamentos(), api.getMovimientos()])
+      .then(([res, meds, movs]) => { setResumen(res); setMedicamentos(meds); setMovimientos(movs); })
       .finally(() => setLoading(false));
   }, []);
 
   const handleExportExcel = () => {
-    if (!medicamentos || medicamentos.length === 0) return;
+    let dataToExport = [];
+    let sheetName = "";
+    let colWidths = [];
 
-    // Preparamos los datos para Excel
-    const dataToExport = medicamentos.map(m => ({
-      'Código': m.codigo,
-      'Medicamento': m.nombre,
-      'Categoría': m.categoria || 'General',
-      'Laboratorio': m.laboratorio || 'N/A',
-      'Lote': m.lote || '-',
-      'Stock Actual': m.stock,
-      'Stock Mínimo': m.stockMin || 10,
-      'Estado Stock': m.estado,
-      'Costo Unitario ($)': m.costoUnit,
-      'Precio Venta ($)': m.precioVenta,
-      'Valor Inventario ($)': (m.stock * m.costoUnit).toFixed(2),
-      'Vencimiento': m.vencimiento ? new Date(m.vencimiento).toLocaleDateString() : 'N/A'
-    }));
+    if (tipo === 'general') {
+      if (!medicamentos || medicamentos.length === 0) return;
+      dataToExport = medicamentos.map(m => ({
+        'Código': m.codigo,
+        'Medicamento': m.nombre,
+        'Categoría': m.categoria || 'General',
+        'Laboratorio': m.laboratorio || 'N/A',
+        'Lote': m.lote || '-',
+        'Stock Actual': m.stock,
+        'Stock Mínimo': m.stockMin || 10,
+        'Estado Stock': m.estado,
+        'Costo Unitario ($)': m.costoUnit,
+        'Precio Venta ($)': m.precioVenta,
+        'Valor Inventario ($)': (m.stock * m.costoUnit).toFixed(2),
+        'Vencimiento': m.vencimiento ? new Date(m.vencimiento).toLocaleDateString() : 'N/A'
+      }));
+      sheetName = "Inventario";
+      colWidths = [
+        { wch: 15 }, { wch: 30 }, { wch: 20 }, { wch: 25 }, { wch: 15 }, 
+        { wch: 12 }, { wch: 12 }, { wch: 15 }, { wch: 18 }, { wch: 18 }, 
+        { wch: 20 }, { wch: 15 }
+      ];
+    } else if (tipo === 'movimientos') {
+      if (!movimientos || movimientos.length === 0) return;
+      dataToExport = movimientos.map(m => ({
+        'Fecha': m.fecha,
+        'Código': m.codigo,
+        'Medicamento': m.medicamento,
+        'Tipo': m.tipo,
+        'Cantidad': m.cantidad,
+        'Motivo': m.motivo,
+        'Usuario': m.usuario
+      }));
+      sheetName = "Movimientos";
+      colWidths = [
+        { wch: 20 }, { wch: 15 }, { wch: 30 }, { wch: 10 }, { wch: 10 }, 
+        { wch: 25 }, { wch: 20 }
+      ];
+    } else {
+      return;
+    }
 
     const worksheet = XLSX.utils.json_to_sheet(dataToExport);
     const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, "Inventario");
+    XLSX.utils.book_append_sheet(workbook, worksheet, sheetName);
     
-    // Auto-ajustar ancho de columnas
-    const colWidths = [
-      { wch: 15 }, { wch: 30 }, { wch: 20 }, { wch: 25 }, { wch: 15 }, 
-      { wch: 12 }, { wch: 12 }, { wch: 15 }, { wch: 18 }, { wch: 18 }, 
-      { wch: 20 }, { wch: 15 }
-    ];
     worksheet['!cols'] = colWidths;
 
     // Generar buffer en vez de archivo directo para evitar bug de navegadores sin extensión
@@ -211,10 +234,38 @@ export default function Reportes() {
       {tipo === 'movimientos' && (
         <div className="card">
           <div className="form-section-title">Reporte de Ingresos y Salidas</div>
-          <p style={{ color:'#64748b', fontSize:14 }}>
-            Este reporte muestra los movimientos de medicamentos (entradas y salidas) en el período seleccionado.
-            Conecte con el módulo de ventas para obtener data histórica real.
-          </p>
+          <div className="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Código</th>
+                  <th>Medicamento</th>
+                  <th>Tipo</th>
+                  <th>Cantidad</th>
+                  <th>Motivo</th>
+                  <th>Usuario</th>
+                </tr>
+              </thead>
+              <tbody>
+                {movimientos.map(m => (
+                  <tr key={m.id}>
+                    <td>{m.fecha}</td>
+                    <td style={{ fontFamily:'monospace', fontSize:11 }}>{m.codigo}</td>
+                    <td style={{ fontWeight:700 }}>{m.medicamento}</td>
+                    <td>
+                      <span className={`badge ${m.tipo === 'Ingreso' ? 'green' : 'red'}`}>
+                        {m.tipo}
+                      </span>
+                    </td>
+                    <td style={{ fontWeight:700 }}>{m.cantidad}</td>
+                    <td>{m.motivo}</td>
+                    <td>{m.usuario}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
 
