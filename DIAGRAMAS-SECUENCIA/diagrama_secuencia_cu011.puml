@@ -1,5 +1,5 @@
-@startuml Secuencia_CU011_Analisis
-title "Diagrama de Secuencia — CU011 (Análisis / Lenguaje Natural)\nGenerar Alertas Automáticas de Semáforos"
+@startuml Secuencia_CU011_Codigo_MOPGIMED
+title "Diagrama de Secuencia — CU011 (fiel al código)\nVisualizar gráficos analíticos y predictivos · RF-011 · MOPGIMED"
 
 skinparam {
   backgroundColor    #FFFFFF
@@ -12,6 +12,7 @@ skinparam {
   ArrowFontSize      9
   ArrowFontColor     #475569
 }
+
 skinparam actor {
   BorderColor        #B91C1C
   BackgroundColor    #FFF1F2
@@ -19,37 +20,45 @@ skinparam actor {
   FontStyle          Bold
   FontSize           11
 }
-skinparam boundary {
+
+skinparam participant {
   BorderColor        #1D4ED8
   BackgroundColor    #EFF6FF
   FontColor          #1E3A8A
   FontSize           10
 }
-skinparam control {
-  BorderColor        #B45309
-  BackgroundColor    #FFFBEB
-  FontColor          #78350F
-  FontSize           10
-}
-skinparam entity {
+
+skinparam database {
   BorderColor        #065F46
   BackgroundColor    #ECFDF5
   FontColor          #064E3B
   FontSize           10
 }
 
-actor "Logística / Jefatura" as Actor
-boundary "Vista de Vencimientos" as Vista
-control "Gestor de Inventario" as Gestor
-entity "Fechas Registradas" as Datos
+actor "Usuario (Jefatura / Admin)" as User
+participant "Dashboard.jsx\n(Frontend React)" as View
+participant "api.js\n(Servicio Frontend)" as API
+participant "dashboardController.js\n(Controlador Backend)" as Ctrl
+participant "dashboardModel.js\n(Modelo BD)" as Model
+database "MySQL\n(medicamentos, movimientos)" as DB
 
-Actor -> Vista : Solicita control de vencimientos
-Vista -> Gestor : Pide análisis temporal
-Gestor -> Datos : Obtiene lotes y fechas límite
-Datos --> Gestor : Retorna registros
-Gestor -> Gestor : Compara la fecha de hoy con la fecha límite
-Gestor -> Gestor : Calcula días restantes
-Gestor -> Gestor : Asigna criticidad (Vencido, Próximo, Vigente)
-Gestor -> Vista : Devuelve listado coloreado
-Vista --> Actor : Muestra alertas visuales y semáforo
+User -> View : 1. Navega a /dashboard
+View -> API : 2. useEffect() dispara getDashboard()
+API -> Ctrl : 3. HTTP GET /api/dashboard
+Ctrl -> Model : 4. Promise.all([getStats, getStockPorCategoria, ...])
+Model -> DB : 5. Consultas SQL (COUNT, SUM, GROUP BY)
+DB --> Model : 6. Retorna resultados agregados
+Model --> Ctrl : 7. Retorna { stats, stockPorCategoria, estadoStock... }
+
+alt Petición Exitosa (200 OK)
+    Ctrl -> API : 8. res.json(data)
+    API --> View : 9. Devuelve objeto de dashboard
+    View -> View : 10. setData(res)\nCalcula renders (BarChart, PieChart, LineChart)
+    View --> User : 11. Renderiza UI (Gráficos interactivos Recharts)
+else Error de Conexión o Backend (500 / Timeout)
+    Ctrl -> API : 8. res.status(500).json({error})
+    API --> View : 9. throw Error
+    View -> View : 10. catch(err) -> setLoading(false)
+    View --> User : 11. Renderiza "Error al cargar datos."
+end
 @enduml

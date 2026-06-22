@@ -1,0 +1,98 @@
+@startuml Robustez Codigo - CU009 Modificar medicamento
+
+top to bottom direction
+
+title "Diagrama de Robustez (Código) — CU009: Modificar medicamento\nMOPGIMED · Sistema Inteligente de Inventario Farmacéutico"
+
+skinparam {
+  backgroundColor    #FFFFFF
+  shadowing          false
+  defaultFontName    Segoe UI
+  defaultFontSize    10
+  defaultFontColor   #1E293B
+  ArrowColor         #B91C1C
+  ArrowThickness     1.5
+  ArrowFontSize      9
+  ArrowFontColor     #475569
+}
+
+skinparam actor {
+  BorderColor        #B91C1C
+  BackgroundColor    #FFF1F2
+  FontColor          #7F1D1D
+  FontStyle          Bold
+  FontSize           11
+}
+
+skinparam boundary {
+  BorderColor        #1D4ED8
+  BackgroundColor    #EFF6FF
+  FontColor          #1E3A8A
+  FontSize           10
+}
+
+skinparam control {
+  BorderColor        #B45309
+  BackgroundColor    #FFFBEB
+  FontColor          #78350F
+  FontSize           10
+}
+
+skinparam entity {
+  BorderColor        #065F46
+  BackgroundColor    #ECFDF5
+  FontColor          #064E3B
+  FontSize           10
+}
+
+skinparam package {
+  BorderColor        #CBD5E1
+  BackgroundColor    #F8FAFC
+  FontStyle          Bold
+  FontSize           11
+  FontColor          #334155
+}
+
+actor "User" as ACTOR
+
+package "Modelo / Base de Datos" as PKG_E {
+  entity "Database (SQL/NoSQL)\n──────────────────\nTabla: medicamentos" as E1
+}
+
+package "Vista / Componentes React" as PKG_B {
+  boundary "Medicamentos.jsx\n──────────────\nLista y Toast" as B1
+  boundary "ModalEditarMedicamento\n──────────────\nReact Component" as B2
+  B1 -[hidden]down-> B2
+}
+
+package "Controladores / Servicios" as PKG_C {
+  control "handleSave(e)\n────────────\nSubmit form event" as C1
+  control "api.updateMedicamento()\n────────────\nFetch PUT request" as C2
+  control "MedicamentosController\n────────────\nBackend PUT /api/medicamentos/:id" as C3
+  C1 -[hidden]down-> C2
+  C2 -[hidden]down-> C3
+}
+
+PKG_E -[hidden]down-> PKG_B
+PKG_B -[hidden]right-> PKG_C
+
+ACTOR --> B1 : Clic en ícono <Edit2 />
+B1 --> B2 : Renderiza pasando 'medicamento'
+
+B2 --> ACTOR : Muestra inputs con 'formData'
+ACTOR --> B2 : Modifica inputs y presiona submit
+
+B2 --> C1 : Dispara evento form onSubmit
+C1 --> C2 : Pasa id y payload
+C2 --> C3 : Ejecuta HTTP PUT request
+
+C3 --> E1 : UPDATE query con nuevos valores
+E1 --> C3 : Operación exitosa
+
+C3 --> C2 : Retorna success JSON
+C2 --> C1 : Resuelve la promesa
+
+C1 --> B1 : Llama a onUpdated() y onClose()
+B1 --> ACTOR : Renderiza lista actualizada\ny muestra toast
+
+@enduml

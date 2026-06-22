@@ -1,0 +1,65 @@
+@startuml Secuencia_CU012_Codigo_MOPGIMED
+title "Diagrama de Secuencia — CU012 (fiel al código)\nListar medicamentos prioritarios · RF-012 · MOPGIMED"
+
+skinparam {
+  backgroundColor    #FFFFFF
+  shadowing          false
+  defaultFontName    Segoe UI
+  defaultFontSize    10
+  defaultFontColor   #1E293B
+  ArrowColor         #B91C1C
+  ArrowThickness     1.5
+  ArrowFontSize      9
+  ArrowFontColor     #475569
+}
+
+skinparam actor {
+  BorderColor        #B91C1C
+  BackgroundColor    #FFF1F2
+  FontColor          #7F1D1D
+  FontStyle          Bold
+  FontSize           11
+}
+
+skinparam participant {
+  BorderColor        #1D4ED8
+  BackgroundColor    #EFF6FF
+  FontColor          #1E3A8A
+  FontSize           10
+}
+
+skinparam database {
+  BorderColor        #065F46
+  BackgroundColor    #ECFDF5
+  FontColor          #064E3B
+  FontSize           10
+}
+
+actor "Usuario (Logística / Almacén)" as User
+participant "Dashboard.jsx\n(Frontend React)" as Dash
+participant "ModalOverlay\n(Popup Alertas)" as Popup
+participant "SemaforoDetalle.jsx\n(Vista Detalle)" as View
+participant "api.js\n(Servicio API)" as API
+
+User -> Dash : 1. Navega a /dashboard
+Dash -> API : 2. useEffect() -> getDashboard()
+API --> Dash : 3. Retorna { alertas }
+
+alt alertas.length > 0 && !popups_vistos
+    Dash -> Popup : 4. Renderiza Popup modal
+    Popup --> User : 5. Muestra aviso "Atención Requerida"
+    User -> Popup : 6. Clic en Cerrar o Ver Medicamentos
+    Popup -> Dash : 7. setShowPopup(false)
+end
+
+User -> Dash : 8. Clic "Ver Detalles" (Semáforo)
+Dash -> View : 9. navigate('/semaforo/{tipo}')
+View -> API : 10. useEffect() -> getMedicamentos()
+API --> View : 11. Retorna array completo de medicamentos
+
+View -> View : 12. filter() según {tipo} (stock/vencimiento)\nParseo de fechas (DD/MM/AAAA)
+View --> User : 13. Renderiza tabla interactiva con badges (.badge)
+User -> View : 14. Input en barra de búsqueda
+View -> View : 15. setBusqueda(val) -> filter() texto
+View --> User : 16. Actualiza tabla
+@enduml

@@ -1,0 +1,77 @@
+@startuml Secuencia Codigo - CU009 Modificar medicamento
+
+skinparam {
+  backgroundColor    #FFFFFF
+  shadowing          false
+  defaultFontName    Segoe UI
+  defaultFontSize    11
+  defaultFontColor   #1E293B
+  ParticipantPadding 20
+  BoxPadding         10
+  ArrowColor         #2563EB
+  ArrowThickness     1.5
+  ArrowFontSize      10
+  ArrowFontColor     #475569
+}
+
+skinparam actor {
+  BorderColor        #B91C1C
+  BackgroundColor    #FFF1F2
+  FontColor          #7F1D1D
+  FontStyle          Bold
+  FontSize           12
+}
+
+skinparam participant {
+  BorderColor        #0F172A
+  BackgroundColor    #F8FAFC
+  FontColor          #0F172A
+  FontStyle          Bold
+}
+
+title "Diagrama de Secuencia (Código) — CU009: Modificar medicamento\nMOPGIMED · Sistema Inteligente de Inventario Farmacéutico"
+
+actor "Usuario" as User
+participant "Medicamentos.jsx" as ParentUI
+participant "ModalEditar\nMedicamento.jsx" as UI
+participant "api.js" as API
+participant "Backend PUT\n/api/medicamentos" as Backend
+participant "Base de Datos" as BD
+
+User -> ParentUI : Click en botón de edición
+activate ParentUI
+
+ParentUI -> UI : <ModalEditarMedicamento />
+activate UI
+UI -> UI : useEffect carga datos\ny formatea vencimiento
+UI --> User : Muestra form precargado
+
+User -> UI : Ingresa nuevos valores y Submit form
+
+UI -> UI : setSaving(true)
+UI -> API : api.updateMedicamento(id, formData)
+activate API
+
+API -> Backend : HTTP PUT /api/medicamentos/:id
+activate Backend
+
+Backend -> BD : UPDATE medicamentos SET ...
+activate BD
+BD --> Backend : Confirmación
+deactivate BD
+
+Backend --> API : JSON response 200 OK
+deactivate Backend
+
+API --> UI : Promise resolve
+deactivate API
+
+UI -> UI : setSaving(false)
+UI -> ParentUI : onUpdated() y onClose()
+deactivate UI
+
+ParentUI -> ParentUI : Muestra toastMsg de éxito
+ParentUI --> User : Interfaz actualizada
+deactivate ParentUI
+
+@enduml

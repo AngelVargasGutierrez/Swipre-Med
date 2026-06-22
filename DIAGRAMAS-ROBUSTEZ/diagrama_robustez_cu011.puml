@@ -1,8 +1,6 @@
-@startuml Robustez_CU011_Analisis
-
+@startuml Robustez_CU011_Codigo_MOPGIMED
 top to bottom direction
-
-title "Diagrama de Robustez — CU011 (Análisis / Lenguaje Natural)\nGenerar Alertas Automáticas de Semáforos · RF-011 · MOPGIMED"
+title "Diagrama de Robustez — CU011: Visualizar gráficos analíticos (RF-011)\nMOPGIMED · Fiel al Código"
 
 skinparam {
   backgroundColor    #FFFFFF
@@ -15,6 +13,7 @@ skinparam {
   ArrowFontSize      9
   ArrowFontColor     #475569
 }
+
 skinparam actor {
   BorderColor        #B91C1C
   BackgroundColor    #FFF1F2
@@ -22,24 +21,28 @@ skinparam actor {
   FontStyle          Bold
   FontSize           11
 }
+
 skinparam boundary {
   BorderColor        #1D4ED8
   BackgroundColor    #EFF6FF
   FontColor          #1E3A8A
   FontSize           10
 }
+
 skinparam control {
   BorderColor        #B45309
   BackgroundColor    #FFFBEB
   FontColor          #78350F
   FontSize           10
 }
+
 skinparam entity {
   BorderColor        #065F46
   BackgroundColor    #ECFDF5
   FontColor          #064E3B
   FontSize           10
 }
+
 skinparam package {
   BorderColor        #CBD5E1
   BackgroundColor    #F8FAFC
@@ -48,24 +51,24 @@ skinparam package {
   FontColor          #334155
 }
 
-actor "Logística / Jefatura" as ACTOR
+actor "Usuario\n(Admin / Jefatura)" as ACTOR
 
-package "Entidad — Información guardada en el sistema" as PKG_E {
-  entity "Fechas de Caducidad\n──────────────────────\nLas fechas límite de los lotes\nde cada medicamento" as E1
-  entity "Reglas Temporales\n──────────────────────\nLógica de días restantes\npara definir estado (Vencido, 30d, 90d)" as E2
+package "Entidad — Base de Datos (MySQL)" as PKG_E {
+  entity "Tablas: medicamentos,\nmovimientos, categorias\n──────────────────────\nDatos fuente" as E1
+  entity "Query Results\n──────────────────────\nAgrupaciones SQL" as E2
   E1 -[hidden]right-> E2
 }
 
-package "Frontera — Pantallas que ve el personal" as PKG_B {
-  boundary "Alerta de Vencimientos\n──────────────\nTarjeta resumen con conteo\nde ítems críticos próximos a vencer" as B1
-  boundary "Tabla de Fechas\n──────────────\nMuestra listado con badges visuales\nsegún los días restantes" as B2
+package "Frontera — Frontend (React)" as PKG_B {
+  boundary "Dashboard.jsx\n(Vistas de Gráficos)\n──────────────\nRenderiza <BarChart>, <PieChart>" as B1
+  boundary "Dashboard.jsx\n(Manejo Error)\n──────────────\nMuestra 'Error al cargar'" as B2
   B1 -[hidden]down-> B2
 }
 
-package "Control — Procesos que ejecuta el sistema automáticamente" as PKG_C {
-  control "Lector de Inventario\n──────────────\nExtrae los medicamentos y sus\nfechas de caducidad" as C1
-  control "Calculador de Días\n──────────────\nCompara la fecha de caducidad\ncontra la fecha de hoy" as C2
-  control "Categorizador Visual\n──────────────\nAsigna el color y estado a mostrar\n(Vencido, Alerta 30d, Alerta 90d)" as C3
+package "Control — Backend y API" as PKG_C {
+  control "api.getDashboard()\n──────────────\nLlamada fetch GET /api/dashboard" as C1
+  control "dashboardController.js\n──────────────\nControlador Express" as C2
+  control "dashboardModel.js\n──────────────\nLlamadas a la BD" as C3
   C1 -[hidden]down-> C2
   C2 -[hidden]down-> C3
 }
@@ -73,14 +76,19 @@ package "Control — Procesos que ejecuta el sistema automáticamente" as PKG_C 
 PKG_E -[hidden]down-> PKG_B
 PKG_B -[hidden]right-> PKG_C
 
-ACTOR --> B1  : 1. Ingresa a la interfaz\nde control y vencimientos
-B1    --> C1  : 2. Solicita el estado de las fechas
-C1    --> E1  : 3. Obtiene los registros de lotes
-E1    --> C1  : 4. Retorna listado
-C1    --> C2  : 5. Envía fechas para procesar
-C2    --> E2  : 6. Evalúa contra reglas temporales
-C2    --> C3  : 7. Mapea la severidad de la alerta
-C3    --> B1  : 8. Pinta tarjeta de alerta naranja
-C3    --> B2  : 9. Renderiza badges en la tabla
+ACTOR --> B1  : 1. Navega a /dashboard
+B1    --> C1  : 2. useEffect dispara carga
+C1    --> C2  : 3. HTTP GET /api/dashboard
+C2    --> C3  : 4. Solicita KPIs y series temporales
+C3    --> E1  : 5. Ejecuta queries (COUNT, SUM)
+E1    --> E2  : 6. Agrupa resultados
+E2    --> C3  : 7. Retorna filas
+C3    --> C2  : 8. Formatea y consolida JSON
 
+C2    --> C1  : 9a. [Éxito] res.json(data)
+C1    --> B1  : 10a. [Éxito] Actualiza estado (setData) y\ndibuja gráficos
+
+C2    --> C1  : 9b. [Fallo] res.status(500)
+C1    --> B2  : 10b. [Fallo] Atrapa error (catch)
+B2    --> ACTOR : 11. Renderiza error visual
 @enduml

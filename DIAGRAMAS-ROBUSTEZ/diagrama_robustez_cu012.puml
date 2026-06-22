@@ -1,0 +1,33 @@
+@startuml Robustez - CU012 Listar Medicamentos Prioritarios
+skinparam {
+  backgroundColor #FFFFFF
+  shadowing false
+  defaultFontName Segoe UI
+  defaultFontSize 12
+  defaultFontColor #1E293B
+}
+
+actor "Personal" as act
+boundary "Vista Dashboard" as dash
+boundary "Popup Modal" as popup
+boundary "Vista SemaforoDetalle" as view
+control "DashboardController" as ctrl
+entity "API Backend" as api
+
+act --> dash : Ingresa al sistema
+dash --> ctrl : Carga inicial
+ctrl --> api : Obtiene datos de estado
+api --> ctrl : Retorna alertas
+ctrl --> popup : Si hay críticos, muestra Popup
+popup --> act : Alerta visual de prioridad
+act --> popup : Cierra la alerta
+
+act --> dash : Clic en 'Ver detalles' de Semáforo
+dash --> ctrl : Enruta a /semaforo/{tipo}
+ctrl --> view : Carga componente detallado
+view --> api : Solicita todos los medicamentos
+api --> view : Devuelve listado
+view --> view : Filtra solo los prioritarios\n(Vencimiento o Stock bajo)
+view --> view : Aplica estilos semafóricos (Badges)
+view --> act : Presenta lista filtrada interactiva
+@enduml

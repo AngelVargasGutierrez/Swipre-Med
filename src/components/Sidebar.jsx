@@ -11,7 +11,6 @@ const ALL_ITEMS = [
   { key:'inventario',     label:'Control Inventario',  icon:ClipboardList   },
 
   { key:'reportes',       label:'Reportes',            icon:FileText        },
-  { key:'analytics',      label:'ANALÍTICAS',          icon:BarChart2       },
   { key:'usuarios',       label:'Usuarios',            icon:Users           },
 ];
 

@@ -1,5 +1,5 @@
 @startuml Secuencia_CU011_Codigo_MOPGIMED
-title "Diagrama de Secuencia — CU011 (fiel al código)\nGenerar Alertas Automáticas de Semáforos · RF-011"
+title "Diagrama de Secuencia — CU011 (fiel al código)\nVisualizar gráficos analíticos y predictivos · RF-011 · MOPGIMED"
 
 skinparam {
   backgroundColor    #FFFFFF
@@ -12,6 +12,7 @@ skinparam {
   ArrowFontSize      9
   ArrowFontColor     #475569
 }
+
 skinparam actor {
   BorderColor        #B91C1C
   BackgroundColor    #FFF1F2
@@ -19,12 +20,14 @@ skinparam actor {
   FontStyle          Bold
   FontSize           11
 }
+
 skinparam participant {
   BorderColor        #1D4ED8
   BackgroundColor    #EFF6FF
   FontColor          #1E3A8A
   FontSize           10
 }
+
 skinparam database {
   BorderColor        #065F46
   BackgroundColor    #ECFDF5
@@ -32,23 +35,30 @@ skinparam database {
   FontSize           10
 }
 
-actor "Usuario (Jefatura / Logística)" as User
-participant "ControlInventario.jsx\n(Frontend)" as View
-participant "api.js\n(Frontend)" as API
-participant "inventarioController.js\n(Backend)" as Ctrl
-participant "inventarioModel.js\n(Modelo BD)" as Model
-database "MySQL" as DB
+actor "Usuario (Jefatura / Admin)" as User
+participant "Dashboard.jsx\n(Frontend React)" as View
+participant "api.js\n(Servicio Frontend)" as API
+participant "dashboardController.js\n(Controlador Backend)" as Ctrl
+participant "dashboardModel.js\n(Modelo BD)" as Model
+database "MySQL\n(medicamentos, movimientos)" as DB
 
-User -> View : 1. Accede a módulo de control
-View -> API : 2. getInventario()
-API -> Ctrl : 3. HTTP GET /api/inventario
-Ctrl -> Model : 4. getTotales() (Cuenta MySQL)
-Model -> DB : 5. SUM(CASE WHEN vencimiento <= CURDATE() + 30)
-DB --> Model : 6. Devuelve totals.por_vencer
-Model --> Ctrl : 7. Retorna { medicamentos, totals }
-Ctrl -> API : 8. res.json(data)
-API --> View : 9. data recibido
-View -> View : 10. diasRestantes(m.vencimiento)\n-> evalúa (vencimiento - TODAY)
-View -> View : 11. map() en la tabla de React:\n<0=Gris, <=30=Rojo, <=90=Amarillo
-View --> User : 12. Renderiza badges en la columna "Días Restantes"
+User -> View : 1. Navega a /dashboard
+View -> API : 2. useEffect() dispara getDashboard()
+API -> Ctrl : 3. HTTP GET /api/dashboard
+Ctrl -> Model : 4. Promise.all([getStats, getStockPorCategoria, ...])
+Model -> DB : 5. Consultas SQL (COUNT, SUM, GROUP BY)
+DB --> Model : 6. Retorna resultados agregados
+Model --> Ctrl : 7. Retorna { stats, stockPorCategoria, estadoStock... }
+
+alt Petición Exitosa (200 OK)
+    Ctrl -> API : 8. res.json(data)
+    API --> View : 9. Devuelve objeto de dashboard
+    View -> View : 10. setData(res)\nCalcula renders (BarChart, PieChart, LineChart)
+    View --> User : 11. Renderiza UI (Gráficos interactivos Recharts)
+else Error de Conexión o Backend (500 / Timeout)
+    Ctrl -> API : 8. res.status(500).json({error})
+    API --> View : 9. throw Error
+    View -> View : 10. catch(err) -> setLoading(false)
+    View --> User : 11. Renderiza "Error al cargar datos."
+end
 @enduml

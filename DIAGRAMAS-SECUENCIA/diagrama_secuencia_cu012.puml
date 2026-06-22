@@ -1,0 +1,66 @@
+@startuml Secuencia - CU012 Listar Medicamentos Prioritarios
+skinparam {
+  backgroundColor #FFFFFF
+  shadowing false
+  defaultFontName Segoe UI
+  defaultFontSize 11
+  defaultFontColor #1E293B
+  ParticipantPadding 20
+  BoxPadding 10
+  ArrowColor #2563EB
+  ArrowThickness 1.5
+  ArrowFontSize 10
+  ArrowFontColor #475569
+}
+
+actor "Personal" as act #FFF1F2
+participant "DashboardView" as dash #F8FAFC
+participant "PopupAlerta" as popup #F8FAFC
+participant "Router" as r #F8FAFC
+participant "SemaforoDetalleView" as view #F8FAFC
+participant "API / Backend" as api #F8FAFC
+
+act -> dash: Ingresa al sistema
+activate dash
+dash -> api: GET /dashboard
+api --> dash: Retorna datos y alertas
+alt Si existen alertas críticas y es primera vez
+    dash -> popup: Renderiza Modal de Alerta
+    activate popup
+    popup --> act: Muestra "Atención Requerida"
+    act -> popup: Clic en "Cerrar"
+    popup --> dash: onClose
+    deactivate popup
+end
+
+act -> dash: Clic en "Ver detalle" (Semáforos)
+dash -> r: navigate('/semaforo/{tipo}')
+deactivate dash
+
+activate r
+r -> view: Monta SemaforoDetalle({tipo})
+activate view
+view -> api: GET /medicamentos
+activate api
+api --> view: Retorna lista completa
+deactivate api
+
+view -> view: Ejecuta filtro de prioridad según {tipo}
+note right of view
+  Si tipo=='stock': stock <= stockMin
+  Si tipo=='vencimiento': vencimiento <= 30 días
+end note
+
+alt Existen medicamentos prioritarios
+    view -> view: Dibuja Tabla interactiva con Badges de estado
+else Lista vacía
+    view -> view: Renderiza "No se encontraron medicamentos"
+end
+
+view --> act: Mostrar lista prioritaria
+act -> view: Clic "Volver al Dashboard"
+view -> r: navigate(-1)
+r --> act: Retorna al inicio
+deactivate view
+deactivate r
+@enduml
