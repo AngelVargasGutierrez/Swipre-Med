@@ -1,0 +1,73 @@
+@startuml Robustez_CU014_Negocio_MOPGIMED
+
+left to right direction
+
+title "Diagrama de Robustez — CU014 (Lenguaje Natural)\nGenerar Reporte General de Medicamentos · MOPGIMED"
+
+skinparam {
+  backgroundColor    #FFFFFF
+  shadowing          false
+  defaultFontName    Segoe UI
+  defaultFontSize    10
+  defaultFontColor   #1E293B
+  ArrowColor         #B91C1C
+  ArrowThickness     1.5
+}
+
+skinparam actor {
+  BorderColor        #B91C1C
+  BackgroundColor    #FFF1F2
+  FontColor          #7F1D1D
+  FontStyle          Bold
+}
+
+skinparam boundary {
+  BorderColor        #1D4ED8
+  BackgroundColor    #EFF6FF
+  FontColor          #1E3A8A
+}
+
+skinparam control {
+  BorderColor        #B45309
+  BackgroundColor    #FFFBEB
+  FontColor          #78350F
+}
+
+skinparam entity {
+  BorderColor        #065F46
+  BackgroundColor    #ECFDF5
+  FontColor          #064E3B
+}
+
+actor "Jefatura de Farmacia" as ACTOR
+
+boundary "Módulo de Reportes" as B1
+boundary "Pestaña Reporte General" as B2
+boundary "Filtros de Tiempo" as B3
+boundary "Archivo Excel" as B4
+
+control "Consultar Inventario General" as C1
+control "Procesar Indicadores de Valorización" as C2
+control "Generar Documento Descargable" as C3
+
+entity "Base de Datos Inventario" as E1
+
+ACTOR --> B1 : 1. Ingresa al módulo
+B1 --> C1 : 2. Solicita listado de medicamentos
+B1 --> C2 : 3. Solicita métricas totales
+C1 --> E1 : 4. Extrae inventario
+C2 --> E1 : 5. Calcula valorización y ganancia
+E1 --> C1 : 6. Retorna lista
+E1 --> C2 : 7. Retorna sumatorias
+C1 --> B2 : 8. Muestra tabla de inventario
+C2 --> B2 : 9. Muestra tarjetas de resumen
+
+ACTOR --> B3 : 10. Selecciona rango de fechas
+B3 --> B2 : 11. Refleja periodo seleccionado
+
+ACTOR --> B2 : 12. Clic en "Exportar a Excel"
+B2 --> C3 : 13. Prepara datos para contabilidad
+C3 --> B4 : 14. Compila archivo Excel
+B4 --> ACTOR : 15. Descarga el archivo
+
+@enduml

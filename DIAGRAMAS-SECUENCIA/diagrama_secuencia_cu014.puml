@@ -1,0 +1,57 @@
+@startuml Secuencia_CU014_Negocio_MOPGIMED
+
+title "Diagrama de Secuencia — CU014 (Lenguaje Natural)\nGenerar Reporte General de Medicamentos · MOPGIMED"
+
+skinparam {
+  backgroundColor    #FFFFFF
+  shadowing          false
+  defaultFontName    Segoe UI
+  defaultFontSize    11
+  defaultFontColor   #1E293B
+  ParticipantPadding 20
+  BoxPadding         10
+  ArrowColor         #B91C1C
+  ArrowThickness     1.5
+}
+
+skinparam actor {
+  BorderColor        #B91C1C
+  BackgroundColor    #FFF1F2
+  FontColor          #7F1D1D
+}
+
+skinparam participant {
+  BorderColor        #1D4ED8
+  BackgroundColor    #EFF6FF
+  FontColor          #1E3A8A
+  FontStyle          Bold
+}
+
+actor "Jefatura de Farmacia" as ACTOR
+participant "Interfaz Módulo Reportes" as UI
+participant "Gestor de Reportes" as CTRL
+participant "Base de Datos Inventario" as DB
+
+autonumber
+
+ACTOR -> UI : Ingresa a la sección de Reportes
+activate UI
+UI -> CTRL : Solicita reporte general e indicadores
+activate CTRL
+CTRL -> DB : Consulta inventario completo
+activate DB
+DB --> CTRL : Devuelve datos y sumatorias de valor
+deactivate DB
+CTRL --> UI : Retorna resumen consolidado
+deactivate CTRL
+UI --> ACTOR : Muestra tarjetas de valorización y tabla de inventario
+
+ACTOR -> UI : Aplica filtros de "Fecha Desde" y "Fecha Hasta"
+UI --> ACTOR : Actualiza el periodo en la vista del reporte
+
+ACTOR -> UI : Hace clic en "Exportar a Excel"
+UI -> UI : Formatea la tabla de inventario a hoja de cálculo con anchos ajustados
+UI --> ACTOR : Inicia la descarga del archivo Excel para balances
+deactivate UI
+
+@enduml

@@ -1,0 +1,73 @@
+@startuml Secuencia_CU014_Codigo_MOPGIMED
+
+title "Diagrama de Secuencia — CU014 (fiel al código)\nGenerar Reporte General de Medicamentos · RF-014 · MOPGIMED"
+
+skinparam {
+  backgroundColor    #FFFFFF
+  shadowing          false
+  defaultFontName    Segoe UI
+  defaultFontSize    11
+  defaultFontColor   #1E293B
+  ParticipantPadding 20
+  BoxPadding         10
+  ArrowColor         #B91C1C
+  ArrowThickness     1.5
+}
+
+skinparam actor {
+  BorderColor        #B91C1C
+  BackgroundColor    #FFF1F2
+  FontColor          #7F1D1D
+}
+
+skinparam participant {
+  BorderColor        #1D4ED8
+  BackgroundColor    #EFF6FF
+  FontColor          #1E3A8A
+  FontStyle          Bold
+}
+
+actor "Usuario" as ACTOR
+participant "Reportes.jsx" as UI
+participant "api.js" as API
+participant "Backend Controllers" as CTRL
+participant "MySQL DB" as DB
+participant "XLSX Utils" as XLSX
+
+autonumber
+
+ACTOR -> UI : Carga vista (/reportes)
+activate UI
+UI -> API : Promise.all([getReporteResumen(), getMedicamentos()])
+activate API
+API -> CTRL : GET /api/reportes/resumen\nGET /api/medicamentos
+activate CTRL
+CTRL -> DB : SELECT COUNT(*), SUM(...) / SELECT * FROM medicamentos
+activate DB
+DB --> CTRL : Rows (Resumen + Medicamentos)
+deactivate DB
+CTRL --> API : JSON (resumen, medicamentos)
+deactivate CTRL
+API --> UI : Promise.resolve([res, meds])
+deactivate API
+UI -> UI : setResumen(res)\nsetMedicamentos(meds)
+UI --> ACTOR : Muestra interfaz (Tarjetas + Tabla Inventario)
+
+ACTOR -> UI : Filtra por Fechas (Visual)
+UI -> UI : setFechaDesde() / setFechaHasta()
+
+ACTOR -> UI : Clic 'Exportar a Excel'
+UI -> UI : handleExportExcel() (tipo === 'general')
+UI -> XLSX : utils.json_to_sheet(dataToExport)
+activate XLSX
+XLSX --> UI : worksheet
+UI -> XLSX : utils.book_new()
+XLSX --> UI : workbook
+UI -> XLSX : write(workbook, {type: 'array'})
+XLSX --> UI : excelBuffer
+deactivate XLSX
+UI -> UI : Crea Blob y ObjectURL
+UI --> ACTOR : Forzar descarga (link.click)
+deactivate UI
+
+@enduml
