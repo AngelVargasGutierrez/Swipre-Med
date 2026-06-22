@@ -1,0 +1,57 @@
+@startuml Secuencia_CU016_Negocio_MOPGIMED
+
+title "Diagrama de Secuencia — CU016 (Lenguaje Natural)\nGenerar Reporte de Mayor Rotación · MOPGIMED"
+
+skinparam {
+  backgroundColor    #FFFFFF
+  shadowing          false
+  defaultFontName    Segoe UI
+  defaultFontSize    11
+  defaultFontColor   #1E293B
+  ParticipantPadding 20
+  BoxPadding         10
+  ArrowColor         #B91C1C
+  ArrowThickness     1.5
+}
+
+skinparam actor {
+  BorderColor        #B91C1C
+  BackgroundColor    #FFF1F2
+  FontColor          #7F1D1D
+}
+
+skinparam participant {
+  BorderColor        #1D4ED8
+  BackgroundColor    #EFF6FF
+  FontColor          #1E3A8A
+  FontStyle          Bold
+}
+
+actor "Jefatura de Farmacia" as ACTOR
+participant "Interfaz Módulo Reportes" as UI
+participant "Controlador de Reportes" as CTRL
+participant "Base de Datos Inventario" as DB
+
+autonumber
+
+ACTOR -> UI : Ingresa a la sección de Reportes
+activate UI
+UI -> CTRL : Solicita información de rotación
+activate CTRL
+CTRL -> DB : Consulta histórico de dispensaciones
+activate DB
+DB --> CTRL : Devuelve ranking de mayor rotación
+deactivate DB
+CTRL --> UI : Retorna ranking consolidado
+deactivate CTRL
+UI --> ACTOR : Muestra interfaz de reportes general
+
+ACTOR -> UI : Selecciona opción "Mayor Rotación"
+UI --> ACTOR : Muestra tabla jerárquica con el nivel de rotación (Alta/Media/Baja)
+
+ACTOR -> UI : Hace clic en "Exportar a Excel"
+UI -> UI : Formatea el ranking a hoja de cálculo
+UI --> ACTOR : Inicia la descarga del archivo Excel
+deactivate UI
+
+@enduml

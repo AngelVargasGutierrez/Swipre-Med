@@ -1,0 +1,69 @@
+@startuml Secuencia_CU015_Codigo_MOPGIMED
+
+title "Diagrama de Secuencia — CU015 (fiel al código)\nGenerar Reporte de Ingresos y Salidas · RF-015 · MOPGIMED"
+
+skinparam {
+  backgroundColor    #FFFFFF
+  shadowing          false
+  defaultFontName    Segoe UI
+  defaultFontSize    11
+  defaultFontColor   #1E293B
+  ParticipantPadding 20
+  BoxPadding         10
+  ArrowColor         #B91C1C
+  ArrowThickness     1.5
+}
+
+skinparam actor {
+  BorderColor        #B91C1C
+  BackgroundColor    #FFF1F2
+  FontColor          #7F1D1D
+}
+
+skinparam participant {
+  BorderColor        #1D4ED8
+  BackgroundColor    #EFF6FF
+  FontColor          #1E3A8A
+  FontStyle          Bold
+}
+
+actor "Usuario" as ACTOR
+participant "Reportes.jsx" as UI
+participant "api.js" as API
+participant "reporteController.js" as CTRL
+participant "XLSX Utils" as XLSX
+
+autonumber
+
+ACTOR -> UI : Carga vista (/reportes)
+activate UI
+UI -> API : getMovimientos()
+activate API
+API -> CTRL : GET /api/reportes/movimientos
+activate CTRL
+CTRL --> API : JSON (movimientos mock)
+deactivate CTRL
+API --> UI : Promise.resolve(movs)
+deactivate API
+UI -> UI : setMovimientos(movs)
+UI --> ACTOR : Muestra interfaz base
+
+ACTOR -> UI : Selecciona tarjeta 'Ingresos y Salidas'
+UI -> UI : setTipo('movimientos')
+UI --> ACTOR : Muestra tabla renderizada con movimientos[]
+
+ACTOR -> UI : Clic 'Exportar a Excel'
+UI -> UI : handleExportExcel()
+UI -> XLSX : utils.json_to_sheet(dataToExport)
+activate XLSX
+XLSX --> UI : worksheet
+UI -> XLSX : utils.book_new()
+XLSX --> UI : workbook
+UI -> XLSX : write(workbook, {type: 'array'})
+XLSX --> UI : excelBuffer
+deactivate XLSX
+UI -> UI : Crea Blob y ObjectURL
+UI --> ACTOR : Forzar descarga (link.click)
+deactivate UI
+
+@enduml

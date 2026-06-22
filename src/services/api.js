@@ -84,6 +84,7 @@ export const api = {
   /* Reportes */
   getReporteResumen: () => req('/reportes/resumen'),
   getMovimientos:    () => req('/reportes/movimientos'),
+  getReporteRotacion:() => req('/reportes/rotacion'),
 
   /* Usuarios */
   getUsers:         ()              => req('/users'),

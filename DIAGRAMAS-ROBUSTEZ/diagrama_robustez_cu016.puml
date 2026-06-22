@@ -1,0 +1,69 @@
+@startuml Robustez_CU016_Negocio_MOPGIMED
+
+left to right direction
+
+title "Diagrama de Robustez — CU016 (Lenguaje Natural)\nGenerar Reporte de Mayor Rotación · MOPGIMED"
+
+skinparam {
+  backgroundColor    #FFFFFF
+  shadowing          false
+  defaultFontName    Segoe UI
+  defaultFontSize    10
+  defaultFontColor   #1E293B
+  ArrowColor         #B91C1C
+  ArrowThickness     1.5
+}
+
+skinparam actor {
+  BorderColor        #B91C1C
+  BackgroundColor    #FFF1F2
+  FontColor          #7F1D1D
+  FontStyle          Bold
+}
+
+skinparam boundary {
+  BorderColor        #1D4ED8
+  BackgroundColor    #EFF6FF
+  FontColor          #1E3A8A
+}
+
+skinparam control {
+  BorderColor        #B45309
+  BackgroundColor    #FFFBEB
+  FontColor          #78350F
+}
+
+skinparam entity {
+  BorderColor        #065F46
+  BackgroundColor    #ECFDF5
+  FontColor          #064E3B
+}
+
+actor "Jefatura de Farmacia" as ACTOR
+
+boundary "Módulo de Reportes" as B1
+boundary "Pestaña Mayor Rotación" as B2
+boundary "Archivo Excel" as B3
+
+control "Seleccionar Tipo de Reporte" as C1
+control "Consultar Ranking de Dispensaciones" as C2
+control "Generar Documento Descargable" as C3
+
+entity "Registros de Ventas / Inventario" as E1
+
+ACTOR --> B1 : 1. Ingresa al módulo
+B1 --> C2 : 2. Solicita métricas de rotación
+C2 --> E1 : 3. Busca histórico de dispensaciones
+E1 --> C2 : 4. Retorna ranking
+C2 --> B1 : 5. Muestra opciones listas
+
+ACTOR --> B1 : 6. Elige "Mayor Rotación"
+B1 --> C1 : 7. Cambia vista
+C1 --> B2 : 8. Despliega tabla jerárquica (Alta/Media/Baja)
+
+ACTOR --> B2 : 9. Clic en "Exportar a Excel"
+B2 --> C3 : 10. Procesa el listado de rotación
+C3 --> B3 : 11. Crea archivo Excel
+B3 --> ACTOR : 12. Descarga el archivo
+
+@enduml

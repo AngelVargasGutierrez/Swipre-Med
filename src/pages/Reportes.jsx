@@ -17,11 +17,12 @@ export default function Reportes() {
   const [resumen,    setResumen]    = useState(null);
   const [medicamentos, setMedicamentos] = useState([]);
   const [movimientos, setMovimientos] = useState([]);
+  const [rotacion,    setRotacion]    = useState([]);
   const [loading,    setLoading]    = useState(true);
 
   useEffect(() => {
-    Promise.all([api.getReporteResumen(), api.getMedicamentos(), api.getMovimientos()])
-      .then(([res, meds, movs]) => { setResumen(res); setMedicamentos(meds); setMovimientos(movs); })
+    Promise.all([api.getReporteResumen(), api.getMedicamentos(), api.getMovimientos(), api.getReporteRotacion()])
+      .then(([res, meds, movs, rot]) => { setResumen(res); setMedicamentos(meds); setMovimientos(movs); setRotacion(rot); })
       .finally(() => setLoading(false));
   }, []);
 
@@ -67,6 +68,23 @@ export default function Reportes() {
       colWidths = [
         { wch: 20 }, { wch: 15 }, { wch: 30 }, { wch: 10 }, { wch: 10 }, 
         { wch: 25 }, { wch: 20 }
+      ];
+    } else if (tipo === 'rotacion') {
+      if (!rotacion || rotacion.length === 0) return;
+      dataToExport = rotacion.map(r => ({
+        'Posición': r.posicion,
+        'Código': r.codigo,
+        'Medicamento': r.medicamento,
+        'Laboratorio': r.laboratorio,
+        'Categoría': r.categoria,
+        'Unidades Dispensadas': r.dispensadas,
+        'Stock Actual': r.stock,
+        'Nivel de Rotación': r.nivel
+      }));
+      sheetName = "Mayor Rotación";
+      colWidths = [
+        { wch: 10 }, { wch: 15 }, { wch: 30 }, { wch: 20 }, { wch: 20 }, 
+        { wch: 20 }, { wch: 15 }, { wch: 20 }
       ];
     } else {
       return;
@@ -272,10 +290,40 @@ export default function Reportes() {
       {tipo === 'rotacion' && (
         <div className="card">
           <div className="form-section-title">Reporte de Mayor Rotación</div>
-          <p style={{ color:'#64748b', fontSize:14 }}>
-            Este reporte muestra los medicamentos con mayor número de dispensaciones en el período seleccionado.
-            Conecte con el módulo de ventas para obtener data histórica real.
-          </p>
+          <div className="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pos.</th>
+                  <th>Código</th>
+                  <th>Medicamento</th>
+                  <th>Laboratorio</th>
+                  <th>Categoría</th>
+                  <th>Unid. Dispensadas</th>
+                  <th>Stock Actual</th>
+                  <th>Rotación</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rotacion.map(r => (
+                  <tr key={r.id}>
+                    <td style={{ fontWeight: 900, color: '#334155' }}>#{r.posicion}</td>
+                    <td style={{ fontFamily:'monospace', fontSize:11 }}>{r.codigo}</td>
+                    <td style={{ fontWeight:700 }}>{r.medicamento}</td>
+                    <td>{r.laboratorio}</td>
+                    <td>{r.categoria}</td>
+                    <td style={{ fontWeight:700, color: '#10b981' }}>{r.dispensadas}</td>
+                    <td style={{ fontWeight:700 }}>{r.stock}</td>
+                    <td>
+                      <span className={`badge ${r.nivel === 'Alta' ? 'green' : r.nivel === 'Media' ? 'yellow' : 'red'}`}>
+                        {r.nivel}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
     </>

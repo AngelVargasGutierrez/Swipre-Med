@@ -39,4 +39,20 @@ async function getMovimientos(req, res) {
   }
 }
 
-module.exports = { getResumen, getMovimientos };
+async function getRotacion(req, res) {
+  try {
+    const rotacion = [
+      { id: 1, posicion: 1, codigo: 'FARM-ANL001', medicamento: 'Paracetamol 500mg', laboratorio: 'Laboratorios ABC', categoria: 'Analgésicos', dispensadas: 1200, stock: 1500, nivel: 'Alta' },
+      { id: 2, posicion: 2, codigo: 'FARM-GAS001', medicamento: 'Omeprazol 20mg', laboratorio: 'GastroLab', categoria: 'Antiácidos', dispensadas: 850, stock: 600, nivel: 'Alta' },
+      { id: 3, posicion: 3, codigo: 'FARM-CAR001', medicamento: 'Atorvastatina 20mg', laboratorio: 'CardioLab', categoria: 'Cardiovascular', dispensadas: 600, stock: 800, nivel: 'Media' },
+      { id: 4, posicion: 4, codigo: 'FARM-ALL002', medicamento: 'Cetirizina 10mg', laboratorio: 'AllergyPharma', categoria: 'Antihistamínicos', dispensadas: 400, stock: 350, nivel: 'Media' },
+      { id: 5, posicion: 5, codigo: 'FARM-DER001', medicamento: 'Betametasona Crema', laboratorio: 'TopicalMed', categoria: 'Dermatológicos', dispensadas: 150, stock: 200, nivel: 'Baja' },
+      { id: 6, posicion: 6, codigo: 'FARM-PSI001', medicamento: 'Alprazolam 0.5mg', laboratorio: 'NeuroPharma', categoria: 'Psicotrópicos', dispensadas: 80, stock: 60, nivel: 'Baja' }
+    ];
+    res.json(rotacion);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+}
+
+module.exports = { getResumen, getMovimientos, getRotacion };

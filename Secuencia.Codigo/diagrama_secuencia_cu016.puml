@@ -1,0 +1,69 @@
+@startuml Secuencia_CU016_Codigo_MOPGIMED
+
+title "Diagrama de Secuencia — CU016 (fiel al código)\nGenerar Reporte de Mayor Rotación · RF-016 · MOPGIMED"
+
+skinparam {
+  backgroundColor    #FFFFFF
+  shadowing          false
+  defaultFontName    Segoe UI
+  defaultFontSize    11
+  defaultFontColor   #1E293B
+  ParticipantPadding 20
+  BoxPadding         10
+  ArrowColor         #B91C1C
+  ArrowThickness     1.5
+}
+
+skinparam actor {
+  BorderColor        #B91C1C
+  BackgroundColor    #FFF1F2
+  FontColor          #7F1D1D
+}
+
+skinparam participant {
+  BorderColor        #1D4ED8
+  BackgroundColor    #EFF6FF
+  FontColor          #1E3A8A
+  FontStyle          Bold
+}
+
+actor "Usuario" as ACTOR
+participant "Reportes.jsx" as UI
+participant "api.js" as API
+participant "reporteController.js" as CTRL
+participant "XLSX Utils" as XLSX
+
+autonumber
+
+ACTOR -> UI : Carga vista (/reportes)
+activate UI
+UI -> API : getReporteRotacion()
+activate API
+API -> CTRL : GET /api/reportes/rotacion
+activate CTRL
+CTRL --> API : JSON (rotacion mock)
+deactivate CTRL
+API --> UI : Promise.resolve(rot)
+deactivate API
+UI -> UI : setRotacion(rot)
+UI --> ACTOR : Muestra interfaz base
+
+ACTOR -> UI : Selecciona tarjeta 'Mayor Rotación'
+UI -> UI : setTipo('rotacion')
+UI --> ACTOR : Muestra tabla renderizada con rotacion[]
+
+ACTOR -> UI : Clic 'Exportar a Excel'
+UI -> UI : handleExportExcel()
+UI -> XLSX : utils.json_to_sheet(dataToExport)
+activate XLSX
+XLSX --> UI : worksheet
+UI -> XLSX : utils.book_new()
+XLSX --> UI : workbook
+UI -> XLSX : write(workbook, {type: 'array'})
+XLSX --> UI : excelBuffer
+deactivate XLSX
+UI -> UI : Crea Blob y ObjectURL
+UI --> ACTOR : Forzar descarga (link.click)
+deactivate UI
+
+@enduml

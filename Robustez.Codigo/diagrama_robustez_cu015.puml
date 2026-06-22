@@ -1,0 +1,90 @@
+@startuml Robustez_CU015_Codigo_MOPGIMED
+
+left to right direction
+
+title "Diagrama de Robustez — CU015 (fiel al código)\nGenerar Reporte de Ingresos y Salidas · RF-015 · MOPGIMED"
+
+skinparam {
+  backgroundColor    #FFFFFF
+  shadowing          false
+  defaultFontName    Segoe UI
+  defaultFontSize    10
+  defaultFontColor   #1E293B
+  ArrowColor         #B91C1C
+  ArrowThickness     1.5
+  ArrowFontSize      9
+}
+
+skinparam actor {
+  BorderColor        #B91C1C
+  BackgroundColor    #FFF1F2
+  FontColor          #7F1D1D
+  FontStyle          Bold
+}
+
+skinparam boundary {
+  BorderColor        #1D4ED8
+  BackgroundColor    #EFF6FF
+  FontColor          #1E3A8A
+}
+
+skinparam control {
+  BorderColor        #B45309
+  BackgroundColor    #FFFBEB
+  FontColor          #78350F
+}
+
+skinparam entity {
+  BorderColor        #065F46
+  BackgroundColor    #ECFDF5
+  FontColor          #064E3B
+}
+
+skinparam package {
+  BorderColor        #CBD5E1
+  BackgroundColor    #F8FAFC
+  FontStyle          Bold
+}
+
+actor "Usuario\n(Jefatura / Logística)" as ACTOR
+
+package "Frontera  —  Reportes.jsx" as PKG_B {
+  boundary "B1 — Selector de Reporte\nTarjeta 'Ingresos y Salidas'" as B1
+  boundary "B2 — useEffect()\nCarga inicial" as B2
+  boundary "B3 — Tabla Movimientos\nRender de <tbody>" as B3
+  boundary "B4 — Botón Exportar\n'Exportar a Excel'" as B4
+}
+
+package "Control  —  Frontend (React / API)" as PKG_CF {
+  control "C1 — setTipo('movimientos')\nActualiza estado" as C1
+  control "C2 — api.getMovimientos()\nLlamada HTTP GET" as C2
+  control "C3 — handleExportExcel()\nLógica XLSX" as C3
+}
+
+package "Control  —  Backend (Node.js)" as PKG_CB {
+  control "C4 — reporteController\ngetMovimientos()" as C4
+}
+
+package "Entidad  —  Datos" as PKG_E {
+  entity "E1 — state: movimientos[]\nEstado React" as E1
+  entity "E2 — JSON Movimientos\nDatos Simulados" as E2
+}
+
+ACTOR --> B1 : 1. Selecciona tipo
+B1 --> C1 : 2. onClick()
+C1 --> E1 : 3. setea tipo === 'movimientos'\nRenderiza UI
+
+B2 --> C2 : 4. Al montar componente
+C2 --> C4 : 5. Petición GET /api/reportes/movimientos
+C4 --> E2 : 6. Genera mock data
+E2 --> C4 : 7. Retorna JSON
+C4 --> C2 : 8. Responde 200 OK
+C2 --> E1 : 9. setMovimientos(data)
+E1 --> B3 : 10. Dibuja tabla
+
+ACTOR --> B4 : 11. Clic 'Exportar a Excel'
+B4 --> C3 : 12. handleExportExcel()
+C3 --> E1 : 13. Lee movimientos[]
+C3 --> ACTOR : 14. Descarga Reporte_MOPGIMED...xlsx
+
+@enduml
