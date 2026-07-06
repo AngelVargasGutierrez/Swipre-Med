@@ -67,7 +67,7 @@ export default function Analytics() {
       <div className="charts-grid" style={{ marginBottom: '24px' }}>
         <div className="chart-card">
           <div className="chart-title" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            Predicción de Demanda (IA) - Próximos Meses
+            Predicción de Demanda (IA) por Producto - Mes Siguiente
           </div>
           <ResponsiveContainer width="100%" height={260}>
             <AreaChart data={prediccionDemanda}>
