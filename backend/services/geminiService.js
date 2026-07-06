@@ -134,7 +134,7 @@ async function generarVariantesFarmaceuticas(nombreBase) {
 
   const prompt = `Eres un farmacéutico experto. El usuario busca el medicamento: "${base}".
 
-Devuelve ÚNICAMENTE un arreglo JSON con **EXACTAMENTE 8 opciones DISTINTAS** de ese medicamento, obligatoriamente combinando diferentes presentaciones (Tabletas, Cápsulas, Jarabe, Inyectable, Gotas, etc) y diferentes marcas/laboratorios (Pfizer, Bayer, Genfar, MK, La Sante, Genérico, etc).
+Devuelve ÚNICAMENTE un arreglo JSON con **EXACTAMENTE 6 opciones DISTINTAS** de ese medicamento, obligatoriamente combinando diferentes presentaciones (Tabletas, Cápsulas, Jarabe, Inyectable, Gotas, etc) y diferentes marcas/laboratorios (Pfizer, Bayer, Genfar, MK, La Sante, Genérico, etc).
 
 REGLA DE ORO: Todas las opciones DEBEN comenzar con el texto exacto que buscó el usuario ("${base}"). No pongas la marca comercial al principio. 
 Usa estrictamente este formato: "[Principio Activo] [Dosis] [Presentación] ([Marca Comercial] - [Laboratorio])".
@@ -195,10 +195,11 @@ Solo JSON, sin markdown.`;
     .map(x => ({
       nombre: x.nombre.trim(),
       categoria: (x.categoria || 'General').trim(),
+      laboratorio: (x.laboratorio || '').trim(),
       presentacion: (x.presentacion || x.nombre).trim(),
       fuente: 'Gemini IA',
     }))
-    .slice(0, 8);
+    .slice(0, 6);
 }
 
 module.exports = { generarSugerenciasFarmaceuticas, generarVariantesFarmaceuticas };
