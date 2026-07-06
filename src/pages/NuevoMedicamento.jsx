@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Search, CheckCircle, FlaskConical } from 'lucide-react';
+import { ArrowLeft, Search, CheckCircle, FlaskConical, Sparkles } from 'lucide-react';
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 
@@ -16,37 +16,34 @@ export default function NuevoMedicamento() {
   const navigate = useNavigate();
   const onBack = () => navigate(-1);
 
+  const [modo, setModo] = useState('existente'); // 'existente' | 'nuevo'
+
+  // ==========================================
+  // ESTADO: MODO EXISTENTE
+  // ==========================================
   const [laboratorios, setLaboratorios] = useState([]);
   const [existentes,   setExistentes]   = useState([]);
-
   const [labSelected, setLabSelected] = useState('');
-
   const [medSearch,    setMedSearch]    = useState('');
   const [suggestions,  setSuggestions]  = useState([]);
   const [showDropdown, setShowDropdown] = useState(false);
   const [noResults,    setNoResults]    = useState(false);
   const [medSelected,  setMedSelected]  = useState(null);
+  const [loteExistente, setLoteExistente] = useState(LOTE_EMPTY);
 
-  const [lote,   setLoteData] = useState(LOTE_EMPTY);
-  const [saving, setSaving]   = useState(false);
+  // ==========================================
+  // ESTADO: MODO NUEVO CON IA
+  // ==========================================
+  const [medNuevo, setMedNuevo] = useState({ nombre: '', categoria: '', laboratorio: '' });
+  const [loteNuevo, setLoteNuevo] = useState(LOTE_EMPTY);
+  const [buscandoIA, setBuscandoIA] = useState(false);
+  const [iaMessage, setIaMessage] = useState('');
+
+  // ==========================================
+  // ESTADO: GENERAL
+  // ==========================================
+  const [saving, setSaving] = useState(false);
   const [ok,     setOk]       = useState(false);
-
-  const getMatches = useCallback((query) => {
-    if (!labSelected) return [];
-    const q = query.trim().toLowerCase();
-    return existentes
-      .filter(m =>
-        norm(m.laboratorio) === norm(labSelected) &&
-        (!q || m.nombre.toLowerCase().includes(q))
-      )
-      .slice(0, 6);
-  }, [labSelected, existentes]);
-
-  const showSuggestions = useCallback((matches, query = '') => {
-    setSuggestions(matches);
-    setShowDropdown(matches.length > 0);
-    setNoResults(matches.length === 0 && !!labSelected && query.trim().length > 0);
-  }, [labSelected]);
 
   useEffect(() => {
     Promise.all([api.getLaboratorios(), api.getMedicamentos()])
@@ -56,6 +53,23 @@ export default function NuevoMedicamento() {
       })
       .catch(console.error);
   }, []);
+
+  // ====== LOGICA: MODO EXISTENTE ======
+  const getMatches = useCallback((query) => {
+    if (!labSelected) return [];
+    const q = query.trim().toLowerCase();
+    return existentes
+      .filter(m =>
+        norm(m.laboratorio) === norm(labSelected) &&
+        (!q || m.nombre.toLowerCase().includes(q))
+      ).slice(0, 6);
+  }, [labSelected, existentes]);
+
+  const showSuggestions = useCallback((matches, query = '') => {
+    setSuggestions(matches);
+    setShowDropdown(matches.length > 0);
+    setNoResults(matches.length === 0 && !!labSelected && query.trim().length > 0);
+  }, [labSelected]);
 
   function handleLabChange(e) {
     const lab = e.target.value.trim();
@@ -71,22 +85,11 @@ export default function NuevoMedicamento() {
     const val = e.target.value;
     setMedSearch(val);
     setMedSelected(null);
-
     if (!labSelected) {
-      setSuggestions([]);
-      setShowDropdown(false);
-      setNoResults(false);
-      return;
+      setSuggestions([]); setShowDropdown(false); setNoResults(false); return;
     }
-
     const matches = getMatches(val);
     showSuggestions(matches, val);
-  }
-
-  function handleSearchFocus() {
-    if (!labSelected || medSelected) return;
-    const matches = getMatches(medSearch);
-    showSuggestions(matches, medSearch);
   }
 
   function selectSuggestion(m) {
@@ -97,63 +100,101 @@ export default function NuevoMedicamento() {
     setNoResults(false);
   }
 
-  function setField(field, value) {
-    setLoteData(f => ({ ...f, [field]: value }));
-  }
-
-  async function handleSubmit(e) {
+  async function submitExistente(e) {
     e.preventDefault();
-    if (!medSelected) {
-      alert('Selecciona un medicamento de las sugerencias del buscador.');
-      return;
-    }
-    const { costoUnit, precioVenta, stockMin, stockInicial, lote: loteNum, vencimiento } = lote;
-    if (!loteNum || !vencimiento) {
-      alert('Número de lote y fecha de vencimiento son obligatorios.');
-      return;
-    }
-    if (Number(costoUnit) <= 0) {
-      alert('El costo unitario de compra debe ser mayor a 0.');
-      return;
-    }
-    if (Number(precioVenta) < 0 || Number(stockMin) < 0 || Number(stockInicial) < 0) {
-      alert('Precio y stocks no pueden ser negativos.');
-      return;
-    }
-    if (Number(stockInicial) <= 0) {
-      alert('El stock inicial del lote debe ser mayor a 0.');
-      return;
-    }
-
+    if (!medSelected) return alert('Selecciona un medicamento de las sugerencias.');
+    const { costoUnit, precioVenta, stockMin, stockInicial, lote, vencimiento } = loteExistente;
+    if (!lote || !vencimiento) return alert('Lote y vencimiento obligatorios.');
+    if (Number(stockInicial) <= 0) return alert('Stock inicial debe ser mayor a 0.');
+    
     setSaving(true);
     try {
       const vencFmt = vencimiento.split('-').reverse().join('/');
       await api.registrarLote(medSelected.id, {
-        lote:         loteNum,
-        vencimiento:  vencFmt,
-        costoUnit:    parseFloat(costoUnit),
-        precioVenta:  parseFloat(precioVenta)  || 0,
-        stockMin:     parseInt(stockMin, 10)   || 0,
+        lote, vencimiento: vencFmt,
+        costoUnit: parseFloat(costoUnit),
+        precioVenta: parseFloat(precioVenta) || 0,
+        stockMin: parseInt(stockMin, 10) || 0,
         stockInicial: parseInt(stockInicial, 10),
-        rSanitario:   lote.rSanitario,
-        usuario:      user?.name || user?.username || 'Sistema',
+        rSanitario: loteExistente.rSanitario,
+        usuario: user?.name || user?.username || 'Sistema',
       });
       setOk(true);
       setTimeout(() => onBack(), 1800);
-    } catch (err) {
-      alert(`Error: ${err.message}`);
-      setSaving(false);
+    } catch (err) { alert(`Error: ${err.message}`); setSaving(false); }
+  }
+
+  // ====== LOGICA: MODO NUEVO CON IA ======
+  async function handleSugerirIA() {
+    if (!medNuevo.nombre.trim()) return alert('Escribe al menos una palabra para buscar con IA');
+    setBuscandoIA(true);
+    setIaMessage('Consultando a Gemini IA...');
+    try {
+      const sugs = await api.getSugerenciasIA(medNuevo.nombre);
+      if (sugs && sugs.length > 0) {
+        const top = sugs[0];
+        setMedNuevo(prev => ({
+          ...prev,
+          nombre: top.nombre,
+          categoria: top.categoria,
+          laboratorio: top.laboratorio || prev.laboratorio
+        }));
+        setLoteNuevo(prev => ({
+          ...prev,
+          stockMin: top.stock_minimo || 20
+        }));
+        setIaMessage('✨ ¡Datos autocompletados por IA con éxito!');
+      } else {
+        setIaMessage('⚠️ La IA no encontró sugerencias claras. Por favor ingresa los datos manualmente.');
+      }
+    } catch (error) {
+      console.error(error);
+      setIaMessage('❌ Error conectando con la IA: ' + error.message);
+    } finally {
+      setBuscandoIA(false);
     }
   }
 
+  async function submitNuevo(e) {
+    e.preventDefault();
+    if (!medNuevo.nombre || !medNuevo.categoria || !medNuevo.laboratorio) {
+      return alert('Completa nombre, categoría y laboratorio.');
+    }
+    const { costoUnit, precioVenta, stockMin, stockInicial, lote, vencimiento, rSanitario } = loteNuevo;
+    if (!lote || !vencimiento) return alert('Lote y vencimiento obligatorios.');
+    if (Number(stockInicial) <= 0) return alert('Stock inicial debe ser mayor a 0.');
+
+    setSaving(true);
+    try {
+      const vencFmt = vencimiento.split('-').reverse().join('/');
+      const payload = {
+        codigo: 'GEN-' + Date.now().toString().slice(-6),
+        nombre: medNuevo.nombre,
+        categoria: medNuevo.categoria,
+        laboratorio: medNuevo.laboratorio,
+        rSanitario,
+        lote,
+        vencimiento: vencFmt,
+        costoUnit: parseFloat(costoUnit),
+        precioVenta: parseFloat(precioVenta) || 0,
+        stockMin: parseInt(stockMin, 10) || 0,
+        stock: parseInt(stockInicial, 10),
+        role: user?.role || 'logistica'
+      };
+
+      await api.createMedicamento(payload);
+      
+      setOk(true);
+      setTimeout(() => onBack(), 1800);
+    } catch (err) { alert(`Error: ${err.message}`); setSaving(false); }
+  }
+
+
   if (ok) {
     return (
-      <div style={{
-        display: 'flex', flexDirection: 'column', alignItems: 'center',
-        justifyContent: 'center', minHeight: 340, gap: 18,
-      }}>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: 340, gap: 18 }}>
         <CheckCircle size={64} color="#22c55e" />
-        <h2 style={{ color: '#22c55e', margin: 0 }}>Lote registrado correctamente.</h2>
+        <h2 style={{ color: '#22c55e', margin: 0 }}>Guardado correctamente.</h2>
         <p style={{ color: '#64748b' }}>Stock actualizado. Redirigiendo al listado…</p>
       </div>
     );
@@ -165,217 +206,217 @@ export default function NuevoMedicamento() {
         <ArrowLeft size={16} /> Volver a Medicamentos
       </button>
 
-      <h1 className="page-title">Registrar lote — medicamento existente</h1>
-      <p className="page-subtitle">
-        Busca un medicamento ya catalogado y registra los datos del nuevo lote físico.
-      </p>
+      <h1 className="page-title">Registrar Inventario</h1>
+      
+      {/* TABS CONTROLS */}
+      <div style={{ display: 'flex', gap: '10px', marginBottom: '20px', borderBottom: '2px solid #e2e8f0', paddingBottom: '10px' }}>
+        <button 
+          type="button"
+          onClick={() => setModo('existente')}
+          style={{ 
+            padding: '10px 20px', borderRadius: '6px', border: 'none', cursor: 'pointer', fontWeight: 'bold',
+            background: modo === 'existente' ? '#3b82f6' : '#f1f5f9',
+            color: modo === 'existente' ? '#fff' : '#64748b'
+          }}
+        >
+          Lote de Producto Existente
+        </button>
+        <button 
+          type="button"
+          onClick={() => setModo('nuevo')}
+          style={{ 
+            padding: '10px 20px', borderRadius: '6px', border: 'none', cursor: 'pointer', fontWeight: 'bold',
+            background: modo === 'nuevo' ? '#8b5cf6' : '#f1f5f9',
+            color: modo === 'nuevo' ? '#fff' : '#64748b',
+            display: 'flex', alignItems: 'center', gap: '6px'
+          }}
+        >
+          <Sparkles size={16} /> Producto Nuevo (IA)
+        </button>
+      </div>
 
-      <form onSubmit={handleSubmit} autoComplete="off">
+      {modo === 'existente' ? (
+        <form onSubmit={submitExistente} autoComplete="off">
+          <p className="page-subtitle">Busca un medicamento ya catalogado y registra los datos del nuevo lote físico.</p>
+          
+          <div className="form-section">
+            <div className="search-card" style={{ marginBottom: 0 }}>
+              <div className="search-card-title"><Search size={18} /> Buscar medicamento en catálogo</div>
+              <div className="form-group">
+                <label className="form-label">Laboratorio fabricante *</label>
+                <select className="form-select" value={labSelected} onChange={handleLabChange}>
+                  <option value="">-- Seleccionar laboratorio --</option>
+                  {laboratorios.map(l => <option key={l} value={l}>{l}</option>)}
+                </select>
+              </div>
 
-        <div className="form-section">
-          <div className="search-card" style={{ marginBottom: 0 }}>
-            <div className="search-card-title">
-              <Search size={18} /> Buscar medicamento en catálogo
-            </div>
-            <div className="search-card-desc">
-              Selecciona el laboratorio y escribe el nombre; el sistema muestra hasta 6 coincidencias.
-              Al elegir una, se completan nombre, laboratorio y categoría (solo lectura).
-            </div>
-
-            <div className="form-group">
-              <label className="form-label">Paso 1: Laboratorio fabricante *</label>
-              <select className="form-select" value={labSelected} onChange={handleLabChange}>
-                <option value="">-- Seleccionar laboratorio --</option>
-                {laboratorios.map(l => <option key={l} value={l}>{l}</option>)}
-              </select>
-            </div>
-
-            <div className="form-group" style={{ marginBottom: 0 }}>
-              <label className="form-label">Paso 2: Buscar medicamento *</label>
-
-              {!labSelected ? (
-                <div className="search-placeholder">
-                  Primero selecciona un laboratorio para habilitar la búsqueda
-                </div>
-              ) : (
-                <div className="med-search-wrap">
-                  <Search size={15} className="med-search-icon" />
-                  <input
-                    className="form-input med-search-input"
-                    placeholder="Escribe el nombre del medicamento…"
-                    value={medSearch}
-                    onChange={handleMedSearch}
-                    onFocus={handleSearchFocus}
-                    onBlur={() => setTimeout(() => setShowDropdown(false), 220)}
-                    disabled={!!medSelected}
-                    aria-autocomplete="list"
-                    aria-expanded={showDropdown}
-                    aria-controls="med-suggestions-list"
-                  />
-                  {medSelected && (
-                    <button
-                      type="button"
-                      className="med-search-clear"
-                      onClick={() => {
-                        setMedSelected(null);
-                        setMedSearch('');
-                        setNoResults(false);
-                        showSuggestions(getMatches(''), '');
-                      }}
-                    >
-                      Cambiar
-                    </button>
-                  )}
-
-                  {showDropdown && suggestions.length > 0 && (
-                    <ul
-                      id="med-suggestions-list"
-                      className="med-autocomplete-dropdown"
-                      role="listbox"
-                    >
-                      <li className="med-autocomplete-header" role="presentation">
-                        {suggestions.length} sugerencia{suggestions.length > 1 ? 's' : ''}
-                      </li>
-                      {suggestions.map((m) => (
-                        <li
-                          key={m.id}
-                          role="option"
-                          className="med-autocomplete-item"
-                          onMouseDown={(e) => { e.preventDefault(); selectSuggestion(m); }}
-                        >
-                          <FlaskConical size={15} color="#6366f1" />
-                          <div>
-                            <div className="med-autocomplete-name">{m.nombre}</div>
-                            <div className="med-autocomplete-meta">
-                              {m.categoria} · Stock actual: {m.stock}
-                            </div>
-                          </div>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-
-                  {noResults && medSearch.trim() && !medSelected && (
-                    <div className="med-autocomplete-empty">
-                      No hay coincidencias para &quot;{medSearch}&quot; en este laboratorio.
-                    </div>
-                  )}
-                </div>
-              )}
-
-              <div className="ai-tip" style={{ marginTop: 10 }}>
-                <span>ℹ️</span>
-                <span>Escribe al menos una letra o haz clic en el campo para ver sugerencias (máx. 6).</span>
+              <div className="form-group" style={{ marginBottom: 0 }}>
+                <label className="form-label">Buscar medicamento *</label>
+                {!labSelected ? (
+                  <div className="search-placeholder">Primero selecciona un laboratorio</div>
+                ) : (
+                  <div className="med-search-wrap">
+                    <Search size={15} className="med-search-icon" />
+                    <input
+                      className="form-input med-search-input"
+                      placeholder="Escribe el nombre…"
+                      value={medSearch}
+                      onChange={handleMedSearch}
+                      onFocus={() => { if (!medSelected) showSuggestions(getMatches(medSearch), medSearch) }}
+                      onBlur={() => setTimeout(() => setShowDropdown(false), 220)}
+                      disabled={!!medSelected}
+                    />
+                    {medSelected && (
+                      <button type="button" className="med-search-clear" onClick={() => {
+                        setMedSelected(null); setMedSearch('');
+                      }}>Cambiar</button>
+                    )}
+                    {showDropdown && suggestions.length > 0 && (
+                      <ul className="med-autocomplete-dropdown">
+                        {suggestions.map((m) => (
+                          <li key={m.id} className="med-autocomplete-item" onMouseDown={(e) => { e.preventDefault(); selectSuggestion(m); }}>
+                            <FlaskConical size={15} color="#6366f1" />
+                            <div><div className="med-autocomplete-name">{m.nombre}</div></div>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
           </div>
-        </div>
 
-        <div className="form-section">
-          <div className="form-section-title">Información del medicamento (catálogo)</div>
-
-          <div className="form-group">
-            <label className="form-label">Nombre del medicamento *</label>
-            <input
-              className="form-input field-readonly"
-              placeholder="Selecciona una sugerencia del paso 2…"
-              value={medSelected ? medSelected.nombre : ''}
-              readOnly
-            />
-          </div>
-
-          <div className="form-row">
-            <div className="form-group">
-              <label className="form-label">Laboratorio *</label>
-              <input
-                className="form-input field-readonly field-lab"
-                value={medSelected ? medSelected.laboratorio : labSelected}
-                readOnly
-              />
+          <div className="manual-section">
+            <div className="manual-section-title">Datos del nuevo lote físico</div>
+            <div className="form-row">
+              <div className="form-group">
+                <label className="form-label">Número de lote *</label>
+                <input className="form-input" value={loteExistente.lote} onChange={e => setLoteExistente(f => ({ ...f, lote: e.target.value }))} required />
+              </div>
+              <div className="form-group">
+                <label className="form-label">Vencimiento *</label>
+                <input className="form-input" type="date" value={loteExistente.vencimiento} onChange={e => setLoteExistente(f => ({ ...f, vencimiento: e.target.value }))} required />
+              </div>
             </div>
-            <div className="form-group">
-              <label className="form-label">Categoría *</label>
-              <input
-                className="form-input field-readonly"
-                value={medSelected ? medSelected.categoria : ''}
-                placeholder="—"
-                readOnly
-              />
+            <div className="form-row">
+              <div className="form-group">
+                <label className="form-label">Costo unitario *</label>
+                <input className="form-input" type="number" step="0.01" value={loteExistente.costoUnit} onChange={e => setLoteExistente(f => ({ ...f, costoUnit: e.target.value }))} required />
+              </div>
+              <div className="form-group">
+                <label className="form-label">Precio de venta *</label>
+                <input className="form-input" type="number" step="0.01" value={loteExistente.precioVenta} onChange={e => setLoteExistente(f => ({ ...f, precioVenta: e.target.value }))} required />
+              </div>
             </div>
-          </div>
-        </div>
-
-        <div className="manual-section">
-          <div className="manual-section-title">Datos del nuevo lote físico</div>
-          <div className="manual-section-desc">Completa según boleta de compra y etiqueta del producto</div>
-
-          <div className="form-row">
-            <div className="form-group">
-              <label className="form-label">Número de lote *</label>
-              <input className="form-input" placeholder="Ej: PAR-2024-001"
-                value={lote.lote} onChange={e => setField('lote', e.target.value)} required />
-            </div>
-            <div className="form-group">
-              <label className="form-label">Fecha de vencimiento (DD/MM/AAAA) *</label>
-              <input className="form-input" type="date"
-                value={lote.vencimiento} onChange={e => setField('vencimiento', e.target.value)} required />
+            <div className="form-row">
+              <div className="form-group">
+                <label className="form-label">Stock Mínimo *</label>
+                <input className="form-input" type="number" value={loteExistente.stockMin} onChange={e => setLoteExistente(f => ({ ...f, stockMin: e.target.value }))} required />
+              </div>
+              <div className="form-group">
+                <label className="form-label">Stock Inicial *</label>
+                <input className="form-input" type="number" value={loteExistente.stockInicial} onChange={e => setLoteExistente(f => ({ ...f, stockInicial: e.target.value }))} required />
+              </div>
             </div>
           </div>
 
-          <div className="form-row">
-            <div className="form-group">
-              <label className="form-label">
-                Costo unitario de compra ($) * <span className="label-hint">(según boleta)</span>
-              </label>
-              <input className="form-input" type="number" min="0.01" step="0.01" placeholder="0.00"
-                value={lote.costoUnit} onChange={e => setField('costoUnit', e.target.value)} required />
-            </div>
-            <div className="form-group">
-              <label className="form-label">Precio de venta al público ($) *</label>
-              <input className="form-input" type="number" min="0" step="0.01" placeholder="0.00"
-                value={lote.precioVenta} onChange={e => setField('precioVenta', e.target.value)} required />
-            </div>
-          </div>
-
-          <div className="form-row">
-            <div className="form-group">
-              <label className="form-label">
-                Stock mínimo de seguridad * <span className="label-hint">(política interna)</span>
-              </label>
-              <input className="form-input" type="number" min="0" placeholder="0"
-                value={lote.stockMin} onChange={e => setField('stockMin', e.target.value)} required />
-            </div>
-            <div className="form-group">
-              <label className="form-label">Stock inicial de este lote *</label>
-              <input className="form-input" type="number" min="1" placeholder="0"
-                value={lote.stockInicial} onChange={e => setField('stockInicial', e.target.value)} required />
-            </div>
-          </div>
-
-          <div className="form-group">
-            <label className="form-label">
-              Registro sanitario <span className="label-hint">(opcional)</span>
-            </label>
-            <input className="form-input" placeholder="Ej: RSS-001-2024"
-              value={lote.rSanitario} onChange={e => setField('rSanitario', e.target.value)} />
-          </div>
-        </div>
-
-        <div style={{ display: 'flex', gap: 12 }}>
-          <button
-            type="submit"
-            className="btn btn-primary"
-            style={{ flex: 1, justifyContent: 'center', padding: '14px' }}
-            disabled={saving || !medSelected}
-          >
+          <button type="submit" className="btn btn-primary" style={{ width: '100%', padding: '14px' }} disabled={saving || !medSelected}>
             {saving ? 'Guardando…' : 'Registrar lote'}
           </button>
-          <button type="button" className="btn btn-secondary" onClick={onBack} disabled={saving}>
-            Cancelar
-          </button>
-        </div>
+        </form>
+      ) : (
+        <form onSubmit={submitNuevo} autoComplete="off">
+          <p className="page-subtitle">Registra un fármaco completamente nuevo en el catálogo usando el Asistente de IA.</p>
+          
+          <div className="form-section" style={{ borderLeft: '4px solid #8b5cf6' }}>
+            <div className="form-section-title" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Sparkles size={18} color="#8b5cf6" /> Autocompletado con Inteligencia Artificial
+            </div>
+            <div className="form-row" style={{ alignItems: 'flex-end' }}>
+              <div className="form-group" style={{ flex: 1, marginBottom: 0 }}>
+                <label className="form-label">Escribe el nombre comercial o principio activo</label>
+                <input 
+                  className="form-input" 
+                  placeholder="Ej: Amoxicilina 500mg Cápsula..." 
+                  value={medNuevo.nombre}
+                  onChange={e => setMedNuevo(f => ({ ...f, nombre: e.target.value }))}
+                />
+              </div>
+              <button 
+                type="button" 
+                onClick={handleSugerirIA}
+                disabled={buscandoIA}
+                style={{
+                  background: '#8b5cf6', color: '#fff', border: 'none', padding: '11px 20px',
+                  borderRadius: '6px', fontWeight: 'bold', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px',
+                  marginBottom: '1px'
+                }}
+              >
+                {buscandoIA ? 'Consultando...' : 'Autocompletar ✨'}
+              </button>
+            </div>
+            {iaMessage && <div style={{ marginTop: '12px', fontSize: '14px', color: '#6d28d9', background: '#f5f3ff', padding: '10px', borderRadius: '6px' }}>{iaMessage}</div>}
+            
+            <div className="form-row" style={{ marginTop: '20px' }}>
+              <div className="form-group">
+                <label className="form-label">Nombre Estandarizado *</label>
+                <input className="form-input" value={medNuevo.nombre} onChange={e => setMedNuevo(f => ({ ...f, nombre: e.target.value }))} required />
+              </div>
+              <div className="form-group">
+                <label className="form-label">Categoría Terapéutica *</label>
+                <input className="form-input" value={medNuevo.categoria} onChange={e => setMedNuevo(f => ({ ...f, categoria: e.target.value }))} required />
+              </div>
+              <div className="form-group">
+                <label className="form-label">Laboratorio *</label>
+                <input className="form-input" value={medNuevo.laboratorio} onChange={e => setMedNuevo(f => ({ ...f, laboratorio: e.target.value }))} required />
+              </div>
+            </div>
+          </div>
 
-      </form>
+          <div className="manual-section">
+            <div className="manual-section-title">Datos del primer lote físico</div>
+            <div className="form-row">
+              <div className="form-group">
+                <label className="form-label">Número de lote *</label>
+                <input className="form-input" value={loteNuevo.lote} onChange={e => setLoteNuevo(f => ({ ...f, lote: e.target.value }))} required />
+              </div>
+              <div className="form-group">
+                <label className="form-label">Vencimiento *</label>
+                <input className="form-input" type="date" value={loteNuevo.vencimiento} onChange={e => setLoteNuevo(f => ({ ...f, vencimiento: e.target.value }))} required />
+              </div>
+            </div>
+            <div className="form-row">
+              <div className="form-group">
+                <label className="form-label">Costo unitario *</label>
+                <input className="form-input" type="number" step="0.01" value={loteNuevo.costoUnit} onChange={e => setLoteNuevo(f => ({ ...f, costoUnit: e.target.value }))} required />
+              </div>
+              <div className="form-group">
+                <label className="form-label">Precio de venta *</label>
+                <input className="form-input" type="number" step="0.01" value={loteNuevo.precioVenta} onChange={e => setLoteNuevo(f => ({ ...f, precioVenta: e.target.value }))} required />
+              </div>
+            </div>
+            <div className="form-row">
+              <div className="form-group">
+                <label className="form-label">Stock Mínimo (IA Sugiere) *</label>
+                <input className="form-input" type="number" value={loteNuevo.stockMin} onChange={e => setLoteNuevo(f => ({ ...f, stockMin: e.target.value }))} required />
+              </div>
+              <div className="form-group">
+                <label className="form-label">Stock Inicial *</label>
+                <input className="form-input" type="number" value={loteNuevo.stockInicial} onChange={e => setLoteNuevo(f => ({ ...f, stockInicial: e.target.value }))} required />
+              </div>
+            </div>
+            <div className="form-group">
+              <label className="form-label">Registro Sanitario</label>
+              <input className="form-input" value={loteNuevo.rSanitario} onChange={e => setLoteNuevo(f => ({ ...f, rSanitario: e.target.value }))} />
+            </div>
+          </div>
+
+          <button type="submit" className="btn btn-primary" style={{ width: '100%', padding: '14px', background: '#8b5cf6', borderColor: '#7c3aed' }} disabled={saving}>
+            {saving ? 'Guardando Nuevo Medicamento…' : 'Registrar Nuevo Medicamento'}
+          </button>
+        </form>
+      )}
     </>
   );
 }

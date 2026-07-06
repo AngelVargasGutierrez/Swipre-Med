@@ -1,0 +1,61 @@
+@startuml Secuencia_CU013_Negocio_MOPGIMED
+
+title "Diagrama de Secuencia — CU013 (Lenguaje Natural)\nGenerar Reporte General · MOPGIMED"
+
+skinparam {
+  backgroundColor    #FFFFFF
+  shadowing          false
+  defaultFontName    Segoe UI
+  defaultFontSize    11
+  defaultFontColor   #1E293B
+  ParticipantPadding 20
+  BoxPadding         10
+  ArrowColor         #B91C1C
+  ArrowThickness     1.5
+}
+
+skinparam actor {
+  BorderColor        #B91C1C
+  BackgroundColor    #FFF1F2
+  FontColor          #7F1D1D
+}
+
+skinparam participant {
+  BorderColor        #1D4ED8
+  BackgroundColor    #EFF6FF
+  FontColor          #1E3A8A
+  FontStyle          Bold
+}
+
+actor "Jefatura / Logística" as ACTOR
+participant "Interfaz Módulo Reportes" as UI
+participant "Gestor de Reportes" as CTRL
+participant "Base de Datos Inventario" as DB
+
+autonumber
+
+ACTOR -> UI : Ingresa a la sección de Reportes y selecciona "Reporte General"
+activate UI
+UI -> CTRL : Solicita reporte general e indicadores consolidados
+activate CTRL
+CTRL -> DB : Consulta inventario completo y movimientos históricos
+activate DB
+DB --> CTRL : Devuelve datos (valorización total, índices de rotación)
+deactivate DB
+CTRL --> UI : Retorna resumen consolidado con mayor/menor demanda
+deactivate CTRL
+UI --> ACTOR : Muestra la pantalla con indicadores y tabla del inventario
+
+ACTOR -> UI : Aplica filtros de "Fecha"
+UI -> CTRL : Solicita recalcular indicadores para nuevas fechas
+activate CTRL
+CTRL -> DB : Consulta inventario y movimientos en rango de tiempo
+activate DB
+DB --> CTRL : Devuelve datos filtrados
+deactivate DB
+CTRL --> UI : Retorna resumen actualizado
+deactivate CTRL
+UI --> ACTOR : Actualiza y visualiza los balances del periodo seleccionado
+deactivate UI
+
+@enduml

@@ -33,6 +33,7 @@ participant "Dashboard.jsx" as DASH
 participant "Analytics.jsx" as ANA
 participant "api.js" as API
 participant "Backend / IA" as BACK
+participant "HuggingFace API (LSTM)" as HF_API
 
 autonumber
 
@@ -62,6 +63,10 @@ ANA -> API : getAnalytics()
 activate API
 API -> BACK : GET /api/analytics
 activate BACK
+BACK -> HF_API : POST /predict (Histórico JSON)
+activate HF_API
+HF_API --> BACK : Predicción (Modelo LSTM)
+deactivate HF_API
 BACK --> API : JSON (Predicción IA, Tendencias, Insights)
 deactivate BACK
 API --> ANA : Promise.resolve(analytics)

@@ -1,0 +1,71 @@
+@startuml Secuencia_CU013_Codigo_MOPGIMED
+
+title "Diagrama de Secuencia — CU013 (fiel al código)\nGenerar Reporte General · RF-013 · MOPGIMED"
+
+skinparam {
+  backgroundColor    #FFFFFF
+  shadowing          false
+  defaultFontName    Segoe UI
+  defaultFontSize    11
+  defaultFontColor   #1E293B
+  ParticipantPadding 20
+  BoxPadding         10
+  ArrowColor         #B91C1C
+  ArrowThickness     1.5
+}
+
+skinparam actor {
+  BorderColor        #B91C1C
+  BackgroundColor    #FFF1F2
+  FontColor          #7F1D1D
+}
+
+skinparam participant {
+  BorderColor        #1D4ED8
+  BackgroundColor    #EFF6FF
+  FontColor          #1E3A8A
+  FontStyle          Bold
+}
+
+actor "Usuario (Jefatura/Logística)" as ACTOR
+participant "Reportes.jsx" as UI
+participant "api.js" as API
+participant "reporteController.js" as CTRL
+
+autonumber
+
+ACTOR -> UI : Carga vista (/reportes) y selecciona 'Reporte General'
+activate UI
+UI -> UI : setFiltros(fechas_default)
+UI -> API : getReporteConsolidado(filtros)
+activate API
+API -> CTRL : GET /api/reportes/consolidado?desde=...&hasta=...
+activate CTRL
+CTRL --> API : JSON (indicadores, valorizacion, rotacion)
+deactivate CTRL
+API --> UI : Promise.resolve(data)
+deactivate API
+UI -> UI : setConsolidado(data)
+UI --> ACTOR : Muestra interfaz con indicadores y tabla
+
+ACTOR -> UI : Modifica fechas (Filtro)
+UI -> UI : setFiltros(nuevas_fechas)
+UI -> API : getReporteConsolidado(nuevas_fechas)
+activate API
+API -> CTRL : GET /api/reportes/consolidado?desde=...&hasta=...
+activate CTRL
+CTRL --> API : JSON (datos actualizados)
+deactivate CTRL
+API --> UI : Promise.resolve(newData)
+deactivate API
+UI -> UI : setConsolidado(newData)
+UI --> ACTOR : Refleja tabla y métricas actualizadas
+
+ACTOR -> UI : Clic en "Exportar a Excel"
+UI -> UI : Procesar JSON con librería XLSX (Cliente)
+UI -> UI : Generar Libro y Hoja (workbook/worksheet)
+UI -> UI : window.URL.createObjectURL(blob)
+UI --> ACTOR : Descarga automática "Reporte_Inventario.xlsx"
+deactivate UI
+
+@enduml

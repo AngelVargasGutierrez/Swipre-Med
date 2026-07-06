@@ -65,12 +65,14 @@ package "Control  —  Frontend / API" as PKG_CF {
 
 package "Control  —  Backend" as PKG_CB {
   control "C3 — reporteController\ngetDashboard()" as C3
-  control "C4 — Microservicio IA\ngetAnalytics()" as C4
+  control "C4 — analyticsModel\ngetAnalytics()" as C4
+  control "C5 — API HuggingFace\nPOST /predict" as C5
 }
 
 package "Entidad  —  Datos" as PKG_E {
   entity "E1 — state: data\n(Stock, Alertas)" as E1
   entity "E2 — state: analytics\n(Predicciones IA)" as E2
+  entity "E3 — Modelo LSTM\n(Externo)" as E3
 }
 
 ACTOR --> B1 : 1. Clic en 'Dashboard'
@@ -85,8 +87,12 @@ ACTOR --> B2 : 8. Clic en 'Analytics'
 B2 --> B4 : 9. Renderiza Analytics.jsx
 B4 --> C2 : 10. useEffect()
 C2 --> C4 : 11. GET /api/analytics
-C4 --> E2 : 12. Retorna JSON Insights y Predicción
-C4 --> C2 : 13. Responde 200 OK
-C2 --> B4 : 14. Dibuja AreaChart y Tarjetas IA
+C4 --> C5 : 12. Envía histórico a HuggingFace
+C5 --> E3 : 13. Inferencia de Red Neuronal
+E3 --> C5 : 14. JSON con predicción
+C5 --> C4 : 15. Devuelve predicción al backend
+C4 --> E2 : 16. Retorna JSON Insights y Predicción
+C4 --> C2 : 17. Responde 200 OK
+C2 --> B4 : 18. Dibuja AreaChart y Tarjetas IA
 
 @enduml

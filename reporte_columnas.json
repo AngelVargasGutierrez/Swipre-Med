@@ -1,0 +1,318 @@
+{
+    "consolidado de vencidos 22.xlsx": {
+        "columns": [
+            "Reporte Inventario",
+            "Unnamed: 1",
+            "Unnamed: 2"
+        ],
+        "shape": [
+            4,
+            3
+        ]
+    },
+    "consolidado de vencidos.xlsx": {
+        "columns": [
+            "Reporte Inventario",
+            "Unnamed: 1",
+            "Unnamed: 2"
+        ],
+        "shape": [
+            4,
+            3
+        ]
+    },
+    "FARMACIA 2026-25-06.xlsx": {
+        "columns": [
+            "CODIGO",
+            "PRODUCTO",
+            "CANT",
+            "P_UNIT",
+            "TOTAL",
+            "PERIODO",
+            "MES",
+            "LOTE",
+            "FEC_VENC"
+        ],
+        "shape": [
+            5,
+            9
+        ]
+    },
+    "INVENTARIO DM 05-08-2022 VERFICAD.xlsx": {
+        "columns": [
+            "Unnamed: 0",
+            "Unnamed: 1",
+            "Unnamed: 2",
+            "Unnamed: 3",
+            "Unnamed: 4",
+            "Unnamed: 5",
+            "Unnamed: 6",
+            "Unnamed: 7",
+            "Unnamed: 8"
+        ],
+        "shape": [
+            5,
+            9
+        ]
+    },
+    "INVENTARIO FARMACIA DIC25 2.xlsxx1.xlsx": {
+        "columns": [
+            "COD_ARTICULO_SERV",
+            "DES_ARTICULO_SERV",
+            "DES_LABORATORIO",
+            "NUM_REG_SANITARIO",
+            "FEC_VENCIMIENTO",
+            "DES_LOTE",
+            "CAN_ACTUAL",
+            "Columna1"
+        ],
+        "shape": [
+            5,
+            8
+        ]
+    },
+    "INVENTARIO FARMACIA DIC25 2_dyalima.xlsx": {
+        "columns": [
+            "COD_ARTICULO_SERV",
+            "DES_ARTICULO_SERV",
+            "DES_LABORATORIO",
+            "NUM_REG_SANITARIO",
+            "FEC_VENCIMIENTO",
+            "DES_LOTE",
+            "CAN_ACTUAL"
+        ],
+        "shape": [
+            5,
+            7
+        ]
+    },
+    "INVENTARIO MC.xlsx": {
+        "columns": [
+            "Reporte Inventario: MC",
+            "Unnamed: 1",
+            "Unnamed: 2",
+            "FECHA: 22/10/2022",
+            "Unnamed: 4",
+            "Unnamed: 5",
+            "Unnamed: 6",
+            "Unnamed: 7"
+        ],
+        "shape": [
+            5,
+            8
+        ]
+    },
+    "preciosProductos noviembre 24.xlsx": {
+        "columns": [
+            "Unnamed: 0"
+        ],
+        "shape": [
+            5,
+            1
+        ]
+    },
+    "ReporteInv2024-10-07 11_52_21.xlsx": {
+        "columns": [
+            "Reporte Inventario",
+            "Unnamed: 1",
+            "Unnamed: 2"
+        ],
+        "shape": [
+            4,
+            3
+        ]
+    },
+    "ReporteInv2024-10-07 11_52_21.xlsxx1.xlsx": {
+        "columns": [
+            "Reporte Inventario",
+            "Unnamed: 1",
+            "Unnamed: 2"
+        ],
+        "shape": [
+            4,
+            3
+        ]
+    },
+    "ReporteInv2024-11-13 19_16_52.xlsx PLANTILLA.xlsx": {
+        "columns": [
+            "Reporte Inventario",
+            "Unnamed: 1",
+            "Unnamed: 2"
+        ],
+        "shape": [
+            4,
+            3
+        ]
+    },
+    "ReporteInv2025-12-21 20_07_38.xlsx dic 25.xlsx": {
+        "columns": [
+            "Reporte Inventario",
+            "Unnamed: 1",
+            "Unnamed: 2"
+        ],
+        "shape": [
+            4,
+            3
+        ]
+    },
+    "ReporteInv_123318 COCHE DE PARO EMERGENCIA.xlsx": {
+        "columns": [
+            "Unnamed: 0",
+            "COCHE DE PARO EMERGENCIA B\u00c1SICO",
+            "Unnamed: 2",
+            "Unnamed: 3",
+            "Unnamed: 4",
+            "Unnamed: 5",
+            "Unnamed: 6",
+            "Unnamed: 7",
+            "Unnamed: 8",
+            "Unnamed: 9"
+        ],
+        "shape": [
+            5,
+            10
+        ]
+    },
+    "ReporteInv_203110 INVENTA 15112022.xlsx": {
+        "columns": [
+            "Reporte Inventario",
+            "Unnamed: 1",
+            "Unnamed: 2"
+        ],
+        "shape": [
+            4,
+            3
+        ]
+    },
+    "Reporte_Compras_por_Producto_2024-11-13 10_03_52.xlsx glo.xlsx": {
+        "columns": [
+            "REPORTE POR PRODUCTO",
+            "Unnamed: 1",
+            "Unnamed: 2",
+            "Unnamed: 3",
+            "Unnamed: 4",
+            "Unnamed: 5",
+            "Unnamed: 6"
+        ],
+        "shape": [
+            4,
+            7
+        ]
+    },
+    "Reporte_Ventas_por_Producto_2024-11-13 09_38_17.xlsx gjo.xlsx": {
+        "columns": [
+            "REPORTE POR PRODUCTO",
+            "Unnamed: 1",
+            "Unnamed: 2",
+            "Unnamed: 3",
+            "Unnamed: 4",
+            "Unnamed: 5"
+        ],
+        "shape": [
+            4,
+            6
+        ]
+    },
+    "vencimiento 2022.xlsx": {
+        "columns": [
+            "Unnamed: 0",
+            "Unnamed: 1",
+            "Unnamed: 2",
+            "Unnamed: 3",
+            "Unnamed: 4",
+            "Unnamed: 5",
+            "Unnamed: 6",
+            "Unnamed: 7",
+            "Unnamed: 8",
+            "Unnamed: 9"
+        ],
+        "shape": [
+            5,
+            10
+        ]
+    },
+    "VENCIMIENTO 2023.xlsx": {
+        "columns": [
+            "Unnamed: 0",
+            "Unnamed: 1",
+            "Unnamed: 2",
+            "Unnamed: 3",
+            "Unnamed: 4",
+            "Unnamed: 5"
+        ],
+        "shape": [
+            5,
+            6
+        ]
+    },
+    "ventas agosto_2024.xlsx": {
+        "columns": [
+            "id",
+            "internal_id",
+            "description",
+            "laboratorio",
+            "farmacia",
+            "almacen",
+            "01-Ago",
+            "02-Ago",
+            "03-Ago",
+            "04-Ago",
+            "05-Ago",
+            "06-Ago",
+            "07-Ago",
+            "08-Ago",
+            "09-Ago",
+            "10-Ago",
+            "11-Ago",
+            "12-Ago"
+        ],
+        "shape": [
+            5,
+            18
+        ]
+    },
+    "ventas farmacia octubre 2024.xlsx": {
+        "columns": [
+            "internal_id",
+            "description",
+            "laboratorio",
+            "precio compra",
+            "precio venta",
+            "33%",
+            "Precio real venta1",
+            "50%",
+            "Precio real venta2",
+            "100%",
+            "Precio real venta3",
+            "200%",
+            "Precio real venta4",
+            "almacen_farmacia",
+            "almacen_principal",
+            "comprobantes",
+            "notas de venta"
+        ],
+        "shape": [
+            5,
+            17
+        ]
+    },
+    "ventas_farmacia octubre.xlsx glo.xlsx": {
+        "columns": [
+            "Unnamed: 0",
+            "Unnamed: 1",
+            "Unnamed: 2",
+            "Unnamed: 3",
+            "Unnamed: 4",
+            "Unnamed: 5",
+            "Unnamed: 6",
+            "Unnamed: 7",
+            "Unnamed: 8",
+            "Unnamed: 9",
+            "Unnamed: 10"
+        ],
+        "shape": [
+            5,
+            11
+        ]
+    }
+}

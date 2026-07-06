@@ -39,16 +39,18 @@ async function generarSugerenciasFarmaceuticas(query) {
   const q = String(query || '').trim();
   if (q.length < 2) return [];
 
-  const prompt = `Eres un farmacéutico experto. El usuario busca medicamentos con el texto: "${q}".
+  const prompt = `Eres un farmacéutico experto y logístico. El usuario busca medicamentos con el texto: "${q}".
 
-Devuelve ÚNICAMENTE un arreglo JSON válido (máximo 6 objetos) con nombres estandarizados de medicamentos (principio activo, concentración y forma si aplica).
+Devuelve ÚNICAMENTE un arreglo JSON válido (máximo 6 objetos) con sugerencias de medicamentos (principio activo, concentración y forma si aplica) y datos logísticos para registro en sistema.
 Cada objeto debe tener exactamente estas claves:
 - "nombre" (string, nombre completo estandarizado en español)
 - "categoria" (string, categoría terapéutica)
+- "laboratorio" (string, laboratorio fabricante más común o 'Genérico')
+- "stock_minimo" (number, un valor prudente recomendado entre 10 y 100 según el tipo de medicamento)
 - "fuente" (string, siempre "Gemini IA")
 
 No uses markdown. No agregues texto fuera del JSON. Ejemplo de formato:
-[{"nombre":"Paracetamol 500 mg Tableta","categoria":"Analgésicos","fuente":"Gemini IA"}]`;
+[{"nombre":"Paracetamol 500 mg Tableta","categoria":"Analgésicos","laboratorio":"Genérico","stock_minimo":50,"fuente":"Gemini IA"}]`;
 
   const url =
     `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
@@ -85,6 +87,8 @@ No uses markdown. No agregues texto fuera del JSON. Ejemplo de formato:
     .map(x => ({
       nombre: x.nombre.trim(),
       categoria: (x.categoria || 'General').trim(),
+      laboratorio: (x.laboratorio || 'Laboratorio Genérico').trim(),
+      stock_minimo: Number(x.stock_minimo) || 20,
       fuente: 'Gemini IA',
     }))
     .slice(0, 6);

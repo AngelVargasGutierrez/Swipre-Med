@@ -1,0 +1,84 @@
+@startuml Robustez_CU013_Negocio_MOPGIMED
+
+top to bottom direction
+
+title "Diagrama de Robustez — CU013 (Lenguaje Natural)\nGenerar Reporte General · MOPGIMED"
+
+skinparam {
+  backgroundColor    #FFFFFF
+  shadowing          false
+  defaultFontName    Segoe UI
+  defaultFontSize    10
+  defaultFontColor   #1E293B
+  ArrowColor         #B91C1C
+  ArrowThickness     1.5
+}
+
+skinparam actor {
+  BorderColor        #B91C1C
+  BackgroundColor    #FFF1F2
+  FontColor          #7F1D1D
+  FontStyle          Bold
+}
+
+skinparam boundary {
+  BorderColor        #1D4ED8
+  BackgroundColor    #EFF6FF
+  FontColor          #1E3A8A
+}
+
+skinparam control {
+  BorderColor        #B45309
+  BackgroundColor    #FFFBEB
+  FontColor          #78350F
+}
+
+skinparam entity {
+  BorderColor        #065F46
+  BackgroundColor    #ECFDF5
+  FontColor          #064E3B
+}
+
+skinparam package {
+  BorderColor        #CBD5E1
+  BackgroundColor    #F8FAFC
+  FontStyle          Bold
+  FontSize           11
+  FontColor          #334155
+}
+
+actor "Jefatura de Farmacia / Logística" as ACTOR
+
+package "Entidad — Información del sistema" as PKG_E {
+  entity "Base de Datos Inventario\n────────────────\nRegistros consolidados y \nmovimientos históricos" as E1
+}
+
+package "Frontera — Pantallas que ve el personal" as PKG_B {
+  boundary "Módulo de Reportes\n──────────────\nVista principal" as B1
+  boundary "Reporte Consolidado\n──────────────\nTabla e Índices de Rotación" as B2
+  boundary "Filtros de Fecha\n──────────────\nSelectores de tiempo" as B3
+}
+
+package "Control — Procesos que ejecuta el sistema" as PKG_C {
+  control "Consultar Inventario General\n──────────────\nObtiene la información" as C1
+  control "Procesar Indicadores Consolidados\n──────────────\nCalcula valorización y rotación" as C2
+}
+
+PKG_E -[hidden]down-> PKG_B
+PKG_B -[hidden]right-> PKG_C
+
+ACTOR --> B1 : 1. Ingresa al módulo
+B1 --> C1 : 2. Solicita reporte consolidado
+B1 --> C2 : 3. Solicita métricas e índices
+C1 --> E1 : 4. Extrae inventario
+C2 --> E1 : 5. Calcula valorización y rotación (mayor/menor demanda)
+E1 --> C1 : 6. Retorna lista
+E1 --> C2 : 7. Retorna sumatorias e índices
+C1 --> B2 : 8. Muestra reporte consolidado
+C2 --> B2 : 9. Muestra indicadores
+
+ACTOR --> B3 : 10. Selecciona rango de fechas
+B3 --> B2 : 11. Refleja periodo y actualiza valores
+B2 --> ACTOR : 12. Visualiza balances actualizados
+
+@enduml
