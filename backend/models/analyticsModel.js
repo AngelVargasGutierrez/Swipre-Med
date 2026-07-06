@@ -11,8 +11,9 @@ async function getPrediccionDemanda() {
     
     for (const med of medicamentos) {
       try {
-        // Simulamos el historial de ventas reciente (en un caso real saldría de la BD)
-        const historial_ventas = [10, 15, 12, 18, 20, 25, 22]; 
+        // Simulamos un historial de ventas reciente dinámico para cada medicamento
+        const demanda_base = Math.floor(Math.random() * 20) + 10; // entre 10 y 30
+        const historial_ventas = [demanda_base-2, demanda_base+5, demanda_base, demanda_base+8, demanda_base-1, demanda_base+12, demanda_base+2]; 
         
         // Petición POST al microservicio de Python (puerto 5000 en local o URL de Hugging Face)
         const apiUrl = process.env.IA_API_URL || 'http://localhost:5000/predict';
@@ -22,10 +23,14 @@ async function getPrediccionDemanda() {
         });
         
         const ia_data = response.data;
+        
+        // La gráfica muestra el último mes como "Demanda Real" y el pronóstico como "Predicción"
+        const demanda_ultimo_mes = historial_ventas[historial_ventas.length - 1];
+        
         predicciones_ia.push({
-          mes: med.nombre,
-          real: med.stock,
-          prediccion: ia_data.prediccion_proxima_semana
+          mes: med.nombre.substring(0, 20) + '...', // Acortamos el nombre para que no se rompa la gráfica
+          real: demanda_ultimo_mes, 
+          prediccion: Math.round(ia_data.prediccion_proxima_semana) // Redondeamos para no tener decimales en cajas de pastillas
         });
       } catch (error) {
         console.error(`Error consultando a la IA para ${med.nombre}:`, error.message);
