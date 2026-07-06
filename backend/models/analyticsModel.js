@@ -1,12 +1,48 @@
 const pool = require('../db/connection');
+const axios = require('axios'); // Asegúrate de tener axios instalado
 
 async function getPrediccionDemanda() {
-  const [rows] = await pool.execute(
-    'SELECT mes, real_val AS `real`, prediccion FROM prediccion_demanda ORDER BY id'
-  );
-  return rows.map(r => ({ ...r, real: r.real ?? null, prediccion: r.prediccion ?? null }));
+  try {
+    // Tomamos los medicamentos reales de la BD para enviar a la IA
+    const [medicamentos] = await pool.execute('SELECT id, nombre, stock FROM medicamentos LIMIT 5');
+    
+    // Lista para guardar las predicciones que devolverá el microservicio
+    const predicciones_ia = [];
+    
+    for (const med of medicamentos) {
+      try {
+        // Simulamos el historial de ventas reciente (en un caso real saldría de la BD)
+        const historial_ventas = [10, 15, 12, 18, 20, 25, 22]; 
+        
+        // Petición POST al microservicio de Python (puerto 5000 en local o URL de Hugging Face)
+        const apiUrl = process.env.IA_API_URL || 'http://localhost:5000/predict';
+        const response = await axios.post(apiUrl, {
+          id_producto: med.id.toString(),
+          historial_ventas: historial_ventas
+        });
+        
+        const ia_data = response.data;
+        predicciones_ia.push({
+          mes: med.nombre,
+          real: med.stock,
+          prediccion: ia_data.prediccion_proxima_semana
+        });
+      } catch (error) {
+        console.error(`Error consultando a la IA para ${med.nombre}:`, error.message);
+        predicciones_ia.push({ mes: med.nombre, real: med.stock, prediccion: 0 }); // Fallback
+      }
+    }
+    
+    return predicciones_ia;
+  } catch (err) {
+    console.error("Fallo general en predicción:", err);
+    // Fallback: devolvemos la data mock antigua si algo falla en la DB
+    const [rows] = await pool.execute(
+      'SELECT mes, real_val AS `real`, prediccion FROM prediccion_demanda ORDER BY id LIMIT 5'
+    );
+    return rows.map(r => ({ ...r, real: r.real ?? null, prediccion: r.prediccion ?? null }));
+  }
 }
-
 async function getComparativaMensual() {
   const [rows] = await pool.execute(
     'SELECT mes, ventas, compras FROM comparativa_mensual ORDER BY id'
