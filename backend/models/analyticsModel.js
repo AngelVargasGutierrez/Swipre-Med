@@ -3,11 +3,12 @@ const axios = require('axios'); // Asegúrate de tener axios instalado
 
 async function getPrediccionDemanda() {
   try {
-    // Tomamos 3 medicamentos con más stock y 2 con menos stock para ver variedad en la gráfica
+    // Tomamos 5 medicamentos de la base de datos que tengan un stock moderado
+    // (evitamos los de stock muy masivo como guantes, y evitamos nombres vacíos)
     const [medicamentos] = await pool.execute(`
-      (SELECT id, nombre, stock FROM medicamentos ORDER BY stock DESC LIMIT 3)
-      UNION
-      (SELECT id, nombre, stock FROM medicamentos ORDER BY stock ASC LIMIT 2)
+      SELECT id, nombre, stock FROM medicamentos 
+      WHERE stock > 2 AND stock < 80 AND nombre IS NOT NULL AND nombre != ''
+      LIMIT 5
     `);
     
     const predicciones_ia = [];
