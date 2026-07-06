@@ -193,7 +193,7 @@ export default function Medicamentos({ onNuevo }) {
 
   useEffect(() => {
     if (!puedeEditar) return;
-    const t = setTimeout(() => cargarVariantes(search, labFilter, medicamentos), 350);
+    const t = setTimeout(() => cargarVariantes(search, labFilter, medicamentos), 1000);
     return () => clearTimeout(t);
   }, [search, labFilter, medicamentos, cargarVariantes, puedeEditar]);
 

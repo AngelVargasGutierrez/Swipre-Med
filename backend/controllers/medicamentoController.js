@@ -228,7 +228,8 @@ async function getVariantesIA(req, res) {
   try {
     const base = (req.query.base || req.query.q || '').trim();
     const lab = (req.query.laboratorio || '').trim();
-    if (base.length < 1) return res.json({ nombreBase: base, variantes: [], laboratorios: [] });
+    // Exigir al menos 2 letras para no quemar cuota a lo tonto con 1 letra
+    if (base.length < 2) return res.json({ nombreBase: base, variantes: [], laboratorios: [] });
 
     let geminiList = [];
     try {
