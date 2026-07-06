@@ -147,6 +147,7 @@ Por ejemplo, si buscan "ibuprofeno", tus opciones deben ser así:
 Cada objeto:
 - "nombre" (string, el nombre formateado como se indicó en la regla de oro)
 - "categoria" (string, la familia farmacológica)
+- "laboratorio" (string, SOLAMENTE el nombre comercial o laboratorio, ej: "Advil", "Pfizer", "Genfar")
 - "presentacion" (string, solo la forma y dosis, ej: "400mg Cápsula")
 - "fuente" (string, siempre pon "Gemini IA")
 
