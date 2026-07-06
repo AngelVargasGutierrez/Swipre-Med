@@ -79,7 +79,7 @@ export default function Analytics() {
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
               <XAxis dataKey="mes" tick={{ fontSize: 12 }} />
-              <YAxis tick={{ fontSize: 11 }} domain={[0, 'dataMax + 100']} />
+              <YAxis tick={{ fontSize: 11 }} domain={[0, 'auto']} />
               <Tooltip />
               <Legend />
               <Area

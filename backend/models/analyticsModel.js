@@ -3,8 +3,12 @@ const axios = require('axios'); // Asegúrate de tener axios instalado
 
 async function getPrediccionDemanda() {
   try {
-    // Tomamos 5 medicamentos de la base de datos (con su stock 100% real)
-    const [medicamentos] = await pool.execute('SELECT id, nombre, stock FROM medicamentos LIMIT 5');
+    // Tomamos 3 medicamentos con más stock y 2 con menos stock para ver variedad en la gráfica
+    const [medicamentos] = await pool.execute(`
+      (SELECT id, nombre, stock FROM medicamentos ORDER BY stock DESC LIMIT 3)
+      UNION
+      (SELECT id, nombre, stock FROM medicamentos ORDER BY stock ASC LIMIT 2)
+    `);
     
     const predicciones_ia = [];
     
