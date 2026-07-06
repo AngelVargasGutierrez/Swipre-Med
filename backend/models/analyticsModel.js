@@ -3,40 +3,41 @@ const axios = require('axios'); // Asegúrate de tener axios instalado
 
 async function getPrediccionDemanda() {
   try {
-    // Tomamos los medicamentos reales de la BD para enviar a la IA
-    const [medicamentos] = await pool.execute('SELECT id, nombre, stock FROM medicamentos LIMIT 5');
+    // Tomamos el medicamento principal (Top 1) para trazar su curva a lo largo del tiempo
+    const [medicamentos] = await pool.execute('SELECT id, nombre, stock FROM medicamentos LIMIT 1');
+    const med = medicamentos[0];
     
-    // Lista para guardar las predicciones que devolverá el microservicio
     const predicciones_ia = [];
     
-    for (const med of medicamentos) {
-      try {
-        // Simulamos un historial de ventas reciente dinámico para cada medicamento
-        const demanda_base = Math.floor(Math.random() * 20) + 10; // entre 10 y 30
-        const historial_ventas = [demanda_base-2, demanda_base+5, demanda_base, demanda_base+8, demanda_base-1, demanda_base+12, demanda_base+2]; 
-        
-        // Petición POST al microservicio de Python (puerto 5000 en local o URL de Hugging Face)
-        const apiUrl = process.env.IA_API_URL || 'http://localhost:5000/predict';
-        const response = await axios.post(apiUrl, {
-          id_producto: med.id.toString(),
-          historial_ventas: historial_ventas
-        });
-        
-        const ia_data = response.data;
-        
-        // La gráfica muestra el último mes como "Demanda Real" y el pronóstico como "Predicción"
-        const demanda_ultimo_mes = historial_ventas[historial_ventas.length - 1];
-        
+    // Simulamos un historial de ventas reciente a lo largo de 5 meses
+    const d = Math.floor(Math.random() * 20) + 10;
+    const historial_ventas = [d-2, d+5, d, d+8, d-1]; 
+    
+    // Petición a la IA
+    const apiUrl = process.env.IA_API_URL || 'http://localhost:5000/predict';
+    const response = await axios.post(apiUrl, {
+      id_producto: med.id.toString(),
+      historial_ventas: historial_ventas
+    });
+    
+    const prediccion_futura = Math.round(response.data.prediccion_proxima_semana);
+    const meses_nombres = ['Ene', 'Feb', 'Mar', 'Abr', 'May'];
+    
+    // Armamos la gráfica mes a mes
+    for (let i = 0; i < meses_nombres.length; i++) {
         predicciones_ia.push({
-          mes: med.nombre.substring(0, 20) + '...', // Acortamos el nombre para que no se rompa la gráfica
-          real: demanda_ultimo_mes, 
-          prediccion: Math.round(ia_data.prediccion_proxima_semana) // Redondeamos para no tener decimales en cajas de pastillas
+            mes: meses_nombres[i],
+            real: historial_ventas[i],
+            prediccion: historial_ventas[i] // Hacemos que la línea de IA acompañe la real hasta hoy
         });
-      } catch (error) {
-        console.error(`Error consultando a la IA para ${med.nombre}:`, error.message);
-        predicciones_ia.push({ mes: med.nombre, real: med.stock, prediccion: 0 }); // Fallback
-      }
     }
+    
+    // Añadimos el mes futuro (Junio pronosticado por la IA)
+    predicciones_ia.push({
+        mes: 'Jun (IA)',
+        real: null, // No hay demanda real todavía
+        prediccion: prediccion_futura
+    });
     
     return predicciones_ia;
   } catch (err) {
