@@ -132,20 +132,20 @@ async function generarVariantesFarmaceuticas(nombreBase) {
   const base = String(nombreBase || '').trim();
   if (base.length < 1) return [];
 
-  const prompt = `Eres un farmacéutico experto. El usuario escribe en un buscador letra por letra: "${base}".
+  const prompt = `Eres un farmacéutico experto. El usuario busca el medicamento: "${base}".
 
-Devuelve ÚNICAMENTE un arreglo JSON (máximo 10 objetos) con modelos/presentaciones farmacéuticas DISTINTAS y SIN REPETIR que:
-- correspondan al principio activo o nombre comercial que el usuario está escribiendo, o
-- contengan "${base}" en el nombre del medicamento.
+Devuelve ÚNICAMENTE un arreglo JSON con **entre 5 y 8 opciones DISTINTAS** de ese medicamento, obligatoriamente combinando:
+1. Diferentes presentaciones (Tabletas, Cápsulas, Jarabe, Inyectable, Gotas, etc).
+2. Diferentes marcas comerciales y laboratorios (Pfizer, Bayer, Genfar, MK, La Sante, Genérico, etc).
 
-Cada "nombre" debe ser el nombre completo de la opción en el listado, incluyendo concentración y forma farmacéutica (tableta, cápsula, jarabe, solución, suspensión, gotas, inyectable, etc.).
-Ejemplos: "Paracetamol 500 mg Tableta", "Paracetamol Jarabe 120 mg/5 mL", "Ibuprofeno 400 mg Cápsula".
+Por ejemplo, si buscan "paracetamol", devuelve versiones en jarabe infantil de una marca, tabletas de otra marca, gotas de otra, efervescente, etc.
+Es fundamental que envíes VARIOS objetos distintos en la lista, no solo uno.
 
 Cada objeto:
-- "nombre" (string, nombre descriptivo único para mostrar en un combobox)
-- "categoria" (string)
-- "presentacion" (string, forma y concentración resumida)
-- "fuente" (string, "Gemini IA")
+- "nombre" (string, incluye el nombre, concentración, presentación y laboratorio, ej: "Paracetamol 500mg Tableta (Genfar)")
+- "categoria" (string, la familia farmacológica)
+- "presentacion" (string, solo la forma y dosis, ej: "500mg Tableta")
+- "fuente" (string, siempre pon "Gemini IA")
 
 Solo JSON, sin markdown.`;
 

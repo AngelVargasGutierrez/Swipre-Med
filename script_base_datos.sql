@@ -42,14 +42,16 @@ CREATE TABLE IF NOT EXISTS medicamentos (
 );
 
 CREATE TABLE IF NOT EXISTS notificaciones (
-  id        INT AUTO_INCREMENT PRIMARY KEY,
-  tipo      VARCHAR(50),
-  titulo    VARCHAR(200),
-  descripcion TEXT,
-  fecha     VARCHAR(50),
-  color     VARCHAR(20),
-  leida     TINYINT(1) DEFAULT 0,
-  prioridad VARCHAR(10) DEFAULT 'Low'
+  id             INT AUTO_INCREMENT PRIMARY KEY,
+  medicamento_id INT DEFAULT NULL,
+  tipo           VARCHAR(50),
+  titulo         VARCHAR(200),
+  descripcion    TEXT,
+  fecha          VARCHAR(50),
+  color          VARCHAR(20),
+  leida          TINYINT(1) DEFAULT 0,
+  prioridad      VARCHAR(10) DEFAULT 'Low',
+  FOREIGN KEY (medicamento_id) REFERENCES medicamentos(id) ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS movimientos_semana (
@@ -82,28 +84,34 @@ CREATE TABLE IF NOT EXISTS tendencias (
 
 CREATE TABLE IF NOT EXISTS predicciones_criticas (
   id             INT AUTO_INCREMENT PRIMARY KEY,
+  medicamento_id INT DEFAULT NULL,
   nombre         VARCHAR(200),
   stock_actual   INT,
   fecha_predicha VARCHAR(20),
   ordenar        INT,
-  prioridad      VARCHAR(10)
+  prioridad      VARCHAR(10),
+  FOREIGN KEY (medicamento_id) REFERENCES medicamentos(id) ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS alertas (
-  id          INT AUTO_INCREMENT PRIMARY KEY,
-  titulo      VARCHAR(200),
-  descripcion TEXT,
-  fecha       VARCHAR(50),
-  color       VARCHAR(20)
+  id             INT AUTO_INCREMENT PRIMARY KEY,
+  medicamento_id INT DEFAULT NULL,
+  titulo         VARCHAR(200),
+  descripcion    TEXT,
+  fecha          VARCHAR(50),
+  color          VARCHAR(20),
+  FOREIGN KEY (medicamento_id) REFERENCES medicamentos(id) ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS historial_acciones (
-  id      INT AUTO_INCREMENT PRIMARY KEY,
-  fecha   VARCHAR(50),
-  usuario VARCHAR(100),
-  accion  VARCHAR(200),
-  modulo  VARCHAR(50),
-  detalle TEXT
+  id         INT AUTO_INCREMENT PRIMARY KEY,
+  usuario_id INT DEFAULT NULL,
+  fecha      VARCHAR(50),
+  usuario    VARCHAR(100),
+  accion     VARCHAR(200),
+  modulo     VARCHAR(50),
+  detalle    TEXT,
+  FOREIGN KEY (usuario_id) REFERENCES users(id) ON DELETE SET NULL
 );
 
 
