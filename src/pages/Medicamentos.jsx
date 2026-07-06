@@ -323,11 +323,9 @@ export default function Medicamentos({ onNuevo }) {
   // Obtener todos los laboratorios para el filtro general
   const laboratoriosDisponibles = [...new Set(medicamentos.map(m => m.laboratorio).filter(Boolean))].sort();
 
-  // Filtrado para la tabla de inventario general
+  // Filtrado para la tabla de inventario general (ya no se filtra por lo que se escribe en la IA)
   const medicamentosFiltrados = medicamentos.filter(m => {
-    const coincideTexto = coincideMedicamento(m, search);
-    const coincideLab = filtroLaboratorioPrincipal ? m.laboratorio === filtroLaboratorioPrincipal : true;
-    return coincideTexto && coincideLab;
+    return filtroLaboratorioPrincipal ? m.laboratorio === filtroLaboratorioPrincipal : true;
   });
 
 
