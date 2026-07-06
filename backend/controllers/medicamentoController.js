@@ -230,32 +230,20 @@ async function getVariantesIA(req, res) {
     const lab = (req.query.laboratorio || '').trim();
     if (base.length < 1) return res.json({ nombreBase: base, variantes: [], laboratorios: [] });
 
-    const inventario = await medicamentoModel.findAll();
-    const laboratorios = laboratoriosDeBusqueda(inventario, base);
-    const desdeBD = variantesDesdeInventario(inventario, base, lab);
-    const fallbackList = catalogoFallback.buscarVariantes(base, 12);
-
     let geminiList = [];
     try {
       geminiList = await geminiService.generarVariantesFarmaceuticas(base);
     } catch (err) {
       console.error('[Gemini variantes-ia]', err.message);
+      return res.status(502).json({ error: 'API Gemini inactiva o suspendida: ' + err.message });
     }
-
-    let variantes = combinarVariantes(geminiList, fallbackList, inventario, base);
-    variantes = filtrarVariantesPorLaboratorio(variantes, lab);
-    variantes = fusionarVariantes(desdeBD, variantes, 12);
-
-    let motor = 'base-de-datos';
-    if (geminiList.length) motor = 'gemini';
-    else if (desdeBD.length === 0 && variantes.length) motor = 'catalogo-local';
 
     res.json({
       nombreBase: base,
-      variantes,
-      laboratorios,
-      motor,
-      totalBD: desdeBD.length,
+      variantes: geminiList,
+      laboratorios: [],
+      motor: 'gemini',
+      totalBD: 0,
     });
   } catch (err) {
     res.status(500).json({ error: err.message });

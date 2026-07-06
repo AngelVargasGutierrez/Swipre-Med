@@ -172,33 +172,20 @@ export default function Medicamentos({ onNuevo }) {
       return;
     }
 
-    const locales = variantesDesdeMedicamentos(meds, texto, lab);
-    const labsLocal = laboratoriosDesdeMedicamentos(meds, texto);
-    setVariantes(locales);
-    setLabsBusqueda(labsLocal);
-    setMotorIA(locales.length ? 'base-de-datos' : '');
-    setIaError('');
-    setHighlightIdx(locales.length ? 0 : -1);
-
     setIaLoading(true);
     try {
       const data = await api.getVariantesIA(texto, lab);
       const remotas = data.variantes || [];
-      const fusionadas = fusionarVariantes(locales, remotas, 12);
-      setVariantes(fusionadas);
-      setLabsBusqueda(
-        [...new Set([...(data.laboratorios || []), ...labsLocal])].sort()
-      );
-      setMotorIA(data.motor || (locales.length ? 'base-de-datos' : ''));
-      setHighlightIdx(fusionadas.length ? 0 : -1);
+      setVariantes(remotas);
+      setLabsBusqueda(data.laboratorios || []);
+      setMotorIA(data.motor || 'gemini');
+      setIaError('');
+      setHighlightIdx(remotas.length ? 0 : -1);
     } catch (err) {
-      if (locales.length) {
-        setMotorIA('base-de-datos');
-        setIaError('');
-      } else {
-        setIaError(err.message || 'No se pudo conectar con el servidor. Reinicie el backend.');
-        setHighlightIdx(-1);
-      }
+      setVariantes([]);
+      setMotorIA('');
+      setIaError(err.message || 'No se pudo conectar con Gemini o API inactiva.');
+      setHighlightIdx(-1);
     } finally {
       setIaLoading(false);
     }
