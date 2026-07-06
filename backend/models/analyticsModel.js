@@ -49,10 +49,43 @@ async function getPrediccionDemanda() {
   }
 }
 async function getComparativaMensual() {
-  const [rows] = await pool.execute(
-    'SELECT mes, ventas, compras FROM comparativa_mensual ORDER BY id'
-  );
-  return rows;
+  try {
+    const [rows] = await pool.execute(
+      'SELECT mes, ventas, compras FROM comparativa_mensual ORDER BY id'
+    );
+    
+    // Extraemos todo el historial de ventas para pasarlo a la IA
+    const historial_ventas = rows.map(r => r.ventas);
+    
+    if (historial_ventas.length > 0) {
+        // Pedimos predicción global a la IA
+        const apiUrl = process.env.IA_API_URL || 'http://localhost:5000/predict';
+        const response = await axios.post(apiUrl, {
+          id_producto: 'GLOBAL', 
+          historial_ventas: historial_ventas
+        });
+        
+        const ia_data = response.data;
+        const ventas_predichas = Math.round(ia_data.prediccion_proxima_semana);
+        const compras_sugeridas = Math.round(ventas_predichas * 1.20); // 20% de stock de seguridad
+        
+        // Inyectamos el nuevo mes pronosticado por la IA al final de la gráfica
+        rows.push({
+          mes: 'Mayo (IA)',
+          ventas: ventas_predichas,
+          compras: compras_sugeridas
+        });
+    }
+    
+    return rows;
+  } catch(error) {
+      console.error("Error al predecir ventas globales con IA:", error.message);
+      // Fallback si la IA falla, devolvemos solo la base de datos sin predicción
+      const [rows] = await pool.execute(
+        'SELECT mes, ventas, compras FROM comparativa_mensual ORDER BY id'
+      );
+      return rows;
+  }
 }
 
 async function getTendencias() {
