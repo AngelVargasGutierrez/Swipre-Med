@@ -22,12 +22,31 @@ async function fetchGemini(url, options) {
 }
 
 function parseJsonArray(text) {
-  const raw = (text || '').trim();
+  let raw = (text || '').trim();
+  raw = raw.replace(/```json/g, '').replace(/```/g, '').trim();
   const jsonBlock = raw.match(/\[[\s\S]*\]/);
-  const toParse = jsonBlock ? jsonBlock[0] : raw;
-  const parsed = JSON.parse(toParse);
-  if (!Array.isArray(parsed)) throw new Error('La respuesta no es un arreglo JSON');
-  return parsed;
+  let toParse = jsonBlock ? jsonBlock[0] : raw;
+  
+  try {
+    const parsed = JSON.parse(toParse);
+    if (!Array.isArray(parsed)) return [];
+    return parsed;
+  } catch (err) {
+    // Si esta truncado, intentamos forzar el cierre
+    try {
+      if (toParse.lastIndexOf('}') < toParse.lastIndexOf('"')) {
+        toParse += '"}';
+      }
+      if (toParse.lastIndexOf(']') < toParse.lastIndexOf('}')) {
+        toParse += ']';
+      }
+      const repa = JSON.parse(toParse);
+      return Array.isArray(repa) ? repa : [];
+    } catch(e) {
+      console.error('[Gemini JSON Parse Error]:', err.message, 'Raw:', raw.substring(0, 200));
+      return []; // Devolver vacio para no colapsar la app
+    }
+  }
 }
 
 async function generarSugerenciasFarmaceuticas(query) {
