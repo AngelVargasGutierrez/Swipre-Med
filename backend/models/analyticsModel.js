@@ -21,7 +21,19 @@ async function getPrediccionDemanda() {
     });
     
     const prediccion_futura = Math.round(response.data.prediccion_proxima_semana);
-    const meses_nombres = ['Ene', 'Feb', 'Mar', 'Abr', 'May'];
+    
+    // Generar nombres de meses dinámicamente según el mes actual
+    const meses_del_año = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+    const hoy = new Date();
+    const mesActual = hoy.getMonth(); // 0 a 11 (Julio = 6)
+    
+    const meses_nombres = [];
+    // Obtenemos los últimos 5 meses hasta el mes actual
+    for (let i = 5; i > 0; i--) {
+        let idx = (mesActual - i + 1 + 12) % 12; // E.g., en Julio: Mar, Abr, May, Jun, Jul
+        meses_nombres.push(meses_del_año[idx]);
+    }
+    const mesFuturo = meses_del_año[(mesActual + 1) % 12] + ' (IA)';
     
     // Armamos la gráfica mes a mes
     for (let i = 0; i < meses_nombres.length; i++) {
@@ -32,9 +44,9 @@ async function getPrediccionDemanda() {
         });
     }
     
-    // Añadimos el mes futuro (Junio pronosticado por la IA)
+    // Añadimos el mes futuro pronosticado por la IA
     predicciones_ia.push({
-        mes: 'Jun (IA)',
+        mes: mesFuturo,
         real: null, // No hay demanda real todavía
         prediccion: prediccion_futura
     });
@@ -70,9 +82,13 @@ async function getComparativaMensual() {
         const ventas_predichas = Math.round(ia_data.prediccion_proxima_semana);
         const compras_sugeridas = Math.round(ventas_predichas * 1.20); // 20% de stock de seguridad
         
+        // Mes siguiente dinámico
+        const meses_del_año = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+        const mesSiguiente = meses_del_año[(new Date().getMonth() + 1) % 12];
+        
         // Inyectamos el nuevo mes pronosticado por la IA al final de la gráfica
         rows.push({
-          mes: 'Mayo (IA)',
+          mes: `${mesSiguiente} (IA)`,
           ventas: ventas_predichas,
           compras: compras_sugeridas
         });
