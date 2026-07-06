@@ -71,7 +71,15 @@ No uses markdown. No agregues texto fuera del JSON. Ejemplo de formato:
   const body = await response.json();
 
   if (!response.ok) {
-    const msg = body?.error?.message || `Gemini HTTP ${response.status}`;
+    let msg = body?.error?.message || `Gemini HTTP ${response.status}`;
+    if (msg.includes('not found') || msg.includes('supported')) {
+      try {
+        const listResp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+        const listData = await listResp.json();
+        const available = listData.models.filter(m => m.supportedGenerationMethods?.includes('generateContent')).map(m => m.name.replace('models/', '')).join(', ');
+        msg += ` (Modelos que soporta tu API Key: ${available})`;
+      } catch (e) {}
+    }
     throw new Error(msg);
   }
 
@@ -140,7 +148,15 @@ Solo JSON, sin markdown.`;
 
   const body = await response.json();
   if (!response.ok) {
-    const msg = body?.error?.message || `Gemini HTTP ${response.status}`;
+    let msg = body?.error?.message || `Gemini HTTP ${response.status}`;
+    if (msg.includes('not found') || msg.includes('supported')) {
+      try {
+        const listResp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+        const listData = await listResp.json();
+        const available = listData.models.filter(m => m.supportedGenerationMethods?.includes('generateContent')).map(m => m.name.replace('models/', '')).join(', ');
+        msg += ` (Modelos que soporta tu API Key: ${available})`;
+      } catch (e) {}
+    }
     throw new Error(msg);
   }
 
