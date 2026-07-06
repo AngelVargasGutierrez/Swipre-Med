@@ -134,17 +134,20 @@ async function generarVariantesFarmaceuticas(nombreBase) {
 
   const prompt = `Eres un farmacéutico experto. El usuario busca el medicamento: "${base}".
 
-Devuelve ÚNICAMENTE un arreglo JSON con **entre 5 y 8 opciones DISTINTAS** de ese medicamento, obligatoriamente combinando:
-1. Diferentes presentaciones (Tabletas, Cápsulas, Jarabe, Inyectable, Gotas, etc).
-2. Diferentes marcas comerciales y laboratorios (Pfizer, Bayer, Genfar, MK, La Sante, Genérico, etc).
+Devuelve ÚNICAMENTE un arreglo JSON con **EXACTAMENTE 8 opciones DISTINTAS** de ese medicamento, obligatoriamente combinando diferentes presentaciones (Tabletas, Cápsulas, Jarabe, Inyectable, Gotas, etc) y diferentes marcas/laboratorios (Pfizer, Bayer, Genfar, MK, La Sante, Genérico, etc).
 
-Por ejemplo, si buscan "paracetamol", devuelve versiones en jarabe infantil de una marca, tabletas de otra marca, gotas de otra, efervescente, etc.
-Es fundamental que envíes VARIOS objetos distintos en la lista, no solo uno.
+REGLA DE ORO: Todas las opciones DEBEN comenzar con el texto exacto que buscó el usuario ("${base}"). No pongas la marca comercial al principio. 
+Usa estrictamente este formato: "[Principio Activo] [Dosis] [Presentación] ([Marca Comercial] - [Laboratorio])".
+Por ejemplo, si buscan "ibuprofeno", tus opciones deben ser así:
+- "Ibuprofeno 400mg Cápsula Blanda (Advil - Pfizer)"
+- "Ibuprofeno 100mg/5mL Suspensión Infantil (Motrin - J&J)"
+- "Ibuprofeno 800mg Tableta (Genfar)"
+- "Ibuprofeno 600mg Cápsula (Actron - Bayer)"
 
 Cada objeto:
-- "nombre" (string, incluye el nombre, concentración, presentación y laboratorio, ej: "Paracetamol 500mg Tableta (Genfar)")
+- "nombre" (string, el nombre formateado como se indicó en la regla de oro)
 - "categoria" (string, la familia farmacológica)
-- "presentacion" (string, solo la forma y dosis, ej: "500mg Tableta")
+- "presentacion" (string, solo la forma y dosis, ej: "400mg Cápsula")
 - "fuente" (string, siempre pon "Gemini IA")
 
 Solo JSON, sin markdown.`;
