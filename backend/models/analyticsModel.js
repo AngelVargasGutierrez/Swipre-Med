@@ -3,53 +3,36 @@ const axios = require('axios'); // Asegúrate de tener axios instalado
 
 async function getPrediccionDemanda() {
   try {
-    // Tomamos el medicamento principal (Top 1) para trazar su curva a lo largo del tiempo
-    const [medicamentos] = await pool.execute('SELECT id, nombre, stock FROM medicamentos LIMIT 1');
-    const med = medicamentos[0];
+    // Tomamos 5 medicamentos de la base de datos (con su stock 100% real)
+    const [medicamentos] = await pool.execute('SELECT id, nombre, stock FROM medicamentos LIMIT 5');
     
     const predicciones_ia = [];
     
-    // Simulamos un historial de ventas reciente a lo largo de 5 meses
-    const d = Math.floor(Math.random() * 20) + 10;
-    const historial_ventas = [d-2, d+5, d, d+8, d-1]; 
-    
-    // Petición a la IA
-    const apiUrl = process.env.IA_API_URL || 'http://localhost:5000/predict';
-    const response = await axios.post(apiUrl, {
-      id_producto: med.id.toString(),
-      historial_ventas: historial_ventas
-    });
-    
-    const prediccion_futura = Math.round(response.data.prediccion_proxima_semana);
-    
-    // Generar nombres de meses dinámicamente según el mes actual
-    const meses_del_año = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
-    const hoy = new Date();
-    const mesActual = hoy.getMonth(); // 0 a 11 (Julio = 6)
-    
-    const meses_nombres = [];
-    // Obtenemos los últimos 5 meses hasta el mes actual
-    for (let i = 5; i > 0; i--) {
-        let idx = (mesActual - i + 1 + 12) % 12; // E.g., en Julio: Mar, Abr, May, Jun, Jul
-        meses_nombres.push(meses_del_año[idx]);
-    }
-    const mesFuturo = meses_del_año[(mesActual + 1) % 12] + ' (IA)';
-    
-    // Armamos la gráfica mes a mes
-    for (let i = 0; i < meses_nombres.length; i++) {
-        predicciones_ia.push({
-            mes: meses_nombres[i],
-            real: historial_ventas[i],
-            prediccion: historial_ventas[i] // Hacemos que la línea de IA acompañe la real hasta hoy
+    for (const med of medicamentos) {
+      try {
+        // Le enviamos a la IA el stock actual para que lo tome como punto de partida
+        // Como no hay meses históricos, el "historial" es su estado de inventario actual
+        const historial_ventas = [med.stock]; 
+        
+        const apiUrl = process.env.IA_API_URL || 'http://localhost:5000/predict';
+        const response = await axios.post(apiUrl, {
+          id_producto: med.id.toString(),
+          historial_ventas: historial_ventas
         });
+        
+        // La IA predice la demanda futura basada en ese nivel de inventario
+        const prediccion_futura = Math.round(response.data.prediccion_proxima_semana);
+        
+        predicciones_ia.push({
+          mes: med.nombre.substring(0, 20) + '...', // El eje X mostrará el nombre del producto
+          real: med.stock, // La línea roja será el STOCK ACTUAL REAL de tu BD
+          prediccion: prediccion_futura // La línea morada será lo que la IA te sugiere tener
+        });
+      } catch (error) {
+        console.error(`Error consultando a la IA para ${med.nombre}:`, error.message);
+        predicciones_ia.push({ mes: med.nombre.substring(0,20), real: med.stock, prediccion: 0 }); 
+      }
     }
-    
-    // Añadimos el mes futuro pronosticado por la IA
-    predicciones_ia.push({
-        mes: mesFuturo,
-        real: null, // No hay demanda real todavía
-        prediccion: prediccion_futura
-    });
     
     return predicciones_ia;
   } catch (err) {
