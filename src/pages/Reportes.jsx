@@ -232,10 +232,7 @@ export default function Reportes() {
                 </tr>
               </thead>
               <tbody>
-                {medicamentos.map(m => {
-                  const costo = parseFloat(m.costoUnit) === 1 ? getCostoReal(m.codigo) : m.costoUnit;
-                  const precio = parseFloat(m.costoUnit) === 1 ? getPrecioVenta(costo) : m.precioVenta;
-                  return (
+                {medicamentos.map(m => (
                   <tr key={m.id}>
                     <td style={{ fontFamily:'monospace', fontSize:11 }}>{m.codigo}</td>
                     <td>
@@ -245,17 +242,16 @@ export default function Reportes() {
                     <td style={{ fontSize:12 }}>{m.laboratorio}</td>
                     <td style={{ fontFamily:'monospace', fontSize:11 }}>{m.lote}</td>
                     <td style={{ fontWeight:700 }}>{m.stock}</td>
-                    <td>${parseFloat(costo).toFixed(2)}</td>
-                    <td>${parseFloat(precio).toFixed(2)}</td>
-                    <td style={{ fontWeight:700, color:'#b91c1c' }}>${(m.stock * parseFloat(costo)).toFixed(2)}</td>
+                    <td>${m.costoUnit.toFixed(2)}</td>
+                    <td>${m.precioVenta.toFixed(2)}</td>
+                    <td style={{ fontWeight:700, color:'#b91c1c' }}>${(m.stock * m.costoUnit).toFixed(2)}</td>
                     <td>
                       <span className={`badge ${m.estado==='Normal'?'green':m.estado==='Bajo'?'yellow':'red'}`}>
                         {m.estado}
                       </span>
                     </td>
                   </tr>
-                  );
-                })}
+                ))}
               </tbody>
             </table>
           </div>
