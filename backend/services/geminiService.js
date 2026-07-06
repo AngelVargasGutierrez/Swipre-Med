@@ -3,7 +3,7 @@
  * Requiere GEMINI_API_KEY en backend/.env
  */
 
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-1.5-flash-latest';
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-1.5-flash';
 const GEMINI_TIMEOUT_MS = Number(process.env.GEMINI_TIMEOUT_MS) || 6000;
 
 async function fetchGemini(url, options) {
