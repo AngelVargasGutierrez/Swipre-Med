@@ -20,19 +20,25 @@ function mapRow(m) {
   let cat = cleanStr(m.categoria);
   if (!cat) cat = autoCategorizar(m.nombre);
 
+  const stockNum = parseInt(m.stock) || 0;
+  const minNum = parseInt(m.stock_min) || 0;
+  let estadoVivo = 'Normal';
+  if (stockNum <= minNum * 0.5) estadoVivo = 'Crítico';
+  else if (stockNum < minNum) estadoVivo = 'Bajo';
+
   return {
     id:          m.id,
     codigo:      m.codigo,
     nombre:      m.nombre,
     laboratorio: cleanStr(lab),
     lote:        cleanStr(m.lote),
-    stock:       m.stock,
-    stockMin:    m.stock_min,
+    stock:       stockNum,
+    stockMin:    minNum,
     costoUnit:   parseFloat(m.costo_unit),
     precioVenta: parseFloat(m.precio_venta),
     vencimiento: fmtFecha(m.vencimiento),
     rSanitario:  cleanStr(m.r_sanitario),
-    estado:      m.estado,
+    estado:      estadoVivo,
     categoria:   cat,
   };
 }

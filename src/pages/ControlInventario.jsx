@@ -33,13 +33,14 @@ export default function ControlInventario() {
 
   const criticos  = medicamentos.filter(m => m.estado === 'Crítico');
   const bajos     = medicamentos.filter(m => m.estado === 'Bajo');
+  const vencidos  = medicamentos.filter(m => diasRestantes(m.vencimiento) < 0);
   const porVencer = medicamentos.filter(m => {
     const dias = diasRestantes(m.vencimiento);
     return dias >= 0 && dias <= 90;
   });
 
   const filtered = medicamentos.filter(m => {
-    if (activeTab === 'critico') return m.estado === 'Crítico';
+    if (activeTab === 'critico') return m.estado === 'Crítico' || diasRestantes(m.vencimiento) < 0;
     if (activeTab === 'bajo')    return m.estado === 'Bajo';
     if (activeTab === 'vencer')  return diasRestantes(m.vencimiento) >= 0 && diasRestantes(m.vencimiento) <= 90;
     return true;
@@ -47,7 +48,7 @@ export default function ControlInventario() {
 
   const tabs = [
     { key:'all',    label:`Todos (${medicamentos.length})`, style:'blue'   },
-    { key:'critico',label:`Críticos (${criticos.length})`,  style:'red'    },
+    { key:'critico',label:`Críticos/Vencidos (${criticos.length + vencidos.length})`,  style:'red'    },
     { key:'bajo',   label:`Stock Bajo (${bajos.length})`,   style:'yellow' },
     { key:'vencer', label:`Por Vencer (${porVencer.length})`,style:'orange'},
   ];
@@ -62,7 +63,7 @@ export default function ControlInventario() {
         <div className="inv-stat-card red">
           <div className="inv-stat-card-left">
             <div className="label">Stock Crítico/Vencido</div>
-            <div className="value">{criticos.length + bajos.length}</div>
+            <div className="value">{criticos.length + vencidos.length}</div>
             <div className="sub">Requieren atención inmediata</div>
           </div>
           <div className="card-icon"><AlertTriangle size={28} /></div>
