@@ -1,4 +1,5 @@
 const pool = require('../db/connection');
+const { autoCategorizar } = require('../services/categoriaService');
 
 async function getAllMedData() {
   const [rows] = await pool.execute('SELECT * FROM medicamentos');
@@ -38,7 +39,9 @@ async function getStockPorCategoria() {
   const map = {};
   for (const m of rows) {
     let cat = (m.categoria || '').trim();
-    if (!cat || cat.toLowerCase() === 'desconocido') cat = 'Sin Categoría';
+    if (!cat || cat.toLowerCase() === 'desconocido' || cat === 'Sin Categoría') {
+      cat = autoCategorizar(m.nombre);
+    }
     map[cat] = (map[cat] || 0) + (parseInt(m.stock) || 0);
   }
   return Object.entries(map)

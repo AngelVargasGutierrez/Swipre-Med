@@ -6,6 +6,8 @@ function fmtFecha(dateVal) {
   return `${String(d.getUTCDate()).padStart(2,'0')}/${String(d.getUTCMonth()+1).padStart(2,'0')}/${d.getUTCFullYear()}`;
 }
 
+const { autoCategorizar } = require('../services/categoriaService');
+
 function mapRow(m) {
   let lab = (m.laboratorio || '').trim();
   if (!lab || lab.toLowerCase().includes('genérico') || lab.toLowerCase().includes('generico')) {
@@ -15,6 +17,8 @@ function mapRow(m) {
   }
 
   const cleanStr = (s) => (s && s.toLowerCase().trim() === 'desconocido') ? '' : s;
+  let cat = cleanStr(m.categoria);
+  if (!cat) cat = autoCategorizar(m.nombre);
 
   return {
     id:          m.id,
@@ -29,7 +33,7 @@ function mapRow(m) {
     vencimiento: fmtFecha(m.vencimiento),
     rSanitario:  cleanStr(m.r_sanitario),
     estado:      m.estado,
-    categoria:   cleanStr(m.categoria),
+    categoria:   cat,
   };
 }
 
