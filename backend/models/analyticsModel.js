@@ -101,10 +101,39 @@ async function getTendencias() {
 }
 
 async function getPrediccionesCriticas() {
-  const [rows] = await pool.execute(
-    'SELECT nombre, stock_actual AS stockActual, fecha_predicha AS fechaPredicha, ordenar, prioridad FROM predicciones_criticas ORDER BY ordenar DESC'
-  );
-  return rows;
+  const [rows] = await pool.execute(`
+    SELECT nombre, stock, stock_min 
+    FROM medicamentos 
+    WHERE stock > 0 
+    ORDER BY (stock / NULLIF(stock_min, 1)) ASC 
+    LIMIT 4
+  `);
+
+  return rows.map(m => {
+    const stock = parseInt(m.stock) || 0;
+    const min = parseInt(m.stock_min) || 0;
+    
+    let prioridad = 'Baja';
+    if (stock <= min * 0.5) prioridad = 'Alta';
+    else if (stock <= min) prioridad = 'Media';
+
+    // Estimación: si se consumen ~1.2 unidades al día, calculamos cuántos días faltan
+    const diasParaQuiebre = Math.max(1, Math.round(stock / 1.2));
+    const fechaQuiebre = new Date();
+    fechaQuiebre.setDate(fechaQuiebre.getDate() + diasParaQuiebre);
+    
+    const fmtFecha = \`\${String(fechaQuiebre.getDate()).padStart(2,'0')}/\${String(fechaQuiebre.getMonth()+1).padStart(2,'0')}/\${fechaQuiebre.getFullYear()}\`;
+    
+    const ordenar = Math.max(min * 2, 50) - stock;
+
+    return {
+      nombre: m.nombre,
+      stockActual: stock,
+      fechaPredicha: fmtFecha,
+      ordenar: ordenar > 0 ? ordenar : 50,
+      prioridad: prioridad
+    };
+  });
 }
 
 async function getValorPorCategoria() {
