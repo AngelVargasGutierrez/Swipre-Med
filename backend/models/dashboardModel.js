@@ -39,7 +39,8 @@ async function getStockPorCategoria() {
   const map = {};
   for (const m of rows) {
     let cat = (m.categoria || '').trim();
-    if (!cat || cat.toLowerCase() === 'desconocido' || cat === 'Sin Categoría') {
+    const catLow = cat.toLowerCase();
+    if (!cat || catLow === 'desconocido' || catLow === 'sin categoría' || catLow === 'general') {
       cat = autoCategorizar(m.nombre);
     }
     map[cat] = (map[cat] || 0) + (parseInt(m.stock) || 0);
