@@ -14,20 +14,22 @@ function mapRow(m) {
     }
   }
 
+  const cleanStr = (s) => (s && s.toLowerCase().trim() === 'desconocido') ? '' : s;
+
   return {
     id:          m.id,
     codigo:      m.codigo,
     nombre:      m.nombre,
-    laboratorio: lab,
-    lote:        m.lote,
+    laboratorio: cleanStr(lab),
+    lote:        cleanStr(m.lote),
     stock:       m.stock,
     stockMin:    m.stock_min,
     costoUnit:   parseFloat(m.costo_unit),
     precioVenta: parseFloat(m.precio_venta),
     vencimiento: fmtFecha(m.vencimiento),
-    rSanitario:  m.r_sanitario,
+    rSanitario:  cleanStr(m.r_sanitario),
     estado:      m.estado,
-    categoria:   m.categoria,
+    categoria:   cleanStr(m.categoria),
   };
 }
 

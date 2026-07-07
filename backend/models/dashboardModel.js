@@ -4,8 +4,8 @@ async function getStats() {
   const [[row]] = await pool.execute(`
     SELECT
       COUNT(*)                                                                  AS total_medicamentos,
-      SUM(CASE WHEN estado='Crítico' THEN 1 ELSE 0 END)                        AS stock_critico,
-      SUM(CASE WHEN estado='Bajo'    THEN 1 ELSE 0 END)                        AS stock_bajo,
+      SUM(CASE WHEN stock <= stock_min * 0.5 THEN 1 ELSE 0 END)                 AS stock_critico,
+      SUM(CASE WHEN stock > stock_min * 0.5 AND stock < stock_min THEN 1 ELSE 0 END) AS stock_bajo,
       SUM(CASE WHEN vencimiento IS NOT NULL
                AND vencimiento <= DATE_ADD(CURDATE(), INTERVAL 30 DAY) THEN 1 ELSE 0 END) AS por_vencer,
       SUM(stock * costo_unit)                                                   AS valor_inventario
