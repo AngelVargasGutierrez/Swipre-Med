@@ -122,7 +122,7 @@ async function getPrediccionesCriticas() {
     const fechaQuiebre = new Date();
     fechaQuiebre.setDate(fechaQuiebre.getDate() + diasParaQuiebre);
     
-    const fmtFecha = \`\${String(fechaQuiebre.getDate()).padStart(2,'0')}/\${String(fechaQuiebre.getMonth()+1).padStart(2,'0')}/\${fechaQuiebre.getFullYear()}\`;
+    const fmtFecha = `${String(fechaQuiebre.getDate()).padStart(2,'0')}/${String(fechaQuiebre.getMonth()+1).padStart(2,'0')}/${fechaQuiebre.getFullYear()}`;
     
     const ordenar = Math.max(min * 2, 50) - stock;
 
