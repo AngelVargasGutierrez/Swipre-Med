@@ -7,11 +7,18 @@ function fmtFecha(dateVal) {
 }
 
 function mapRow(m) {
+  let lab = (m.laboratorio || '').trim();
+  if (!lab || lab.toLowerCase().includes('genérico') || lab.toLowerCase().includes('generico')) {
+    if (m.nombre && m.nombre.includes('-')) {
+      lab = m.nombre.split('-').pop().trim();
+    }
+  }
+
   return {
     id:          m.id,
     codigo:      m.codigo,
     nombre:      m.nombre,
-    laboratorio: m.laboratorio,
+    laboratorio: lab,
     lote:        m.lote,
     stock:       m.stock,
     stockMin:    m.stock_min,
