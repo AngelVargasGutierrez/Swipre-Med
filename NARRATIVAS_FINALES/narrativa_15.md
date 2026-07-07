@@ -10,7 +10,7 @@
 | **Tipo** | Obligatorio (X) / Opcional ( ) |
 | **Requisito ID (RF)** | RF-015 |
 | **Versión** | 1.0 |
-| **Descripción** | El sistema recopila la data transaccional del almacén y genera un consolidado de movimientos de entrada y salida para el rango de tiempo seleccionado. Muestra métricas de unidades movilizadas, valorización del flujo físico de medicamentos y habilita la exportación directa a Excel para auditorías de flujo de caja. |
+| **Descripción** | El sistema procesa la data transaccional del almacén leyendo directamente los archivos Excel reales alojados en la carpeta `REPORTES DATA/VENTAS` (y otras subcarpetas según aplique). A partir de esto, genera un consolidado comprobado de movimientos de entrada y salida para el rango de tiempo seleccionado, mostrando métricas de unidades movilizadas y habilitando la exportación a Excel. |
 | **Precondición** | El usuario debe estar autenticado con rol Jefatura de Farmacia o Administrador. Deben existir movimientos transaccionales registrados en el período de consulta. |
 | **Postcondición** | La Jefatura visualiza el resumen detallado de ingresos y salidas en pantalla y descarga el reporte en formato Excel. |
 
@@ -25,7 +25,7 @@
 | 3 | La Jefatura hace clic en la segunda tarjeta de selección de tipo de reporte: "**Ingresos y Salidas**" (`key: 'movimientos'`). | |
 | 4 | | El sistema resalta la tarjeta en color azul, cambiando el color del ícono (`TrendingUp` a azul brillante `#2563eb`) y actualizando el estado local. |
 | 5 | La Jefatura se posiciona en el bloque de filtros de fecha y selecciona un rango de consulta (ej. Desde: "01/05/2026" - Hasta: "07/05/2026" para un balance semanal). | |
-| 6 | | El sistema recupera el registro de movimientos transaccionales de inventario desde el backend para las fechas indicadas. |
+| 6 | | El motor del sistema abre y extrae los registros directamente desde los documentos Excel de operaciones ubicados en la carpeta `REPORTES DATA`, filtrando y consolidando los movimientos físicos reales que coincidan con las fechas indicadas. |
 | 7 | | El sistema renderiza en la sección inferior una tarjeta blanca titulada "**Reporte de Ingresos y Salidas**", desplegando un cuadro resumen con 2 métricas principales:<br><br>- **Total de Entradas (Ingresos):** Sumatoria de unidades de medicamentos ingresadas físicamente por compras o devoluciones de proveedores (ej. "1,200 unidades").<br>- **Total de Salidas (Dispensaciones):** Sumatoria de unidades retiradas de stock por ventas en ventanilla o mermas (ej. "980 unidades"). |
 | 8 | | Debajo del resumen, el sistema renderiza una tabla con el log detallado de transacciones con las columnas: "Fecha / Hora", "Medicamento", "Tipo Movimiento" (con badges que dicen "Ingreso" en verde o "Salida" en rojo), "Cantidad", "Lote afectado" y "Responsable". |
 | 9 | La Jefatura hace clic en el botón verde "Exportar a Excel" a la derecha de los filtros de fecha. | |

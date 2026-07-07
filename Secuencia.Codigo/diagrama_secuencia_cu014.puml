@@ -1,6 +1,6 @@
-@startuml Secuencia_CU014_Codigo_MOPGIMED
+@startuml Secuencia_CU014_Codigo_SIPGIMED
 
-title "Diagrama de Secuencia — CU014 (fiel al código)\nGenerar Reporte General de Medicamentos · RF-014 · MOPGIMED"
+title "Diagrama de Secuencia — CU014 (fiel al código)\nGenerar Reporte General de Medicamentos · RF-014 · SIPGIMED"
 
 skinparam {
   backgroundColor    #FFFFFF
@@ -31,7 +31,7 @@ actor "Usuario" as ACTOR
 participant "Reportes.jsx" as UI
 participant "api.js" as API
 participant "Backend Controllers" as CTRL
-participant "MySQL DB" as DB
+participant "Archivos Excel" as DB
 participant "XLSX Utils" as XLSX
 
 autonumber
@@ -42,7 +42,7 @@ UI -> API : Promise.all([getReporteResumen(), getMedicamentos()])
 activate API
 API -> CTRL : GET /api/reportes/resumen\nGET /api/medicamentos
 activate CTRL
-CTRL -> DB : SELECT COUNT(*), SUM(...) / SELECT * FROM medicamentos
+CTRL -> DB : Parsea Excel con script_leer_excel.cjs
 activate DB
 DB --> CTRL : Rows (Resumen + Medicamentos)
 deactivate DB

@@ -6,7 +6,7 @@
 |---|---|
 | **Caso de uso** | UC-001 – Iniciar Sesión |
 | **Actores** | Personal del Hospital (Administrador, Jefatura, Farmacia) |
-| **Propósito** | Permitir al personal autenticarse en MOPGIMED y acceder a los módulos según su cargo asignado. |
+| **Propósito** | Permitir al personal autenticarse en SIPGIMED y acceder a los módulos según su cargo asignado. |
 | **Tipo** | Obligatorio (X) / Opcional ( ) |
 | **Requisito ID (RF)** | RF-001 |
 | **Versión** | 1.0 |
@@ -20,7 +20,7 @@
 
 | # | Usuario | Sistema |
 |---|---|---|
-| 1 | El personal abre el sistema MOPGIMED en su navegador. | |
+| 1 | El personal abre el sistema SIPGIMED en su navegador. | |
 | 2 | | El sistema muestra la Pantalla de Inicio de Sesión con los campos Usuario y Contraseña. |
 | 3 | El personal hace clic en el campo "Usuario" e ingresa su nombre de usuario asignado. | |
 | 4 | El personal hace clic en el campo "Contraseña" e ingresa su contraseña personal. | |
@@ -37,7 +37,7 @@
 | 15 | | El sistema cierra la Pantalla de Inicio de Sesión. |
 | 16 | | El sistema muestra el Panel Principal con el menú personalizado según el cargo del usuario. |
 | 17 | El personal visualiza su panel con los módulos disponibles y los indicadores de inventario activos. | |
-| 18 | El personal comienza a utilizar MOPGIMED con las funcionalidades correspondientes a su cargo. | |
+| 18 | El personal comienza a utilizar SIPGIMED con las funcionalidades correspondientes a su cargo. | |
 
 ---
 

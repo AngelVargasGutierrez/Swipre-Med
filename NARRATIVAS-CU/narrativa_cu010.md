@@ -6,12 +6,12 @@
 |---|---|
 | **Caso de uso** | UC-010 – Modificar Medicamento |
 | **Actores** | Personal Autorizado (Administrador, Farmacia) |
-| **Propósito** | Permitir al personal autorizado corregir o actualizar la información de un medicamento registrado en MOPGIMED cuando se detecten errores o cuando se produzcan cambios en sus datos, como la recepción de un nuevo lote o la actualización de precios. |
+| **Propósito** | Permitir al personal autorizado corregir o actualizar la información de un medicamento registrado en SIPGIMED cuando se detecten errores o cuando se produzcan cambios en sus datos, como la recepción de un nuevo lote o la actualización de precios. |
 | **Tipo** | Obligatorio (X) / Opcional ( ) |
 | **Requisito ID (RF)** | RF-010 |
 | **Versión** | 1.0 |
 | **Descripción** | El sistema permite editar la ficha de un medicamento ya registrado en el inventario. El personal puede modificar cualquier campo de la ficha: nombre, laboratorio, número de lote, stock actual, stock mínimo, costo unitario, precio de venta, fecha de vencimiento, registro sanitario y categoría terapéutica. Al guardar los cambios, el sistema recalcula automáticamente el estado del stock (Normal, Bajo o Crítico) con los nuevos valores ingresados y registra la modificación en el Historial de Actividad. |
-| **Precondición** | El personal debe haber iniciado sesión en MOPGIMED con rol Administrador o Farmacia. El medicamento a modificar debe existir en el sistema. |
+| **Precondición** | El personal debe haber iniciado sesión en SIPGIMED con rol Administrador o Farmacia. El medicamento a modificar debe existir en el sistema. |
 | **Postcondición** | La ficha del medicamento queda actualizada en la base de datos con los nuevos datos. El estado del stock es recalculado automáticamente. La acción queda registrada en el Historial de Actividad. |
 
 ---

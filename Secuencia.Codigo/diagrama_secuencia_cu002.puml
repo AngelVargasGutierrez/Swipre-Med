@@ -1,6 +1,6 @@
 @startuml CU002_GestionarUsuarios_Codigo
 
-title "CU002 — Gestionar Usuarios y Asignar Rol (RF-002) · fiel al código\nMOPGIMED · Sistema Inteligente de Inventario Farmacéutico"
+title "CU002 — Gestionar Usuarios y Asignar Rol (RF-002) · fiel al código\nSIPGIMED · Sistema Inteligente de Inventario Farmacéutico"
 
 autonumber
 

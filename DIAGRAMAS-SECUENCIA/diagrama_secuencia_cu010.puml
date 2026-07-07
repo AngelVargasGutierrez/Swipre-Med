@@ -1,5 +1,5 @@
 @startuml Secuencia_CU010_Analisis
-title "Diagrama de Secuencia — CU010 (Análisis / Lenguaje Natural)\nVisualizar Semáforo de Stock · RF-010 · MOPGIMED"
+title "Diagrama de Secuencia — CU010 (Análisis / Lenguaje Natural)\nVisualizar Semáforo de Stock · RF-010 · SIPGIMED"
 
 skinparam {
   backgroundColor    #FFFFFF

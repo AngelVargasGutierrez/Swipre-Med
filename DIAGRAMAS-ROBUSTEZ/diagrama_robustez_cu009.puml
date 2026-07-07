@@ -2,7 +2,7 @@
 
 top to bottom direction
 
-title "Diagrama de Robustez — CU009: Modificar medicamento\nMOPGIMED · Sistema Inteligente de Inventario Farmacéutico"
+title "Diagrama de Robustez — CU009: Modificar medicamento\nSIPGIMED · Sistema Inteligente de Inventario Farmacéutico"
 
 skinparam {
   backgroundColor    #FFFFFF

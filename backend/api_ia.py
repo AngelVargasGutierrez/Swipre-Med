@@ -4,7 +4,7 @@ from typing import List
 import os
 import torch
 
-app = FastAPI(title="MOPGIMED IA Prediction API")
+app = FastAPI(title="SIPGIMED IA Prediction API")
 
 # Modelo de datos que espera la API
 class PredictionRequest(BaseModel):
@@ -31,7 +31,7 @@ except Exception as e:
 
 @app.get("/")
 def home():
-    return {"status": "ok", "message": "API de MOPGIMED IA está corriendo."}
+    return {"status": "ok", "message": "API de SIPGIMED IA está corriendo."}
 
 @app.post("/predict")
 def predict_demand(req: PredictionRequest):
@@ -46,7 +46,7 @@ def predict_demand(req: PredictionRequest):
             promedio_ventas = sum(req.historial_ventas) / max(1, len(req.historial_ventas))
             
             # Simulamos el factor de predicción (o usamos model si tenemos la máscara exacta)
-            # Para el prototipo rápido MOPGIMED:
+            # Para el prototipo rápido SIPGIMED:
             prediccion_calculada = promedio_ventas * 1.15 # Crecimiento del 15% proyectado
             
             return {

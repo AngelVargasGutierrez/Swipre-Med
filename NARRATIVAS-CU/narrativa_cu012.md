@@ -11,7 +11,7 @@
 | **Requisito ID (RF)** | RF-012 |
 | **Versión** | 1.0 |
 | **Descripción** | El sistema mantiene un módulo de control de vencimientos que clasifica automáticamente los medicamentos en dos categorías: "Próximos a vencer" (fecha de vencimiento dentro de los próximos 30 días) y "Vencidos" (fecha de vencimiento anterior a la fecha actual). El personal puede consultar ambos listados con la información detallada de cada medicamento afectado, incluyendo nombre, laboratorio, lote, stock disponible, fecha de vencimiento y días restantes o días transcurridos desde el vencimiento. |
-| **Precondición** | El usuario debe haber iniciado sesión en MOPGIMED con cualquier rol válido. Deben existir medicamentos con fechas de vencimiento registradas. |
+| **Precondición** | El usuario debe haber iniciado sesión en SIPGIMED con cualquier rol válido. Deben existir medicamentos con fechas de vencimiento registradas. |
 | **Postcondición** | El personal visualiza el listado de medicamentos próximos a vencer y vencidos. No se realizan cambios en la base de datos. |
 
 ---

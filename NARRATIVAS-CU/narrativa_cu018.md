@@ -11,7 +11,7 @@
 | **Requisito ID (RF)** | RF-018 |
 | **Versión** | 1.0 |
 | **Descripción** | El sistema ofrece un panel de filtros en el módulo de Reportes que permite personalizar el reporte general antes de generarlo. Los filtros disponibles incluyen: período de análisis (mensual, trimestral o personalizado con fechas específicas), tipo de valorización del inventario (costo de compra o precio de venta), categoría terapéutica y estado del stock (Normal, Bajo, Crítico o Todos). El personal puede combinar estos filtros libremente para obtener el reporte más adecuado a sus necesidades. |
-| **Precondición** | El usuario debe haber iniciado sesión en MOPGIMED con rol Administrador o Jefatura. El módulo de Reportes debe estar activo. |
+| **Precondición** | El usuario debe haber iniciado sesión en SIPGIMED con rol Administrador o Jefatura. El módulo de Reportes debe estar activo. |
 | **Postcondición** | Los filtros definidos quedan configurados y el sistema está listo para generar el reporte con los criterios establecidos. |
 
 ---

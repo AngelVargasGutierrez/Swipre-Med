@@ -10,8 +10,8 @@
 | **Tipo** | Obligatorio (X) / Opcional ( ) |
 | **Requisito ID (RF)** | RF-003 |
 | **Versión** | 1.0 |
-| **Descripción** | El sistema permite al Administrador seleccionar un usuario registrado y asignarle o cambiarle el rol que define sus permisos de acceso dentro de MOPGIMED. Los roles disponibles son: **Administrador** (acceso completo al sistema, incluyendo gestión de usuarios), **Jefatura** (acceso a reportes, análisis con IA e indicadores del inventario) y **Farmacia** (acceso a inventario, medicamentos y alertas). Al confirmar el cambio, los nuevos permisos se aplican de forma inmediata. La acción queda registrada en el Historial de Actividad. |
-| **Precondición** | El Administrador debe haber iniciado sesión en MOPGIMED con rol Administrador. El usuario al que se le asignará el rol debe estar registrado en el sistema. |
+| **Descripción** | El sistema permite al Administrador seleccionar un usuario registrado y asignarle o cambiarle el rol que define sus permisos de acceso dentro de SIPGIMED. Los roles disponibles son: **Administrador** (acceso completo al sistema, incluyendo gestión de usuarios), **Jefatura** (acceso a reportes, análisis con IA e indicadores del inventario) y **Farmacia** (acceso a inventario, medicamentos y alertas). Al confirmar el cambio, los nuevos permisos se aplican de forma inmediata. La acción queda registrada en el Historial de Actividad. |
+| **Precondición** | El Administrador debe haber iniciado sesión en SIPGIMED con rol Administrador. El usuario al que se le asignará el rol debe estar registrado en el sistema. |
 | **Postcondición** | El rol del usuario queda actualizado en la base de datos. Los permisos del usuario se aplican de forma inmediata. La acción queda registrada en el Historial de Actividad. |
 
 ---

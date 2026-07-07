@@ -1,13 +1,13 @@
 -- =================================================================================
--- SISTEMA MOPGIMED - SCRIPT COMPLETO DE BASE DE DATOS
+-- SISTEMA SIPGIMED - SCRIPT COMPLETO DE BASE DE DATOS
 -- =================================================================================
 -- Descripción: Script para la creación de esquema, datos iniciales, 
 --              Triggers y Procedimientos Almacenados.
--- Base de Datos: mopgimed
+-- Base de Datos: sipgimed
 -- =================================================================================
 
-CREATE DATABASE IF NOT EXISTS `mopgimed` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE `mopgimed`;
+CREATE DATABASE IF NOT EXISTS `sipgimed` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE `sipgimed`;
 
 -- ---------------------------------------------------------------------------------
 -- 1. ESTRUCTURA DE TABLAS (DDL)
@@ -135,11 +135,11 @@ ALTER TABLE medicamentos AUTO_INCREMENT = 1;
 
 -- Insertar Usuarios
 INSERT INTO users (username,password,role,name,role_label,email,estado,created_at) VALUES
-('admin',   'admin123',   'admin',   'Juan Pérez',       'Administrador','juan.perez@mopgimed.com',      'Activo',  '2024-01-14'),
-('farmacia','farmacia123','farmacia','María González',   'Farmacia',     'maria.gonzalez@mopgimed.com',  'Activo',  '2024-02-09'),
-('jefatura','jefatura123','jefatura','Carlos Rodríguez','Jefatura',     'carlos.rodriguez@mopgimed.com','Activo',  '2024-01-19'),
-('almacen', 'almacen123', 'almacen', 'Pedro Almacén',    'Almacén',      'almacen@mopgimed.com',         'Activo',  '2024-05-10'),
-('logistica','logistica123','logistica','Ana Logística','Logística',    'logistica@mopgimed.com',       'Activo',  '2024-05-11');
+('admin',   'admin123',   'admin',   'Juan Pérez',       'Administrador','juan.perez@sipgimed.com',      'Activo',  '2024-01-14'),
+('farmacia','farmacia123','farmacia','María González',   'Farmacia',     'maria.gonzalez@sipgimed.com',  'Activo',  '2024-02-09'),
+('jefatura','jefatura123','jefatura','Carlos Rodríguez','Jefatura',     'carlos.rodriguez@sipgimed.com','Activo',  '2024-01-19'),
+('almacen', 'almacen123', 'almacen', 'Pedro Almacén',    'Almacén',      'almacen@sipgimed.com',         'Activo',  '2024-05-10'),
+('logistica','logistica123','logistica','Ana Logística','Logística',    'logistica@sipgimed.com',       'Activo',  '2024-05-11');
 
 -- Insertar Medicamentos
 INSERT INTO medicamentos (codigo,nombre,laboratorio,lote,stock,stock_min,costo_unit,precio_venta,vencimiento,r_sanitario,estado,categoria) VALUES

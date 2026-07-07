@@ -28,7 +28,7 @@ Mag. Ricardo Eduardo Valcárcel Alvarado
 **Gestión de Configuración de Software**
 **Versión:** 1.0
 **Fecha:** Junio 2026
-**Base de Datos:** mopgimed (MySQL)
+**Base de Datos:** sipgimed (MySQL)
 
 ---
 
@@ -45,7 +45,7 @@ Mag. Ricardo Eduardo Valcárcel Alvarado
 ---
 
 ## Introducción
-Este diccionario de datos documenta la estructura completa de la base de datos `mopgimed` del sistema SWIPRE-MED (Sistema Web de Inventario Predictivo de Medicamentos). La base de datos está implementada en MySQL.
+Este diccionario de datos documenta la estructura completa de la base de datos `sipgimed` del sistema SWIPRE-MED (Sistema Web de Inventario Predictivo de Medicamentos). La base de datos está implementada en MySQL.
 
 **Convenciones**
 - **PK**: Clave Primaria

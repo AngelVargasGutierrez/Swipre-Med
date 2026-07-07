@@ -1,4 +1,6 @@
-@startuml Secuencia - CU012 Listar Medicamentos Prioritarios
+@startuml Secuencia_CU012_Negocio_SIPGIMED
+title "Diagrama de Secuencia — CU012 (Lenguaje Natural)\nListar Medicamentos Prioritarios · SIPGIMED"
+
 skinparam {
   backgroundColor #FFFFFF
   shadowing false
@@ -9,58 +11,63 @@ skinparam {
   BoxPadding 10
   ArrowColor #2563EB
   ArrowThickness 1.5
-  ArrowFontSize 10
-  ArrowFontColor #475569
 }
 
 actor "Personal" as act #FFF1F2
-participant "DashboardView" as dash #F8FAFC
-participant "PopupAlerta" as popup #F8FAFC
-participant "Router" as r #F8FAFC
-participant "SemaforoDetalleView" as view #F8FAFC
-participant "API / Backend" as api #F8FAFC
+participant "Pantalla de Inicio (Dashboard)" as dash #EFF6FF
+participant "Ventana de Alerta" as popup #EFF6FF
+participant "Gestor de Navegación" as r #FFFBEB
+participant "Vista de Medicamentos Prioritarios" as view #EFF6FF
+participant "Servidor del Sistema" as api #ECFDF5
+
+autonumber
 
 act -> dash: Ingresa al sistema
 activate dash
-dash -> api: GET /dashboard
-api --> dash: Retorna datos y alertas
-alt Si existen alertas críticas y es primera vez
-    dash -> popup: Renderiza Modal de Alerta
+dash -> api: Solicita datos del panel de control
+activate api
+api --> dash: Retorna indicadores y estado del inventario
+deactivate api
+
+alt Si existen alertas críticas y es primera vez en el día
+    dash -> popup: Activa notificación visual
     activate popup
-    popup --> act: Muestra "Atención Requerida"
-    act -> popup: Clic en "Cerrar"
-    popup --> dash: onClose
+    popup --> act: Muestra mensaje "Atención Requerida"
+    act -> popup: Hace clic en "Cerrar"
+    popup --> dash: Cierra la notificación
     deactivate popup
 end
 
-act -> dash: Clic en "Ver detalle" (Semáforos)
-dash -> r: navigate('/semaforo/{tipo}')
+act -> dash: Clic en "Ver detalle" dentro de un semáforo de alerta
+dash -> r: Redirige hacia la vista de detalle correspondiente
 deactivate dash
 
 activate r
-r -> view: Monta SemaforoDetalle({tipo})
+r -> view: Carga la pantalla de medicamentos prioritarios
+deactivate r
 activate view
-view -> api: GET /medicamentos
+view -> api: Solicita el inventario completo
 activate api
-api --> view: Retorna lista completa
+api --> view: Retorna lista de productos
 deactivate api
 
-view -> view: Ejecuta filtro de prioridad según {tipo}
+view -> view: Filtra internamente el inventario\nsegún el tipo de prioridad seleccionada
 note right of view
-  Si tipo=='stock': stock <= stockMin
-  Si tipo=='vencimiento': vencimiento <= 30 días
+  - Si es por Stock: Filtra productos con inventario bajo el mínimo
+  - Si es por Vencimiento: Filtra productos próximos a caducar (≤ 30 días)
 end note
 
-alt Existen medicamentos prioritarios
-    view -> view: Dibuja Tabla interactiva con Badges de estado
-else Lista vacía
-    view -> view: Renderiza "No se encontraron medicamentos"
+alt Existen medicamentos que cumplen la condición
+    view -> view: Genera la tabla con etiquetas visuales (colores de urgencia)
+else Inventario en estado óptimo
+    view -> view: Muestra mensaje "No se encontraron medicamentos en esta categoría"
 end
 
-view --> act: Mostrar lista prioritaria
-act -> view: Clic "Volver al Dashboard"
-view -> r: navigate(-1)
-r --> act: Retorna al inicio
-deactivate view
+view --> act: Presenta la lista prioritaria en pantalla
+act -> view: Clic en "Volver al Dashboard"
+view -> r: Ejecuta acción de regreso
+activate r
+r --> act: Retorna a la pantalla principal
 deactivate r
+deactivate view
 @enduml

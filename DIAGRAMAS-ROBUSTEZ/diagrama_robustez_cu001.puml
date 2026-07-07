@@ -1,8 +1,8 @@
-@startuml Robustez - CU001 Iniciar Sesión MOPGIMED
+@startuml Robustez - CU001 Iniciar Sesión SIPGIMED
 
 top to bottom direction
 
-title "Diagrama de Robustez — CU001: Iniciar Sesión\nMOPGIMED · Sistema Inteligente de Inventario Farmacéutico"
+title "Diagrama de Robustez — CU001: Iniciar Sesión\nSIPGIMED · Sistema Inteligente de Inventario Farmacéutico"
 
 skinparam {
   backgroundColor    #FFFFFF

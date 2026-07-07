@@ -10,8 +10,8 @@
 | **Tipo** | Opcional ( ) / Obligatorio (X) |
 | **Requisito ID (RF)** | RF-016 |
 | **Versión** | 1.0 |
-| **Descripción** | El sistema clasifica los medicamentos agrupándolos de mayor a menor índice de salida según el registro de dispensaciones. La Jefatura de Farmacia puede filtrar por rango de tiempo y consultar un listado jerárquico (ranking) con etiquetas de nivel de rotación (Alta, Media, Baja), además de exportar la información a un reporte contable de Excel. |
-| **Precondición** | El usuario debe estar autenticado con rol Jefatura de Farmacia o Administrador en MOPGIMED. |
+| **Descripción** | El sistema clasifica los medicamentos agrupándolos de mayor a menor índice de salida, calculando el total de dispensaciones directamente desde los archivos Excel reales alojados en la carpeta `REPORTES DATA/VENTAS`. La Jefatura de Farmacia puede filtrar por rango de tiempo y consultar un listado jerárquico (ranking) con etiquetas de nivel de rotación (Alta, Media, Baja), además de exportar la información consolidada a un nuevo reporte de Excel. |
+| **Precondición** | El usuario debe estar autenticado con rol Jefatura de Farmacia o Administrador en SIPGIMED. |
 | **Postcondición** | El sistema genera el ranking de rotación en pantalla y genera el archivo Excel para descarga local. |
 
 ---
@@ -25,7 +25,7 @@
 | 3 | La Jefatura hace clic en la tercera tarjeta de tipo de reporte: "**Mayor Rotación**" (`key: 'rotacion'`). | |
 | 4 | | El sistema resalta la tarjeta de rotación en color azul, cambiando el color del ícono (`RotateCcw` a azul brillante `#2563eb`) y cargando el estado local correspondiente. |
 | 5 | La Jefatura ajusta el rango de tiempo (ej. Desde: "01/04/2026" - Hasta: "30/04/2026" para un balance mensual de rotación). | |
-| 6 | | El sistema recopila el volumen de salidas de medicamentos en dicho rango, ordenándolos en forma descendente por la cantidad de unidades dispensadas. |
+| 6 | | El motor del sistema lee, parsea y acumula las cantidades de salida extraídas de los documentos Excel reales de la carpeta `REPORTES DATA/VENTAS` correspondientes al rango de tiempo, ordenándolos en forma descendente por la cantidad total de unidades dispensadas. |
 | 7 | | El sistema renderiza en la sección inferior una tarjeta blanca titulada "**Reporte de Mayor Rotación**" conteniendo una tabla ordenada con las columnas: "Posición", "Medicamento", "Laboratorio", "Categoría", "Unidades Dispensadas", "Stock Actual" y "Nivel de Rotación". |
 | 8 | | En la columna "Nivel de Rotación", el sistema asigna insignias (badges) estilizadas de acuerdo al volumen comercial de salidas:<br><br>- **Alta Rotación (Top 20%):** Badge color púrpura con el texto "**Alta Rotación**".<br>- **Media Rotación:** Badge color azul con el texto "**Media**".<br>- **Baja Rotación:** Badge color gris con el texto "**Baja**". |
 | 9 | La Jefatura analiza el ranking (ej. Paracetamol 500mg liderando con "1,500 unidades vendidas") y hace clic en el botón verde "Exportar a Excel". | |

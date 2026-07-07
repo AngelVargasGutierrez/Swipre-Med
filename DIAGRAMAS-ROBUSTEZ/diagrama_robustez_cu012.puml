@@ -1,33 +1,65 @@
-@startuml Robustez - CU012 Listar Medicamentos Prioritarios
+@startuml Robustez_CU012_Negocio_SIPGIMED
+top to bottom direction
+title "Diagrama de Robustez — CU012 (Lenguaje Natural)\nListar Medicamentos Prioritarios · SIPGIMED"
+
 skinparam {
   backgroundColor #FFFFFF
   shadowing false
   defaultFontName Segoe UI
-  defaultFontSize 12
+  defaultFontSize 10
   defaultFontColor #1E293B
+  ArrowColor #B91C1C
+  ArrowThickness 1.5
 }
 
-actor "Personal" as act
-boundary "Vista Dashboard" as dash
-boundary "Popup Modal" as popup
-boundary "Vista SemaforoDetalle" as view
-control "DashboardController" as ctrl
-entity "API Backend" as api
+skinparam actor {
+  BorderColor #B91C1C
+  BackgroundColor #FFF1F2
+  FontColor #7F1D1D
+  FontStyle Bold
+}
 
-act --> dash : Ingresa al sistema
-dash --> ctrl : Carga inicial
-ctrl --> api : Obtiene datos de estado
-api --> ctrl : Retorna alertas
-ctrl --> popup : Si hay críticos, muestra Popup
-popup --> act : Alerta visual de prioridad
-act --> popup : Cierra la alerta
+skinparam boundary {
+  BorderColor #1D4ED8
+  BackgroundColor #EFF6FF
+  FontColor #1E3A8A
+}
 
-act --> dash : Clic en 'Ver detalles' de Semáforo
-dash --> ctrl : Enruta a /semaforo/{tipo}
-ctrl --> view : Carga componente detallado
-view --> api : Solicita todos los medicamentos
-api --> view : Devuelve listado
-view --> view : Filtra solo los prioritarios\n(Vencimiento o Stock bajo)
-view --> view : Aplica estilos semafóricos (Badges)
-view --> act : Presenta lista filtrada interactiva
+skinparam control {
+  BorderColor #B45309
+  BackgroundColor #FFFBEB
+  FontColor #78350F
+}
+
+skinparam entity {
+  BorderColor #065F46
+  BackgroundColor #ECFDF5
+  FontColor #064E3B
+}
+
+actor "Personal de Farmacia" as act
+
+boundary "Pantalla Principal (Dashboard)" as dash
+boundary "Ventana de Notificación" as popup
+boundary "Listado de Medicamentos Prioritarios" as view
+
+control "Controlador de Navegación" as ctrl
+entity "Base de Datos del Sistema" as api
+
+act --> dash : 1. Ingresa al sistema
+dash --> ctrl : 2. Carga indicadores iniciales
+ctrl --> api : 3. Solicita estado general del inventario
+api --> ctrl : 4. Retorna niveles y posibles alertas
+ctrl --> popup : 5. Si hay productos en nivel crítico, despliega advertencia
+popup --> act : 6. Muestra notificación visual
+act --> popup : 7. Cierra la advertencia
+
+act --> dash : 8. Hace clic en 'Ver detalles' de un semáforo
+dash --> ctrl : 9. Solicita navegación a vista de detalles
+ctrl --> view : 10. Despliega la pantalla correspondiente
+view --> api : 11. Extrae listado de todos los medicamentos
+api --> view : 12. Retorna inventario completo
+view --> view : 13. Aplica filtro para aislar los productos prioritarios\n(por bajo stock o próximo vencimiento)
+view --> view : 14. Aplica etiquetas de colores a cada fila
+view --> act : 15. Presenta tabla filtrada lista para gestión
 @enduml

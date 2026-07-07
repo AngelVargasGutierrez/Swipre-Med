@@ -1,5 +1,5 @@
-@startuml Secuencia_CU010_Codigo_MOPGIMED
-title "Diagrama de Secuencia — CU010 (fiel al código)\nVisualizar Semáforo de Stock · RF-010 · MOPGIMED"
+@startuml Secuencia_CU010_Codigo_SIPGIMED
+title "Diagrama de Secuencia — CU010 (fiel al código)\nVisualizar Semáforo de Stock · RF-010 · SIPGIMED"
 
 skinparam {
   backgroundColor    #FFFFFF

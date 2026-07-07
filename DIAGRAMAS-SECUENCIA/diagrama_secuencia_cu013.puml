@@ -1,6 +1,6 @@
-@startuml Secuencia_CU013_Negocio_MOPGIMED
+@startuml Secuencia_CU013_Negocio_SIPGIMED
 
-title "Diagrama de Secuencia — CU013 (Lenguaje Natural)\nGenerar Reporte General · MOPGIMED"
+title "Diagrama de Secuencia — CU013 (Lenguaje Natural)\nGenerar Reporte General · SIPGIMED"
 
 skinparam {
   backgroundColor    #FFFFFF

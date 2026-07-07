@@ -6,12 +6,12 @@
 |---|---|
 | **Caso de uso** | UC-003 – Visualizar Historial de Acciones |
 | **Actores** | Administrador, Jefatura |
-| **Propósito** | Permitir al personal autorizado consultar el registro de todas las actividades realizadas por los usuarios dentro del sistema MOPGIMED para fines de control y seguimiento. |
+| **Propósito** | Permitir al personal autorizado consultar el registro de todas las actividades realizadas por los usuarios dentro del sistema SIPGIMED para fines de control y seguimiento. |
 | **Tipo** | Obligatorio (X) / Opcional ( ) |
 | **Requisito ID (RF)** | RF-003 |
 | **Versión** | 1.0 |
 | **Descripción** | El sistema mantiene un Historial de Actividad donde se registra automáticamente cada acción realizada: inicios de sesión, creación, edición y eliminación de medicamentos, gestión de usuarios, generación de reportes y cualquier otra operación relevante. El personal autorizado puede consultar este historial, aplicar filtros por usuario, tipo de acción, fecha o módulo, y ver el detalle completo de cada evento. El historial es de solo lectura; ningún usuario puede modificar ni eliminar los registros generados. |
-| **Precondición** | El usuario debe haber iniciado sesión en MOPGIMED con rol Administrador o Jefatura. Deben existir registros previos de actividad en la base de datos. |
+| **Precondición** | El usuario debe haber iniciado sesión en SIPGIMED con rol Administrador o Jefatura. Deben existir registros previos de actividad en la base de datos. |
 | **Postcondición** | El usuario visualiza el historial filtrado según los criterios seleccionados. No se realiza ningún cambio en la base de datos. |
 
 ---

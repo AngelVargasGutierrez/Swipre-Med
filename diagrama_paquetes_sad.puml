@@ -1,8 +1,8 @@
-@startuml MOPGIMED Diagrama de Paquetes SAD
+@startuml SIPGIMED Diagrama de Paquetes SAD
 
 top to bottom direction
 
-title "MOPGIMED — Diagrama de Paquetes (Vista Técnica)\nDocumento de Arquitectura de Software (SAD)"
+title "SIPGIMED — Diagrama de Paquetes (Vista Técnica)\nDocumento de Arquitectura de Software (SAD)"
 
 skinparam {
   backgroundColor        #FFFFFF

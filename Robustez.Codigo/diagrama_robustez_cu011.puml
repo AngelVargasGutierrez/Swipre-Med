@@ -1,6 +1,6 @@
-@startuml Robustez_CU011_Codigo_MOPGIMED
+@startuml Robustez_CU011_Codigo_SIPGIMED
 top to bottom direction
-title "Diagrama de Robustez — CU011: Visualizar gráficos analíticos (RF-011)\nMOPGIMED · Fiel al Código"
+title "Diagrama de Robustez — CU011: Visualizar gráficos analíticos (RF-011)\nSIPGIMED · Fiel al Código"
 
 skinparam {
   backgroundColor    #FFFFFF
@@ -54,9 +54,11 @@ skinparam package {
 actor "Usuario\n(Admin / Jefatura)" as ACTOR
 
 package "Entidad — Base de Datos (MySQL)" as PKG_E {
-  entity "Tablas: medicamentos,\nmovimientos, categorias\n──────────────────────\nDatos fuente" as E1
+  entity "Base de Datos MySQL\n──────────────────────\nDatos fuente" as E1
+  entity "Hugging Face Spaces\n──────────────────────\nMatrices predictivas IA" as E3
   entity "Query Results\n──────────────────────\nAgrupaciones SQL" as E2
   E1 -[hidden]right-> E2
+  E2 -[hidden]right-> E3
 }
 
 package "Frontera — Frontend (React)" as PKG_B {
@@ -83,6 +85,8 @@ C2    --> C3  : 4. Solicita KPIs y series temporales
 C3    --> E1  : 5. Ejecuta queries (COUNT, SUM)
 E1    --> E2  : 6. Agrupa resultados
 E2    --> C3  : 7. Retorna filas
+C3    --> E3  : 7b. Consulta proyecciones de IA
+E3    --> C3  : 7c. Retorna matrices predictivas
 C3    --> C2  : 8. Formatea y consolida JSON
 
 C2    --> C1  : 9a. [Éxito] res.json(data)

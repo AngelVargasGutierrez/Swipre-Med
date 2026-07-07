@@ -1,8 +1,8 @@
-@startuml Robustez_CU007_Codigo_MOPGIMED
+@startuml Robustez_CU007_Codigo_SIPGIMED
 
 left to right direction
 
-title "Diagrama de Robustez — CU007 (fiel al código)\nListar Medicamentos (Buscador + Exportar Excel) · RF-007 · MOPGIMED"
+title "Diagrama de Robustez — CU007 (fiel al código)\nListar Medicamentos (Buscador + Exportar Excel) · RF-007 · SIPGIMED"
 
 skinparam {
   backgroundColor    #FFFFFF
@@ -57,7 +57,7 @@ actor "Usuario\n(Logística / Jefatura)" as ACTOR
 package "Frontera  —  Medicamentos.jsx" as PKG_B {
   boundary "B1 — Toolbar\nBotón 'Exportar a Excel'\nBotón 'Nuevo Medicamento'" as B1
   boundary "B2 — Contador Dinámico\n'Mostrando X de Y medicamentos'" as B2
-  boundary "B3 — Archivo Descargado\ninventario_mopgimed_completo.xlsx" as B3
+  boundary "B3 — Archivo Descargado\ninventario_sipgimed_completo.xlsx" as B3
   B1 -[hidden]down-> B2
   B2 -[hidden]down-> B3
 }

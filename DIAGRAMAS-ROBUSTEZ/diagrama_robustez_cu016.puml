@@ -1,8 +1,8 @@
-@startuml Robustez_CU016_Negocio_MOPGIMED
+@startuml Robustez_CU016_Negocio_SIPGIMED
 
 top to bottom direction
 
-title "Diagrama de Robustez — CU016 (Lenguaje Natural)\nGenerar Reporte de Mayor Rotación · MOPGIMED"
+title "Diagrama de Robustez — CU016 (Lenguaje Natural)\nGenerar Reporte de Mayor Rotación · SIPGIMED"
 
 skinparam {
   backgroundColor    #FFFFFF
@@ -50,7 +50,7 @@ skinparam package {
 actor "Jefatura de Farmacia" as ACTOR
 
 package "Entidad — Información guardada en el sistema" as PKG_E {
-  entity "Registros de Ventas / Inventario\n────────────────\nHistórico de dispensaciones" as E1
+  entity "Archivos Excel (VENTAS)\n────────────────\nHistórico de dispensaciones reales" as E1
 }
 
 package "Frontera — Pantallas que ve el personal" as PKG_B {
@@ -70,8 +70,8 @@ PKG_B -[hidden]right-> PKG_C
 
 ACTOR --> B1 : 1. Ingresa al módulo
 B1 --> C2 : 2. Solicita métricas de rotación
-C2 --> E1 : 3. Busca histórico de dispensaciones
-E1 --> C2 : 4. Retorna ranking
+C2 --> E1 : 3. Extrae dispensaciones de Excels (REPORTES DATA)
+E1 --> C2 : 4. Retorna filas parseadas
 C2 --> B1 : 5. Muestra opciones listas
 
 ACTOR --> B1 : 6. Elige "Mayor Rotación"

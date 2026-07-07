@@ -1,8 +1,8 @@
-@startuml Robustez_CU017_Negocio_MOPGIMED
+@startuml Robustez_CU017_Negocio_SIPGIMED
 
 top to bottom direction
 
-title "Diagrama de Robustez — CU017 (Lenguaje Natural)\nVisualizar Dashboard Analítico (Operativo + Inteligente ML) · MOPGIMED"
+title "Diagrama de Robustez — CU017 (Lenguaje Natural)\nVisualizar Dashboard Analítico (Operativo + Inteligente ML) · SIPGIMED"
 
 skinparam {
   backgroundColor    #FFFFFF
@@ -76,7 +76,8 @@ C1 --> B2 : 5. Muestra gráficos y semáforos
 
 B1 --> C2 : 6. Solicita predicciones futuras (Analytics)
 C2 --> E2 : 7. Analiza histórico de consumos
-E2 --> C2 : 8. Genera insights y predicción de demanda
+E2 --> C2 : 8. Genera predicción (Hugging Face)
+C2 --> C2 : 8b. Aplica Fallback Heurístico si hay error
 C2 --> B3 : 9. Muestra gráficos predictivos y recomendaciones de compra
 
 @enduml

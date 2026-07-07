@@ -1,8 +1,8 @@
-@startuml Robustez_CU013_Negocio_MOPGIMED
+@startuml Robustez_CU013_Negocio_SIPGIMED
 
 top to bottom direction
 
-title "Diagrama de Robustez — CU013 (Lenguaje Natural)\nGenerar Reporte General · MOPGIMED"
+title "Diagrama de Robustez — CU013 (Lenguaje Natural)\nGenerar Reporte General · SIPGIMED"
 
 skinparam {
   backgroundColor    #FFFFFF

@@ -1,5 +1,5 @@
-@startuml Secuencia_CU011_Codigo_MOPGIMED
-title "Diagrama de Secuencia — CU011 (fiel al código)\nVisualizar gráficos analíticos y predictivos · RF-011 · MOPGIMED"
+@startuml Secuencia_CU011_Codigo_SIPGIMED
+title "Diagrama de Secuencia — CU011 (fiel al código)\nVisualizar gráficos analíticos y predictivos · RF-011 · SIPGIMED"
 
 skinparam {
   backgroundColor    #FFFFFF
@@ -41,6 +41,7 @@ participant "api.js\n(Servicio Frontend)" as API
 participant "dashboardController.js\n(Controlador Backend)" as Ctrl
 participant "dashboardModel.js\n(Modelo BD)" as Model
 database "MySQL\n(medicamentos, movimientos)" as DB
+participant "Hugging Face\nAPI (IA)" as HF
 
 User -> View : 1. Navega a /dashboard
 View -> API : 2. useEffect() dispara getDashboard()
@@ -48,7 +49,9 @@ API -> Ctrl : 3. HTTP GET /api/dashboard
 Ctrl -> Model : 4. Promise.all([getStats, getStockPorCategoria, ...])
 Model -> DB : 5. Consultas SQL (COUNT, SUM, GROUP BY)
 DB --> Model : 6. Retorna resultados agregados
-Model --> Ctrl : 7. Retorna { stats, stockPorCategoria, estadoStock... }
+Model -> HF : 6b. POST /predict
+HF --> Model : 6c. Matrices predictivas
+Model --> Ctrl : 7. Retorna { stats, predicciones... }
 
 alt Petición Exitosa (200 OK)
     Ctrl -> API : 8. res.json(data)

@@ -35,7 +35,7 @@
 <p><b>Gestión de Configuración de Software</b><br>
 <b>Versión:</b> 1.0<br>
 <b>Fecha:</b> Junio 2026<br>
-<b>Base de Datos:</b> mopgimed (MySQL)</p>
+<b>Base de Datos:</b> sipgimed (MySQL)</p>
 
 <hr>
 
@@ -52,7 +52,7 @@
 </ol>
 
 <h2>1. Introducción</h2>
-<p>Este diccionario de datos documenta la estructura completa de la base de datos <b>mopgimed</b> del sistema SWIPRE-MED (Sistema Web de Inventario Predictivo de Medicamentos). La base de datos está implementada en MySQL.</p>
+<p>Este diccionario de datos documenta la estructura completa de la base de datos <b>sipgimed</b> del sistema SWIPRE-MED (Sistema Web de Inventario Predictivo de Medicamentos). La base de datos está implementada en MySQL.</p>
 <p><b>Convenciones</b><br>
 <b>PK:</b> Clave Primaria<br>
 <b>FK:</b> Clave Foránea<br>

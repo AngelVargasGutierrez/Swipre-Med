@@ -11,7 +11,7 @@
 | **Requisito ID (RF)** | RF-008 |
 | **Versión** | 1.0 |
 | **Descripción** | El sistema ofrece un filtro por laboratorio fabricante disponible en los módulos de búsqueda y listado de medicamentos. Al seleccionar un laboratorio del catálogo registrado, el sistema actualiza la lista de resultados mostrando únicamente los medicamentos que corresponden al laboratorio elegido. El filtro puede combinarse con otros criterios de búsqueda como nombre o categoría terapéutica. |
-| **Precondición** | El personal debe haber iniciado sesión en MOPGIMED con cualquier rol válido. Deben existir medicamentos registrados en el sistema asociados a distintos laboratorios. |
+| **Precondición** | El personal debe haber iniciado sesión en SIPGIMED con cualquier rol válido. Deben existir medicamentos registrados en el sistema asociados a distintos laboratorios. |
 | **Postcondición** | La lista de medicamentos se actualiza mostrando solo los registros del laboratorio seleccionado. No se realizan cambios en la base de datos. |
 
 ---

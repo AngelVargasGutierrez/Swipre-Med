@@ -1,4 +1,4 @@
-# Narrativas de casos de uso — alineadas al diagrama de casos de uso MOPGIMED
+# Narrativas de casos de uso — alineadas al diagrama de casos de uso SIPGIMED
 # Formato: metadata (tabla 2 cols) + cursos normales/alternos (tabla Usuario|Sistema)
 
 def _uc(uid, nombre, actores, proposito, rf, descripcion, pre, post, cursos, alternos=None):
@@ -30,7 +30,7 @@ NARRATIVAS = [
         "Sesión iniciada correctamente. El sistema redirige al panel principal según el rol del usuario "
         "y registra el ingreso en el historial de actividad.",
         [_curso("Curso normal de eventos", [
-            _paso("El personal abre el sistema MOPGIMED en su navegador."),
+            _paso("El personal abre el sistema SIPGIMED en su navegador."),
             _paso("", "El sistema muestra la Pantalla de Inicio de Sesión con los campos Usuario y Contraseña."),
             _paso("El personal ingresa su nombre de usuario y contraseña."),
             _paso("El personal presiona el botón Iniciar Sesión."),

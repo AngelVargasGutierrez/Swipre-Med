@@ -1,8 +1,8 @@
-@startuml Robustez - CU004 Registrar Lote MOPGIMED
+@startuml Robustez - CU004 Registrar Lote SIPGIMED
 
 top to bottom direction
 
-title "Diagrama de Robustez — CU004: Registrar Lote de Medicamento Existente (RF-004)\nMOPGIMED · Sistema Inteligente de Inventario Farmacéutico"
+title "Diagrama de Robustez — CU004: Registrar Lote de Medicamento Existente (RF-004)\nSIPGIMED · Sistema Inteligente de Inventario Farmacéutico"
 
 skinparam {
   backgroundColor    #FFFFFF

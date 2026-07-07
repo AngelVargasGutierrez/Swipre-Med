@@ -1,8 +1,8 @@
- @startuml Robustez - CU003 Historial de Acciones MOPGIMED
+ @startuml Robustez - CU003 Historial de Acciones SIPGIMED
 
 top to bottom direction
 
-title "Diagrama de Robustez — CU003: Visualizar Historial de Acciones (RF-003)\nMOPGIMED · Sistema Inteligente de Inventario Farmacéutico"
+title "Diagrama de Robustez — CU003: Visualizar Historial de Acciones (RF-003)\nSIPGIMED · Sistema Inteligente de Inventario Farmacéutico"
 
 skinparam {
   backgroundColor    #FFFFFF

@@ -11,7 +11,7 @@
 | **Requisito ID (RF)** | RF-022 |
 | **Versión** | 1.0 |
 | **Descripción** | El sistema genera un reporte formal de los medicamentos con mayor rotación del inventario en el período indicado. El reporte consolida la información de consumo de cada medicamento: nombre, laboratorio, categoría, cantidad total de salidas, porcentaje sobre el total de salidas del período, stock actual y estado. El reporte puede configurarse para mostrar los 10, 20 o todos los medicamentos de mayor rotación. Una vez generado, puede descargarse en formato Excel para análisis externo o presentación a las autoridades del hospital. |
-| **Precondición** | El usuario debe haber iniciado sesión en MOPGIMED con rol Administrador o Jefatura. Deben existir registros de movimientos y consumo en el historial del sistema. |
+| **Precondición** | El usuario debe haber iniciado sesión en SIPGIMED con rol Administrador o Jefatura. Deben existir registros de movimientos y consumo en el historial del sistema. |
 | **Postcondición** | El reporte de mayor rotación queda generado y disponible para visualización y descarga en Excel. No se realizan cambios en el inventario. |
 
 ---

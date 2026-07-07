@@ -1,6 +1,6 @@
 @startuml CU004_RegistrarLoteExistente_Codigo
 
-title "CU004 — RF-004 Registrar Lote de Medicamento Existente · fiel al código\nMOPGIMED · Sistema Inteligente de Inventario Farmacéutico"
+title "CU004 — RF-004 Registrar Lote de Medicamento Existente · fiel al código\nSIPGIMED · Sistema Inteligente de Inventario Farmacéutico"
 
 autonumber
 

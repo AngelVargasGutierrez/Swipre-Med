@@ -1,6 +1,6 @@
-@startuml Secuencia_CU014_Negocio_MOPGIMED
+@startuml Secuencia_CU014_Negocio_SIPGIMED
 
-title "Diagrama de Secuencia — CU014 (Lenguaje Natural)\nGenerar Reporte General de Medicamentos · MOPGIMED"
+title "Diagrama de Secuencia — CU014 (Lenguaje Natural)\nGenerar Reporte General de Medicamentos · SIPGIMED"
 
 skinparam {
   backgroundColor    #FFFFFF
@@ -30,7 +30,7 @@ skinparam participant {
 actor "Jefatura de Farmacia" as ACTOR
 participant "Interfaz Módulo Reportes" as UI
 participant "Gestor de Reportes" as CTRL
-participant "Base de Datos Inventario" as DB
+participant "Archivos Excel" as DB
 
 autonumber
 

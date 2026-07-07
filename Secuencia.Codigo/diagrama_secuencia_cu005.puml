@@ -1,6 +1,6 @@
 @startuml CU005_RegistrarMedicamentoIA_Codigo
 
-title "CU005 — Registrar Medicamento Nuevo con Asistencia IA (RF-005) · fiel al código\nMOPGIMED · Sistema Inteligente de Inventario Farmacéutico"
+title "CU005 — Registrar Medicamento Nuevo con Asistencia IA (RF-005) · fiel al código\nSIPGIMED · Sistema Inteligente de Inventario Farmacéutico"
 
 autonumber
 

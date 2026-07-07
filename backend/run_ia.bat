@@ -1,6 +1,6 @@
 @echo off
 echo ==============================================
-echo Iniciando Microservicio de IA MOPGIMED (Python)
+echo Iniciando Microservicio de IA SIPGIMED (Python)
 echo ==============================================
 echo.
 echo Verificando dependencias...

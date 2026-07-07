@@ -1,8 +1,8 @@
-@startuml Robustez - CU006 Consultar Medicamento MOPGIMED
+@startuml Robustez - CU006 Consultar Medicamento SIPGIMED
 
 top to bottom direction
 
-title "Diagrama de Robustez — CU006: Consultar Medicamento (Disponibilidad y Precio) (RF-006)\nMOPGIMED · Sistema Inteligente de Inventario Farmacéutico"
+title "Diagrama de Robustez — CU006: Consultar Medicamento (Disponibilidad y Precio) (RF-006)\nSIPGIMED · Sistema Inteligente de Inventario Farmacéutico"
 
 skinparam {
   backgroundColor    #FFFFFF

@@ -1,6 +1,5 @@
-@startuml DiagramaClases MOPGIMED
-
-title "Diagrama de Clases — MOPGIMED\nSistema Inteligente de Inventario Farmacéutico"
+@startuml DiagramaClases_SIPGIMED_Natural
+title "Diagrama de Clases — SIPGIMED\nSistema Inteligente de Inventario Farmacéutico (Lenguaje Natural)"
 
 top to bottom direction
 
@@ -43,32 +42,32 @@ skinparam package {
 '  ENUMERACIONES
 ' ══════════════════════════════════════════════════════
 
-enum EstadoStock {
+enum EstadoDelStock {
   Normal
   Bajo
-  Critico
+  Crítico
 }
 
-enum EstadoUsuario {
+enum EstadoDeCuenta {
   Activo
   Inactivo
 }
 
-enum RolUsuario {
-  admin
-  farmacia
-  jefatura
+enum RolDelSistema {
+  Administrador
+  Farmacia
+  Jefatura
 }
 
-enum PrioridadAlerta {
-  High
-  Low
+enum NivelDeAlerta {
+  Alta Prioridad
+  Baja Prioridad
 }
 
-enum PrioridadPrediccion {
-  Alta
-  Media
-  Baja
+enum PrioridadDePrediccion {
+  Alta Urgencia
+  Media Urgencia
+  Baja Urgencia
 }
 
 ' ══════════════════════════════════════════════════════
@@ -76,21 +75,21 @@ enum PrioridadPrediccion {
 ' ══════════════════════════════════════════════════════
 package "Acceso al Sistema" as PKG_AUTH #EFF6FF {
 
-  class Usuario {
-    - id            : int
-    - username      : String
-    - password      : String
-    - role          : RolUsuario
-    - name          : String
-    - roleLabel     : String
-    - email         : String
-    - estado        : EstadoUsuario
-    - createdAt     : Date
+  class PerfilDeUsuario {
+    - Identificador Único : Número
+    - Nombre de Usuario : Texto
+    - Contraseña : Texto (Cifrada)
+    - Rol Asignado : Rol Del Sistema
+    - Nombre Completo : Texto
+    - Título del Rol : Texto
+    - Correo Electrónico : Texto
+    - Estado de Cuenta : Estado De Cuenta
+    - Fecha de Creación : Fecha y Hora
     ==
-    + findByCredentials(username, password) : Usuario
-    + findAll() : List<Usuario>
-    + getEstado(id) : EstadoUsuario
-    + updateEstado(id, estado) : void
+    + Validar Credenciales(usuario, contraseña) : Perfil De Usuario
+    + Listar Todos Los Usuarios() : Lista de Usuarios
+    + Consultar Estado Actual(identificador) : Estado De Cuenta
+    + Modificar Estado(identificador, nuevo estado) : Operación Exitosa
   }
 
 }
@@ -98,31 +97,31 @@ package "Acceso al Sistema" as PKG_AUTH #EFF6FF {
 ' ══════════════════════════════════════════════════════
 '  PAQUETE 2: Gestión de Medicamentos
 ' ══════════════════════════════════════════════════════
-package "Gestion de Medicamentos" as PKG_MED #ECFDF5 {
+package "Gestión de Medicamentos" as PKG_MED #ECFDF5 {
 
-  class Medicamento {
-    - id            : int
-    - codigo        : String
-    - nombre        : String
-    - laboratorio   : String
-    - lote          : String
-    - stock         : int
-    - stockMin      : int
-    - costoUnit     : decimal
-    - precioVenta   : decimal
-    - vencimiento   : Date
-    - rSanitario    : String
-    - estado        : EstadoStock
-    - categoria     : String
+  class FichaDeMedicamento {
+    - Identificador Único : Número
+    - Código de Barras : Texto
+    - Nombre Comercial : Texto
+    - Laboratorio Fabricante : Texto
+    - Número de Lote : Texto
+    - Stock Actual : Número Entero
+    - Stock Mínimo Permitido : Número Entero
+    - Costo Unitario de Compra : Moneda
+    - Precio de Venta al Público : Moneda
+    - Fecha de Vencimiento : Fecha
+    - Registro Sanitario : Texto
+    - Estado Actual del Stock : Estado Del Stock
+    - Categoría Terapéutica : Texto
     ==
-    + findAll() : List<Medicamento>
-    + findById(id) : Medicamento
-    + create(data) : Medicamento
-    + update(id, data) : Medicamento
-    + remove(id) : void
-    + getLaboratorios() : List<String>
-    + getCategorias() : List<String>
-    + calcEstado(stock, stockMin) : EstadoStock
+    + Listar Todo El Inventario() : Lista de Medicamentos
+    + Buscar Por Identificador(identificador) : Ficha De Medicamento
+    + Registrar Nuevo Medicamento(datos del formulario) : Ficha De Medicamento
+    + Actualizar Datos Técnicos(identificador, nuevos datos) : Ficha De Medicamento
+    + Dar de Baja(identificador) : Operación Exitosa
+    + Obtener Lista de Laboratorios() : Lista de Textos
+    + Obtener Lista de Categorías() : Lista de Textos
+    + Calcular Nivel de Gravedad(stock actual, stock mínimo) : Estado Del Stock
   }
 
 }
@@ -132,27 +131,27 @@ package "Gestion de Medicamentos" as PKG_MED #ECFDF5 {
 ' ══════════════════════════════════════════════════════
 package "Alertas y Notificaciones" as PKG_ALERT #FFF1F2 {
 
-  class Notificacion {
-    - id            : int
-    - tipo          : String
-    - titulo        : String
-    - descripcion   : String
-    - fecha         : String
-    - color         : String
-    - leida         : boolean
-    - prioridad     : PrioridadAlerta
+  class BandejaDeNotificaciones {
+    - Identificador Único : Número
+    - Tipo de Alerta : Texto
+    - Título del Mensaje : Texto
+    - Descripción Detallada : Texto
+    - Fecha de Emisión : Fecha y Hora
+    - Color Visual : Texto (Hexadecimal)
+    - Fue Leída : Verdadero / Falso
+    - Nivel de Urgencia : Nivel De Alerta
     ==
-    + findAll() : List<Notificacion>
-    + marcarLeida(id) : void
-    + marcarTodas() : void
+    + Obtener Historial de Notificaciones() : Lista de Notificaciones
+    + Marcar Mensaje Como Leído(identificador) : Operación Exitosa
+    + Marcar Todos Los Mensajes Como Leídos() : Operación Exitosa
   }
 
-  class Alerta {
-    - id            : int
-    - titulo        : String
-    - descripcion   : String
-    - fecha         : String
-    - color         : String
+  class AlertaVisual {
+    - Identificador Único : Número
+    - Título de Advertencia : Texto
+    - Causa de la Alerta : Texto
+    - Fecha de Activación : Fecha y Hora
+    - Color de Resaltado : Texto
   }
 
 }
@@ -160,17 +159,17 @@ package "Alertas y Notificaciones" as PKG_ALERT #FFF1F2 {
 ' ══════════════════════════════════════════════════════
 '  PAQUETE 4: Historial
 ' ══════════════════════════════════════════════════════
-package "Historial de Actividad" as PKG_HIST #FFFBEB {
+package "Auditoría de Actividad" as PKG_HIST #FFFBEB {
 
-  class HistorialAccion {
-    - id            : int
-    - fecha         : String
-    - usuario       : String
-    - accion        : String
-    - modulo        : String
-    - detalle       : String
+  class RegistroDeAcciones {
+    - Identificador Único : Número
+    - Fecha del Evento : Fecha y Hora
+    - Usuario Responsable : Texto
+    - Acción Realizada : Texto
+    - Módulo Afectado : Texto
+    - Detalle de la Operación : Texto
     ==
-    + getHistorial() : List<HistorialAccion>
+    + Descargar Registro de Auditoría() : Lista de Acciones
   }
 
 }
@@ -178,29 +177,29 @@ package "Historial de Actividad" as PKG_HIST #FFFBEB {
 ' ══════════════════════════════════════════════════════
 '  PAQUETE 5: Reportes
 ' ══════════════════════════════════════════════════════
-package "Reportes" as PKG_REP #F0FDF4 {
+package "Consolidación y Reportes" as PKG_REP #F0FDF4 {
 
-  class ResumenInventario {
-    - totalProductos     : int
-    - valorInventario    : decimal
-    - valorVenta         : decimal
-    - gananciaEstimada   : decimal
-    - productosCriticos  : int
-    - productosBajo      : int
-    - porVencer          : int
+  class ResumenEjecutivo {
+    - Total de Fármacos Registrados : Número Entero
+    - Valorización Total de Compras : Moneda
+    - Proyección Total de Ventas : Moneda
+    - Margen de Ganancia Estimado : Moneda
+    - Medicamentos en Estado Crítico : Número Entero
+    - Medicamentos con Stock Bajo : Número Entero
+    - Medicamentos Próximos a Vencer : Número Entero
     ==
-    + getResumen() : ResumenInventario
+    + Calcular Resumen Financiero() : Resumen Ejecutivo
   }
 
-  class CategoriaMedicamento {
-    - categoria          : String
-    - cantidad           : int
-    - stockTotal         : int
-    - valorCosto         : decimal
-    - valorVenta         : decimal
+  class DesglosePorCategoria {
+    - Nombre de la Categoría : Texto
+    - Variedad de Productos : Número Entero
+    - Unidades Totales Disponibles : Número Entero
+    - Inversión Total en la Categoría : Moneda
+    - Ingreso Proyectado de la Categoría : Moneda
     ==
-    + getPorCategoria() : List<CategoriaMedicamento>
-    + getValorPorCategoria() : List<CategoriaMedicamento>
+    + Generar Estadísticas de Cantidades() : Lista de Desgloses
+    + Generar Estadísticas Monetarias() : Lista de Desgloses
   }
 
 }
@@ -208,51 +207,51 @@ package "Reportes" as PKG_REP #F0FDF4 {
 ' ══════════════════════════════════════════════════════
 '  PAQUETE 6: Análisis e Inteligencia Artificial
 ' ══════════════════════════════════════════════════════
-package "Analisis e Inteligencia Artificial" as PKG_IA #F5F3FF {
+package "Inteligencia Artificial y Predicciones" as PKG_IA #F5F3FF {
 
-  class MovimientoSemana {
-    - id            : int
-    - dia           : String
-    - entradas      : int
-    - salidas       : int
+  class MovimientoSemanal {
+    - Identificador Único : Número
+    - Día de la Semana : Texto
+    - Cantidad Ingresada al Almacén : Número Entero
+    - Cantidad Dispensada o Vendida : Número Entero
   }
 
   class ComparativaMensual {
-    - id            : int
-    - mes           : String
-    - ventas        : int
-    - compras       : int
+    - Identificador Único : Número
+    - Mes Evaluado : Texto
+    - Volumen de Ventas Mensuales : Número Entero
+    - Volumen de Compras Mensuales : Número Entero
     ==
-    + getComparativaMensual() : List<ComparativaMensual>
+    + Analizar Flujo de Movimientos() : Lista de Comparativas
   }
 
-  class PrediccionDemanda {
-    - id            : int
-    - mes           : String
-    - realVal       : int
-    - prediccion    : int
+  class ProyeccionDeDemanda {
+    - Identificador Único : Número
+    - Mes Proyectado : Texto
+    - Demanda Histórica Real : Número Entero
+    - Demanda Futura Estimada : Número Entero
     ==
-    + getPrediccionDemanda() : List<PrediccionDemanda>
+    + Procesar Matriz de Predicción(Datos) : Lista de Proyecciones
   }
 
-  class Tendencia {
-    - id            : int
-    - categoria     : String
-    - cambio        : int
-    - positivo      : boolean
+  class TendenciaDeConsumo {
+    - Identificador Único : Número
+    - Categoría Analizada : Texto
+    - Porcentaje de Variación : Número
+    - Es Tendencia al Alza : Verdadero / Falso
     ==
-    + getTendencias() : List<Tendencia>
+    + Evaluar Tendencias del Mercado() : Lista de Tendencias
   }
 
-  class PrediccionCritica {
-    - id            : int
-    - nombre        : String
-    - stockActual   : int
-    - fechaPredicha : String
-    - ordenar       : int
-    - prioridad     : PrioridadPrediccion
+  class AlertaDeQuiebreDeStock {
+    - Identificador Único : Número
+    - Nombre del Medicamento : Texto
+    - Nivel de Stock Actual : Número Entero
+    - Fecha Estimada de Desabastecimiento : Fecha
+    - Índice de Riesgo : Número
+    - Nivel de Prioridad : Prioridad De Predicción
     ==
-    + getPrediccionesCriticas() : List<PrediccionCritica>
+    + Ejecutar Modelo de Quiebre de Stock(Inventario) : Lista de Alertas Críticas
   }
 
 }
@@ -262,28 +261,28 @@ package "Analisis e Inteligencia Artificial" as PKG_IA #F5F3FF {
 ' ══════════════════════════════════════════════════════
 
 ' Acceso
-Usuario          "1"    -->    "0..*"   HistorialAccion      : registra >
+PerfilDeUsuario            "1"    -->    "0..*"   RegistroDeAcciones        : genera eventos >
 
 ' Medicamento → Alertas y Notificaciones
-Medicamento      "1"    -->    "0..*"   Notificacion         : genera >
-Medicamento      "1"    -->    "0..*"   Alerta               : genera >
+FichaDeMedicamento         "1"    -->    "0..*"   BandejaDeNotificaciones   : activa avisos >
+FichaDeMedicamento         "1"    -->    "0..*"   AlertaVisual              : enciende alarmas >
 
 ' Medicamento → Reportes
-Medicamento      "0..*"  ..>           ResumenInventario     : alimenta
-Medicamento      "0..*"  ..>           CategoriaMedicamento  : agrupa por categoria
+FichaDeMedicamento         "0..*"  ..>           ResumenEjecutivo          : consolida cifras
+FichaDeMedicamento         "0..*"  ..>           DesglosePorCategoria      : clasifica inventario
 
 ' Medicamento → IA
-Medicamento      "0..*"  ..>           MovimientoSemana      : registra movimientos
-Medicamento      "0..*"  ..>           ComparativaMensual    : genera comparativa
-Medicamento      "0..*"  ..>           PrediccionDemanda     : proyecta demanda
-Medicamento      "0..*"  ..>           Tendencia             : analiza por categoria
-Medicamento      "1"    -->    "0..*"   PrediccionCritica     : IA predice desabasto >
+FichaDeMedicamento         "0..*"  ..>           MovimientoSemanal         : historial operativo
+FichaDeMedicamento         "0..*"  ..>           ComparativaMensual        : evalúa rendimiento
+FichaDeMedicamento         "0..*"  ..>           ProyeccionDeDemanda       : alimenta red neuronal
+FichaDeMedicamento         "0..*"  ..>           TendenciaDeConsumo        : detecta patrones
+FichaDeMedicamento         "1"    -->    "0..*"   AlertaDeQuiebreDeStock    : previene faltantes >
 
 ' Enums
-Usuario          ..>                   RolUsuario
-Usuario          ..>                   EstadoUsuario
-Medicamento      ..>                   EstadoStock
-Notificacion     ..>                   PrioridadAlerta
-PrediccionCritica ..>                  PrioridadPrediccion
+PerfilDeUsuario            ..>                   RolDelSistema
+PerfilDeUsuario            ..>                   EstadoDeCuenta
+FichaDeMedicamento         ..>                   EstadoDelStock
+BandejaDeNotificaciones    ..>                   NivelDeAlerta
+AlertaDeQuiebreDeStock     ..>                   PrioridadDePrediccion
 
 @enduml

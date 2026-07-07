@@ -4,7 +4,7 @@ from pydantic import BaseModel
 from typing import List
 import os
 
-app = FastAPI(title="MOPGIMED IA Prediction API (Hugging Face)")
+app = FastAPI(title="SIPGIMED IA Prediction API (Hugging Face)")
 
 # Permitir CORS para que tu frontend/backend de Heroku pueda consultarlo sin bloqueos
 app.add_middleware(
@@ -33,7 +33,7 @@ except Exception as e:
 
 @app.get("/")
 def home():
-    return {"status": "ok", "message": "API de MOPGIMED IA está corriendo en Hugging Face Spaces."}
+    return {"status": "ok", "message": "API de SIPGIMED IA está corriendo en Hugging Face Spaces."}
 
 @app.post("/predict")
 def predict_demand(req: PredictionRequest):

@@ -1,8 +1,8 @@
-@startuml Robustez_CU003_Codigo_MOPGIMED
+@startuml Robustez_CU003_Codigo_SIPGIMED
 
 left to right direction
 
-title "Diagrama de Robustez — CU003 (fiel al código)\nVisualizar Historial de Acciones · RF-003 · MOPGIMED"
+title "Diagrama de Robustez — CU003 (fiel al código)\nVisualizar Historial de Acciones · RF-003 · SIPGIMED"
 
 skinparam {
   backgroundColor    #FFFFFF

@@ -11,7 +11,7 @@
 | **Requisito ID (RF)** | RF-010 |
 | **Versión** | 1.0 |
 | **Descripción** | El sistema muestra tres tarjetas de estadísticas (Stat Cards) de control de inventario en la parte superior de la página. Estas tarjetas calculan automáticamente la cantidad de productos con stock insuficiente comparando los niveles físicos con los mínimos establecidos, alertando visualmente en colores rojo, amarillo y naranja según el nivel de urgencia. |
-| **Precondición** | El usuario debe estar autenticado en MOPGIMED con permisos de consulta de inventario. |
+| **Precondición** | El usuario debe estar autenticado en SIPGIMED con permisos de consulta de inventario. |
 | **Postcondición** | El personal visualiza el estado consolidado de criticidad del stock sin alterar la base de datos. |
 
 ---

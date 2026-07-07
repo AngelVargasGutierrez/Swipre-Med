@@ -1,4 +1,5 @@
 @startuml
+title Diagrama de Componentes (Controladores) - SIPGIMED\nLenguaje Natural
 
 skinparam classAttributeIconSize 0
 skinparam monochrome false
@@ -36,158 +37,158 @@ skinparam class {
     BorderColor<<Data>> #880E4F
 }
 
-package "backend.controllers" <<Controllers>> {
+package "Gestores de Interfaz (Controladores)" <<Controllers>> {
 
-    class analyticsController << (C,#33691E) Controller >> {
-        + getAnalytics(req, res)
+    class "Gestor de Análisis" as analyticsController << (C,#33691E) Controller >> {
+        + Obtener Datos Estadísticos()
     }
 
-    class authController << (C,#33691E) Controller >> {
-        + login(req, res)
+    class "Gestor de Autenticación" as authController << (C,#33691E) Controller >> {
+        + Iniciar Sesión()
     }
 
-    class dashboardController << (C,#33691E) Controller >> {
-        + getDashboard(req, res)
+    class "Gestor del Tablero Principal" as dashboardController << (C,#33691E) Controller >> {
+        + Obtener Resumen General()
     }
 
-    class inventarioController << (C,#33691E) Controller >> {
-        + getInventario(req, res)
+    class "Gestor de Inventario" as inventarioController << (C,#33691E) Controller >> {
+        + Consultar Catálogo Completo()
     }
 
-    class medicamentoController << (C,#33691E) Controller >> {
-        - norm(s: String)
-        - filtrarInventario(medicamentos, query, sugerenciasIA)
-        - palabraBase(texto: String)
-        - coincideBusquedaMed(m, base)
-        - laboratoriosDeBusqueda(inventario, base)
-        - variantesDesdeInventario(inventario, base, lab)
-        - fusionarVariantes(primero, segundo, max)
-        - vincularVarianteConInventario(variante, inventario)
-        - combinarVariantes(geminiList, fallbackList, inventario, base)
-        - filtrarVariantesPorLaboratorio(variantes, lab)
-        + getAll(req, res)
-        + getOne(req, res)
-        + create(req, res)
-        + update(req, res)
-        + remove(req, res)
-        + getLaboratorios(req, res)
-        + getCategorias(req, res)
-        + getSugerenciasIA(req, res)
-        + getVariantesIA(req, res)
-        + buscarConIA(req, res)
-        + registrarLote(req, res)
+    class "Gestor de Fármacos" as medicamentoController << (C,#33691E) Controller >> {
+        - Estandarizar Texto()
+        - Aplicar Filtros de Búsqueda()
+        - Extraer Palabra Clave()
+        - Verificar Coincidencia de Medicamento()
+        - Identificar Laboratorios Relacionados()
+        - Extraer Variantes del Catálogo()
+        - Unificar Listados de Variantes()
+        - Conectar Variante al Stock Real()
+        - Combinar Sugerencias de IA y Locales()
+        - Filtrar Resultados por Laboratorio()
+        + Obtener Todos los Fármacos()
+        + Consultar Detalle de Fármaco()
+        + Registrar Nuevo Fármaco()
+        + Actualizar Datos de Fármaco()
+        + Eliminar Fármaco del Registro()
+        + Listar Laboratorios Disponibles()
+        + Listar Categorías Terapéuticas()
+        + Solicitar Sugerencias a IA()
+        + Generar Variantes con IA()
+        + Realizar Búsqueda Inteligente()
+        + Ingresar Nuevo Lote()
     }
 
-    class notificacionController << (C,#33691E) Controller >> {
-        + getAll(req, res)
-        + marcarLeida(req, res)
-        + marcarTodas(req, res)
+    class "Gestor de Notificaciones" as notificacionController << (C,#33691E) Controller >> {
+        + Obtener Historial de Alertas()
+        + Marcar Alerta como Leída()
+        + Marcar Todas como Leídas()
     }
 
-    class reporteController << (C,#33691E) Controller >> {
-        + getResumen(req, res)
+    class "Gestor de Reportes" as reporteController << (C,#33691E) Controller >> {
+        + Generar Resumen Ejecutivo()
     }
 
-    class userController << (C,#33691E) Controller >> {
-        - ROLE_LABELS: Object
-        + createUser(req, res)
-        + updateUser(req, res)
-        + getAll(req, res)
-        + toggleEstado(req, res)
+    class "Gestor de Usuarios" as userController << (C,#33691E) Controller >> {
+        - Etiquetas de Roles
+        + Crear Nuevo Perfil()
+        + Actualizar Perfil de Usuario()
+        + Listar Personal Registrado()
+        + Activar o Desactivar Cuenta()
     }
 
 }
 
-package "backend.models" <<Models>> {
-    class analyticsModel << (M,#0D47A1) Model >> {
-        + getPrediccionDemanda()
-        + getComparativaMensual()
-        + getTendencias()
-        + getPrediccionesCriticas()
-        + getValorPorCategoria()
+package "Acceso a Datos (Modelos)" <<Models>> {
+    class "Modelo Estadístico" as analyticsModel << (M,#0D47A1) Model >> {
+        + Proyectar Demanda Futura()
+        + Generar Comparativa por Mes()
+        + Detectar Tendencias de Consumo()
+        + Identificar Riesgos de Desabasto()
+        + Calcular Valor Monetario por Categoría()
     }
-    class userModel << (M,#0D47A1) Model >> {
-        + ROLE_MENUS: Object
-        + findByCredentials(username, password)
-        + findAll()
-        + getEstado(id)
-        + updateEstado(id, nuevoEstado)
-        + create(data)
-        + update(id, data)
-        + findByUsername(username)
+    class "Modelo de Personal" as userModel << (M,#0D47A1) Model >> {
+        + Permisos de Menú por Rol
+        + Validar Credenciales()
+        + Consultar Todo el Personal()
+        + Revisar Estado de Cuenta()
+        + Modificar Estado de Cuenta()
+        + Registrar Personal()
+        + Actualizar Datos del Personal()
+        + Buscar por Nombre de Usuario()
     }
-    class dashboardModel << (M,#0D47A1) Model >> {
-        + getStats()
-        + getStockPorCategoria()
-        + getEstadoStock()
-        + getMovimientosSemana()
-        + getTop5Valor()
-        + getAlertas()
+    class "Modelo del Tablero Principal" as dashboardModel << (M,#0D47A1) Model >> {
+        + Extraer Indicadores Generales()
+        + Calcular Distribución de Fármacos()
+        + Revisar Niveles Críticos()
+        + Listar Actividad Reciente()
+        + Identificar Fármacos de Mayor Inversión()
+        + Extraer Alertas Urgentes()
     }
-    class inventarioModel << (M,#0D47A1) Model >> {
-        - fmtFecha(dateVal)
-        + findAll()
-        + getTotales()
+    class "Modelo de Inventario" as inventarioModel << (M,#0D47A1) Model >> {
+        - Formatear Fecha Visualmente()
+        + Obtener Todo el Inventario()
+        + Calcular Valores Totales()
     }
-    class medicamentoModel << (M,#0D47A1) Model >> {
-        - fmtFecha(dateVal)
-        - mapRow(m)
-        - calcEstado(stock, stockMin)
-        + findAll()
-        + findById(id)
-        + create(data)
-        + update(id, data)
-        + remove(id)
-        + getLaboratorios()
-        + getCategorias()
-        + registrarLote(id, data)
+    class "Modelo de Fármacos" as medicamentoModel << (M,#0D47A1) Model >> {
+        - Dar Formato a Fechas()
+        - Estructurar Datos del Fármaco()
+        - Determinar Gravedad de Stock()
+        + Extraer Catálogo de Fármacos()
+        + Buscar Fármaco Específico()
+        + Guardar Nuevo Fármaco()
+        + Sobrescribir Datos Técnicos()
+        + Borrar Registro de Fármaco()
+        + Obtener Lista de Proveedores()
+        + Obtener Árbol de Categorías()
+        + Actualizar Existencias de Lote()
     }
-    class notificacionModel << (M,#0D47A1) Model >> {
-        + findAll()
-        + marcarLeida(id)
-        + marcarTodas()
+    class "Modelo de Alertas" as notificacionModel << (M,#0D47A1) Model >> {
+        + Consultar Bandeja de Alertas()
+        + Registrar Lectura de Mensaje()
+        + Limpiar Bandeja Visual()
     }
-    class reporteModel << (M,#0D47A1) Model >> {
-        + getResumen()
-        + getPorCategoria()
-        + getHistorial()
-        + registrarAccion(usuario, accion, modulo, detalle)
-    }
-}
-
-package "backend.services" <<Services>> {
-    class geminiService << (S,#FF6F00) Service >> {
-        - fetchGemini(url, options)
-        - parseJsonArray(text)
-        + generarSugerenciasFarmaceuticas(query)
-        + generarVariantesFarmaceuticas(nombreBase)
+    class "Modelo de Documentos" as reporteModel << (M,#0D47A1) Model >> {
+        + Consolidar Datos Financieros()
+        + Desglosar Inventario por Tipo()
+        + Extraer Registro de Auditoría()
+        + Guardar Acción de Usuario()
     }
 }
 
-package "backend.data" <<Data>> {
-    class catalogoFallback << (D,#880E4F) Data >> {
-        + CATALOGO: Array
-        + buscarLocal(query, limit)
-        + buscarVariantes(nombreBase, limit)
+package "Servicios Externos" <<Services>> {
+    class "Servicio de Inteligencia Artificial" as geminiService << (S,#FF6F00) Service >> {
+        - Conectar con Motor de IA()
+        - Interpretar Respuesta Inteligente()
+        + Proponer Correcciones de Búsqueda()
+        + Predecir Alternativas de Marcas()
+    }
+}
+
+package "Archivos Locales (Datos)" <<Data>> {
+    class "Catálogo de Respaldo" as catalogoFallback << (D,#880E4F) Data >> {
+        + Listado Base de Fármacos
+        + Realizar Búsqueda Offline()
+        + Encontrar Similitudes Locales()
     }
 }
 
 ' Relaciones de Dependencia (Uso de Modelos y Servicios por los Controladores)
-analyticsController ..> analyticsModel : usa
-authController ..> userModel : usa
-authController ..> reporteModel : usa
-dashboardController ..> dashboardModel : usa
-inventarioController ..> inventarioModel : usa
+analyticsController ..> analyticsModel : delega tareas a
+authController ..> userModel : verifica con
+authController ..> reporteModel : registra auditoría en
+dashboardController ..> dashboardModel : delega tareas a
+inventarioController ..> inventarioModel : delega tareas a
 
-medicamentoController ..> medicamentoModel : usa
-medicamentoController ..> reporteModel : usa
-medicamentoController ..> geminiService : usa
-medicamentoController ..> catalogoFallback : usa
+medicamentoController ..> medicamentoModel : gestiona catálogo con
+medicamentoController ..> reporteModel : registra auditoría en
+medicamentoController ..> geminiService : solicita predicciones a
+medicamentoController ..> catalogoFallback : busca localmente en
 
-notificacionController ..> notificacionModel : usa
-reporteController ..> reporteModel : usa
+notificacionController ..> notificacionModel : delega tareas a
+reporteController ..> reporteModel : extrae información de
 
-userController ..> userModel : usa
-userController ..> reporteModel : usa
+userController ..> userModel : administra cuentas con
+userController ..> reporteModel : registra auditoría en
 
 @enduml

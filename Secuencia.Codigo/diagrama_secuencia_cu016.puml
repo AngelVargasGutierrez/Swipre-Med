@@ -1,6 +1,6 @@
-@startuml Secuencia_CU016_Codigo_MOPGIMED
+@startuml Secuencia_CU016_Codigo_SIPGIMED
 
-title "Diagrama de Secuencia — CU016 (fiel al código)\nGenerar Reporte de Mayor Rotación · RF-016 · MOPGIMED"
+title "Diagrama de Secuencia — CU016 (fiel al código)\nGenerar Reporte de Mayor Rotación · RF-016 · SIPGIMED"
 
 skinparam {
   backgroundColor    #FFFFFF
@@ -41,7 +41,7 @@ UI -> API : getReporteRotacion()
 activate API
 API -> CTRL : GET /api/reportes/rotacion
 activate CTRL
-CTRL --> API : JSON (rotacion mock)
+CTRL -> "Archivos Excel" as DB : Parsea REPORTES DATA\nDB --> CTRL : Filas procesadas\nCTRL --> API : JSON (Datos Reales)
 deactivate CTRL
 API --> UI : Promise.resolve(rot)
 deactivate API

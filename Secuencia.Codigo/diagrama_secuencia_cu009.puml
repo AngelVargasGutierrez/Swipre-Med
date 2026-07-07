@@ -29,7 +29,7 @@ skinparam participant {
   FontStyle          Bold
 }
 
-title "Diagrama de Secuencia (Código) — CU009: Modificar medicamento\nMOPGIMED · Sistema Inteligente de Inventario Farmacéutico"
+title "Diagrama de Secuencia (Código) — CU009: Modificar medicamento\nSIPGIMED · Sistema Inteligente de Inventario Farmacéutico"
 
 actor "Usuario" as User
 participant "Medicamentos.jsx" as ParentUI

@@ -11,7 +11,7 @@
 | **Requisito ID (RF)** | RF-019 |
 | **Versión** | 1.0 |
 | **Descripción** | El sistema genera reportes de movimientos del inventario que consolidan los ingresos (nuevas entradas de medicamentos al almacén) y las salidas (medicamentos dispensados, vendidos o retirados) ocurridos en un período seleccionado. Para cada movimiento se muestra: fecha, tipo de operación (ingreso o salida), nombre del medicamento, laboratorio, número de lote, cantidad, responsable de la operación y saldo resultante. El reporte permite visualizar el flujo completo del inventario y puede descargarse en formato Excel. |
-| **Precondición** | El usuario debe haber iniciado sesión en MOPGIMED con rol Administrador o Jefatura. Deben existir registros de movimientos en el Historial de Movimientos y Consumo. |
+| **Precondición** | El usuario debe haber iniciado sesión en SIPGIMED con rol Administrador o Jefatura. Deben existir registros de movimientos en el Historial de Movimientos y Consumo. |
 | **Postcondición** | El reporte de ingresos y salidas queda generado y disponible para visualización y descarga. No se realizan cambios en el inventario. |
 
 ---

@@ -6,12 +6,12 @@
 |---|---|
 | **Caso de uso** | UC-007 – Buscar Medicamento con Inteligencia Artificial |
 | **Actores** | Personal Autorizado (Farmacia, Jefatura) |
-| **Propósito** | Permitir al personal buscar medicamentos en el inventario y obtener un análisis inteligente generado por el módulo de IA de MOPGIMED que incluye: tendencia de consumo, predicción de demanda futura, estimación de días de stock restantes y recomendaciones automáticas de reabastecimiento. |
+| **Propósito** | Permitir al personal buscar medicamentos en el inventario y obtener un análisis inteligente generado por el módulo de IA de SIPGIMED que incluye: tendencia de consumo, predicción de demanda futura, estimación de días de stock restantes y recomendaciones automáticas de reabastecimiento. |
 | **Tipo** | Obligatorio (X) / Opcional ( ) |
 | **Requisito ID (RF)** | RF-007 |
 | **Versión** | 1.0 |
 | **Descripción** | El sistema recibe el criterio de búsqueda del personal (nombre, categoría o laboratorio), localiza los medicamentos coincidentes y activa el módulo de Inteligencia Artificial para enriquecer los resultados con análisis predictivo. La IA accede al Historial de Movimientos y Consumo, analiza entradas y salidas, identifica patrones de comportamiento, calcula la tendencia (Creciente, Estable o Decreciente), predice la demanda futura, estima los días de stock restantes y genera alertas y recomendaciones automáticas. Las proyecciones quedan guardadas en la tabla "Proyecciones y Alertas de la IA". |
-| **Precondición** | El personal debe haber iniciado sesión en MOPGIMED con rol Farmacia o Jefatura. Deben existir medicamentos registrados. Para el análisis predictivo completo, el medicamento debe tener al menos cuatro semanas de historial de movimientos. |
+| **Precondición** | El personal debe haber iniciado sesión en SIPGIMED con rol Farmacia o Jefatura. Deben existir medicamentos registrados. Para el análisis predictivo completo, el medicamento debe tener al menos cuatro semanas de historial de movimientos. |
 | **Postcondición** | El personal obtiene los resultados enriquecidos con análisis de IA. Las proyecciones y alertas quedan almacenadas y actualizan el Panel de Indicadores y el módulo de Análisis. |
 
 ---

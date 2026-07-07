@@ -1,5 +1,5 @@
 /**
- * MOPGIMED — Setup completo de base de datos MySQL
+ * SIPGIMED — Setup completo de base de datos MySQL
  * Ejecutar: node db/setup.js
  * Crea la BD, todas las tablas e inserta los datos iniciales.
  */
@@ -13,7 +13,7 @@ const cfg = process.env.JAWSDB_URL || {
   user:     process.env.DB_USER || 'root',
   password: process.env.DB_PASS || '',
 };
-const DB = process.env.DB_NAME || 'mopgimed';
+const DB = process.env.DB_NAME || 'sipgimed';
 
 async function run() {
   const conn = await mysql.createConnection(cfg);
@@ -156,12 +156,12 @@ async function run() {
   /* ── Insertar USERS ──────────────────────────────── */
   await conn.execute(`
     INSERT INTO users (username,password,role,name,role_label,email,estado,created_at) VALUES
-    ('admin',   'admin123',   'admin',   'Juan Pérez',       'Administrador','juan.perez@mopgimed.com',      'Activo',  '2024-01-14'),
-    ('farmacia','farmacia123','farmacia','María González',   'Farmacia',     'maria.gonzalez@mopgimed.com',  'Activo',  '2024-02-09'),
-    ('jefatura','jefatura123','jefatura','Carlos Rodríguez','Jefatura',     'carlos.rodriguez@mopgimed.com','Activo',  '2024-01-19'),
-    ('ana.lopez','ana123',    'farmacia','Ana López',        'Farmacia',     'ana.lopez@mopgimed.com',       'Inactivo','2023-11-30'),
-    ('almacen', 'almacen123', 'almacen', 'Pedro Almacén',    'Almacén',      'almacen@mopgimed.com',         'Activo',  '2024-05-10'),
-    ('logistica','logistica123','logistica','Ana Logística','Logística',    'logistica@mopgimed.com',       'Activo',  '2024-05-11')
+    ('admin',   'admin123',   'admin',   'Juan Pérez',       'Administrador','juan.perez@sipgimed.com',      'Activo',  '2024-01-14'),
+    ('farmacia','farmacia123','farmacia','María González',   'Farmacia',     'maria.gonzalez@sipgimed.com',  'Activo',  '2024-02-09'),
+    ('jefatura','jefatura123','jefatura','Carlos Rodríguez','Jefatura',     'carlos.rodriguez@sipgimed.com','Activo',  '2024-01-19'),
+    ('ana.lopez','ana123',    'farmacia','Ana López',        'Farmacia',     'ana.lopez@sipgimed.com',       'Inactivo','2023-11-30'),
+    ('almacen', 'almacen123', 'almacen', 'Pedro Almacén',    'Almacén',      'almacen@sipgimed.com',         'Activo',  '2024-05-10'),
+    ('logistica','logistica123','logistica','Ana Logística','Logística',    'logistica@sipgimed.com',       'Activo',  '2024-05-11')
   `);
 
   /* ── Insertar MEDICAMENTOS ───────────────────────── */
@@ -260,7 +260,7 @@ async function run() {
 
   await conn.end();
   console.log('');
-  console.log('🎉 ¡Setup completo! Base de datos MOPGIMED lista.');
+  console.log('🎉 ¡Setup completo! Base de datos SIPGIMED lista.');
   console.log('   Ahora ejecuta: npm start   (desde la carpeta backend/)');
 }
 

@@ -6,12 +6,12 @@
 |---|---|
 | **Caso de uso** | UC-002 – Gestionar Usuarios |
 | **Actores** | Administrador |
-| **Propósito** | Permitir al Administrador registrar nuevos usuarios del sistema, consultar los existentes, modificar su información y habilitar o deshabilitar cuentas para controlar correctamente los accesos a MOPGIMED. |
+| **Propósito** | Permitir al Administrador registrar nuevos usuarios del sistema, consultar los existentes, modificar su información y habilitar o deshabilitar cuentas para controlar correctamente los accesos a SIPGIMED. |
 | **Tipo** | Obligatorio (X) / Opcional ( ) |
 | **Requisito ID (RF)** | RF-002 |
 | **Versión** | 1.0 |
 | **Descripción** | El sistema permite al Administrador gestionar de forma completa las cuentas de acceso al sistema. Puede registrar nuevos usuarios ingresando su nombre completo, nombre de usuario, contraseña, cargo y rol. También puede consultar la lista de usuarios activos e inactivos, editar su información y cambiar su estado. Toda acción sobre usuarios queda registrada en el Historial de Actividad. |
-| **Precondición** | El Administrador debe haber iniciado sesión correctamente en MOPGIMED con rol Administrador. |
+| **Precondición** | El Administrador debe haber iniciado sesión correctamente en SIPGIMED con rol Administrador. |
 | **Postcondición** | El usuario queda registrado, actualizado, habilitado o deshabilitado en la base de datos del sistema. La acción queda registrada en el Historial de Actividad. |
 
 ---

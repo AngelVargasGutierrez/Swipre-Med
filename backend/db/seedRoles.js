@@ -5,8 +5,8 @@ async function seed() {
     await pool.execute(`
       INSERT INTO users (username, password, role, name, email, estado, created_at)
       VALUES 
-      ('almacen', 'almacen123', 'almacen', 'Juan Almacén', 'almacen@mopgimed.com', 'Activo', '2024-03-01'),
-      ('logistica', 'logistica123', 'logistica', 'Pedro Logística', 'logistica@mopgimed.com', 'Activo', '2024-03-01')
+      ('almacen', 'almacen123', 'almacen', 'Juan Almacén', 'almacen@sipgimed.com', 'Activo', '2024-03-01'),
+      ('logistica', 'logistica123', 'logistica', 'Pedro Logística', 'logistica@sipgimed.com', 'Activo', '2024-03-01')
       ON DUPLICATE KEY UPDATE role = VALUES(role);
     `);
     console.log("Usuarios almacen y logistica insertados");

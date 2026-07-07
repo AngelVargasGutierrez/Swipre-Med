@@ -1,8 +1,8 @@
-@startuml Robustez_CU008_Codigo_MOPGIMED
+@startuml Robustez_CU008_Codigo_SIPGIMED
 
 left to right direction
 
-title "Diagrama de Robustez — CU008 (fiel al código)\nFiltrar Listado de Medicamentos · RF-008 · MOPGIMED"
+title "Diagrama de Robustez — CU008 (fiel al código)\nFiltrar Listado de Medicamentos · RF-008 · SIPGIMED"
 
 skinparam {
   backgroundColor    #FFFFFF

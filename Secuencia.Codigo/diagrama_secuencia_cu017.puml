@@ -1,6 +1,6 @@
-@startuml Secuencia_CU017_Codigo_MOPGIMED
+@startuml Secuencia_CU017_Codigo_SIPGIMED
 
-title "Diagrama de Secuencia — CU017 (fiel al código)\nVisualizar Dashboard Analítico (Operativo + Inteligente ML) · RF-017 · MOPGIMED"
+title "Diagrama de Secuencia — CU017 (fiel al código)\nVisualizar Dashboard Analítico (Operativo + Inteligente ML) · RF-017 · SIPGIMED"
 
 skinparam {
   backgroundColor    #FFFFFF
@@ -63,12 +63,17 @@ ANA -> API : getAnalytics()
 activate API
 API -> BACK : GET /api/analytics
 activate BACK
+alt Conexión Exitosa
 BACK -> HF_API : POST /predict (Histórico JSON)
 activate HF_API
 HF_API --> BACK : Predicción (Modelo LSTM)
+else Falla conexion API
+BACK -> BACK : Fallback Heurístico local
+BACK --> API : JSON (usando_modelo_ia: False)
 deactivate HF_API
 BACK --> API : JSON (Predicción IA, Tendencias, Insights)
 deactivate BACK
+end
 API --> ANA : Promise.resolve(analytics)
 deactivate API
 ANA -> ANA : setAnalytics(analytics)

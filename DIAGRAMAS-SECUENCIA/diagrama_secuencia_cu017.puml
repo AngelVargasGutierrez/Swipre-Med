@@ -1,6 +1,6 @@
-@startuml Secuencia_CU017_Negocio_MOPGIMED
+@startuml Secuencia_CU017_Negocio_SIPGIMED
 
-title "Diagrama de Secuencia — CU017 (Lenguaje Natural)\nVisualizar Dashboard Analítico (Operativo + Inteligente ML) · MOPGIMED"
+title "Diagrama de Secuencia — CU017 (Lenguaje Natural)\nVisualizar Dashboard Analítico (Operativo + Inteligente ML) · SIPGIMED"
 
 skinparam {
   backgroundColor    #FFFFFF
@@ -28,7 +28,7 @@ skinparam participant {
 }
 
 actor "Jefatura / Logística" as ACTOR
-participant "Interfaz MOPGIMED" as UI
+participant "Interfaz SIPGIMED" as UI
 participant "Gestor Operativo" as GESTOR
 participant "Motor Predictivo (IA/ML)" as ML
 
@@ -48,7 +48,11 @@ activate UI
 UI -> ML : Solicita proyección de demanda y análisis
 activate ML
 ML -> ML : Analiza datos históricos y detecta patrones
-ML --> UI : Retorna insights, curva predictiva y alertas de quiebre
+alt API IA Disponible
+ML --> UI : Retorna predicciones avanzadas (Hugging Face)
+else API Caída
+ML --> UI : Retorna proyecciones heurísticas base (Fallback)
+end
 deactivate ML
 UI --> ACTOR : Muestra interfaz con recomendaciones estratégicas
 deactivate UI

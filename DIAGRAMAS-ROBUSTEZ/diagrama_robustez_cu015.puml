@@ -1,8 +1,8 @@
-@startuml Robustez_CU015_Negocio_MOPGIMED
+@startuml Robustez_CU015_Negocio_SIPGIMED
 
 top to bottom direction
 
-title "Diagrama de Robustez — CU015 (Lenguaje Natural)\nGenerar Reporte de Medicamentos por Vencer · MOPGIMED"
+title "Diagrama de Robustez — CU015 (Lenguaje Natural)\nGenerar Reporte de Medicamentos por Vencer · SIPGIMED"
 
 skinparam {
   backgroundColor    #FFFFFF
@@ -50,7 +50,7 @@ skinparam package {
 actor "Jefatura de Farmacia" as ACTOR
 
 package "Entidad — Información guardada en el sistema" as PKG_E {
-  entity "Base de Datos Inventario\n────────────────\nFechas de expiración de lotes" as E1
+  entity "Archivos Excel (REPORTES DATA)\nFechas de expiración de lotes" as E1
 }
 
 package "Frontera — Pantallas que ve el personal" as PKG_B {

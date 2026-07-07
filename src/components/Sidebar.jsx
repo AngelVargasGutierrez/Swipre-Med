@@ -31,7 +31,7 @@ export default function Sidebar() {
           <AlertTriangle size={22} />
         </div>
         <div className="sidebar-logo-text">
-          <h2>MOPGIMED</h2>
+          <h2>SIPGIMED</h2>
           <span>Sistema de Inventario</span>
         </div>
       </div>

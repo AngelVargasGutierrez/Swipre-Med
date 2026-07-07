@@ -96,6 +96,6 @@ INVENTARIO_IMPLEMENTACION = [
     ("dashboardModel / analyticsModel", "Modelo", "backend/models/dashboardModel.js, analyticsModel.js",
      "RF-017", "UC-019, UC-020", "SAD — Datos analíticos"),
     # Datos
-    ("MySQL — mopgimed", "Base de datos", "backend/db/connection.js, db/setup.js", "RF-001–RF-017", "Todos",
+    ("MySQL — sipgimed", "Base de datos", "backend/db/connection.js, db/setup.js", "RF-001–RF-017", "Todos",
      "SAD — Persistencia (tablas users, medicamentos, notificaciones, etc.)"),
 ]

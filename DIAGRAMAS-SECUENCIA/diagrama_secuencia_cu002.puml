@@ -1,6 +1,6 @@
-@startuml Secuencia CU002 MOPGIMED
+@startuml Secuencia CU002 SIPGIMED
 
-title "Diagrama de Secuencia — CU002: Gestionar Usuarios y Asignar Rol\nMOPGIMED · Sistema Inteligente de Inventario Farmacéutico"
+title "Diagrama de Secuencia — CU002: Gestionar Usuarios y Asignar Rol\nSIPGIMED · Sistema Inteligente de Inventario Farmacéutico"
 
 autonumber
 

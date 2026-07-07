@@ -1,8 +1,8 @@
-@startuml Robustez_CU010_Codigo_MOPGIMED
+@startuml Robustez_CU010_Codigo_SIPGIMED
 
 top to bottom direction
 
-title "Diagrama de Robustez — CU010: Visualizar Semáforo de Stock (RF-010)\nMOPGIMED · Fiel al Código"
+title "Diagrama de Robustez — CU010: Visualizar Semáforo de Stock (RF-010)\nSIPGIMED · Fiel al Código"
 
 skinparam {
   backgroundColor    #FFFFFF

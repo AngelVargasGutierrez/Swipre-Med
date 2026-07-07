@@ -1,6 +1,6 @@
-@startuml Secuencia CU004 MOPGIMED
+@startuml Secuencia CU004 SIPGIMED
 
-title "Diagrama de Secuencia — CU004: Registrar Lote de Medicamento Existente (RF-004)\nMOPGIMED · Sistema Inteligente de Inventario Farmacéutico"
+title "Diagrama de Secuencia — CU004: Registrar Lote de Medicamento Existente (RF-004)\nSIPGIMED · Sistema Inteligente de Inventario Farmacéutico"
 
 autonumber
 

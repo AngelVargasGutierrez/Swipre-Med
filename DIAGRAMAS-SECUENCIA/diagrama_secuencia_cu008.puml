@@ -1,6 +1,6 @@
-@startuml Secuencia CU008 MOPGIMED
+@startuml Secuencia CU008 SIPGIMED
 
-title "Diagrama de Secuencia — CU008: Filtrar Listado de Medicamentos (RF-008)\nMOPGIMED · Sistema Inteligente de Inventario Farmacéutico"
+title "Diagrama de Secuencia — CU008: Filtrar Listado de Medicamentos (RF-008)\nSIPGIMED · Sistema Inteligente de Inventario Farmacéutico"
 
 autonumber
 

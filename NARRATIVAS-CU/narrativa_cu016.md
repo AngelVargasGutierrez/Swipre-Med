@@ -5,13 +5,13 @@
 | Campo | Detalle |
 |---|---|
 | **Caso de uso** | UC-016 – Notificar Alertas de Medicamentos |
-| **Actores** | Sistema MOPGIMED (proceso automático) |
+| **Actores** | Sistema SIPGIMED (proceso automático) |
 | **Propósito** | Permitir que el sistema genere y envíe notificaciones automáticas al personal del hospital cuando detecte situaciones críticas en el inventario farmacéutico, como stock bajo, stock crítico o medicamentos próximos a vencer. |
 | **Tipo** | Obligatorio (X) / Opcional ( ) |
 | **Requisito ID (RF)** | RF-016 |
 | **Versión** | 1.0 |
 | **Descripción** | El sistema monitorea de forma continua el estado del inventario y genera alertas automáticas cuando detecta condiciones que requieren atención: cuando el stock de un medicamento cae al nivel Bajo o Crítico, cuando un medicamento está próximo a vencer en los próximos 30 días o cuando ya se encuentra vencido. Cada alerta se clasifica con un nivel de urgencia (Informativa, Urgente o Crítica), se guarda en la base de datos y se hace visible en la Bandeja de Notificaciones del sistema para todos los usuarios autenticados. |
-| **Precondición** | El sistema MOPGIMED debe estar en funcionamiento con conexión activa a la base de datos. Deben existir medicamentos registrados con stock y fechas de vencimiento definidos. |
+| **Precondición** | El sistema SIPGIMED debe estar en funcionamiento con conexión activa a la base de datos. Deben existir medicamentos registrados con stock y fechas de vencimiento definidos. |
 | **Postcondición** | Las alertas generadas quedan registradas en la base de datos y aparecen en la Bandeja de Notificaciones del sistema. El contador de notificaciones en la barra superior se actualiza para todos los usuarios conectados. |
 
 ---

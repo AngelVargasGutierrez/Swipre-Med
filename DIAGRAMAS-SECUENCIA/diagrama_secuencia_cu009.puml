@@ -36,7 +36,7 @@ skinparam database {
   FontStyle          Bold
 }
 
-title "Diagrama de Secuencia — CU009: Modificar medicamento\nMOPGIMED · Sistema Inteligente de Inventario Farmacéutico"
+title "Diagrama de Secuencia — CU009: Modificar medicamento\nSIPGIMED · Sistema Inteligente de Inventario Farmacéutico"
 
 actor "Personal\n(Autorizado)" as Actor
 participant "Formulario de Edición\n(Modal)" as UI

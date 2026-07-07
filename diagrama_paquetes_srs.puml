@@ -1,8 +1,8 @@
-@startuml MOPGIMED Diagrama de Paquetes SRS
+@startuml SIPGIMED Diagrama de Paquetes SRS
 
 top to bottom direction
 
-title "MOPGIMED — Diagrama de Paquetes\nEspecificación de Requerimientos (SRS)"
+title "SIPGIMED — Diagrama de Paquetes\nEspecificación de Requerimientos (SRS)"
 
 skinparam {
   backgroundColor        #FFFFFF

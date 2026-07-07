@@ -6,12 +6,12 @@
 |---|---|
 | **Caso de uso** | UC-005 – Gestionar Medicamentos |
 | **Actores** | Personal Autorizado (Administrador, Farmacia) |
-| **Propósito** | Permitir al personal autorizado administrar la información general de los medicamentos registrados en MOPGIMED, incluyendo consulta, actualización y control de datos del inventario farmacéutico. |
+| **Propósito** | Permitir al personal autorizado administrar la información general de los medicamentos registrados en SIPGIMED, incluyendo consulta, actualización y control de datos del inventario farmacéutico. |
 | **Tipo** | Obligatorio (X) / Opcional ( ) |
 | **Requisito ID (RF)** | RF-005 |
 | **Versión** | 1.0 |
 | **Descripción** | El sistema proporciona un módulo central de gestión de medicamentos desde el cual el personal puede acceder a toda la información del inventario farmacéutico. Desde este módulo se administran las fichas de medicamentos que contienen: código único, nombre, laboratorio fabricante, número de lote, stock actual, stock mínimo, costo unitario, precio de venta, fecha de vencimiento, registro sanitario y categoría terapéutica. El sistema calcula automáticamente el estado del stock al guardar cualquier ficha: **Normal** si el stock supera el mínimo, **Bajo** si es menor al mínimo pero mayor al 50% del mismo, y **Crítico** si es igual o menor al 50% del mínimo. |
-| **Precondición** | El personal debe haber iniciado sesión en MOPGIMED con rol Administrador o Farmacia. El sistema debe tener conexión activa a la base de datos. |
+| **Precondición** | El personal debe haber iniciado sesión en SIPGIMED con rol Administrador o Farmacia. El sistema debe tener conexión activa a la base de datos. |
 | **Postcondición** | El personal accede al módulo de medicamentos con la información completa y actualizada del inventario farmacéutico. |
 
 ---

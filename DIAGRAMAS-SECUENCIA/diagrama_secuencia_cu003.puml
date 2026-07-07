@@ -1,6 +1,6 @@
-@startuml Secuencia CU003 MOPGIMED
+@startuml Secuencia CU003 SIPGIMED
 
-title "Diagrama de Secuencia — CU003: Visualizar Historial de Acciones (RF-003)\nMOPGIMED · Sistema Inteligente de Inventario Farmacéutico"
+title "Diagrama de Secuencia — CU003: Visualizar Historial de Acciones (RF-003)\nSIPGIMED · Sistema Inteligente de Inventario Farmacéutico"
 
 autonumber
 

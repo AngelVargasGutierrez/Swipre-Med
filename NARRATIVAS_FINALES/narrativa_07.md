@@ -11,7 +11,7 @@
 | **Requisito ID (RF)** | RF-007 |
 | **Versión** | 1.0 |
 | **Descripción** | El sistema provee un panel centralizado donde se lista el total de medicamentos del almacén. Incluye un buscador en tiempo real y un botón de exportación rápida para descargar un archivo de hoja de cálculo conteniendo la información detallada de stock, costos y vencimientos. |
-| **Precondición** | El usuario debe estar autenticado en MOPGIMED con rol Logística, Jefatura o Administrador. |
+| **Precondición** | El usuario debe estar autenticado en SIPGIMED con rol Logística, Jefatura o Administrador. |
 | **Postcondición** | El usuario visualiza la lista completa de medicamentos en pantalla y puede descargar el catálogo completo formateado en Excel. |
 
 ---
@@ -29,7 +29,7 @@
 | 7 | | El sistema filtra el listado completo de medicamentos en tiempo real por el nombre del medicamento, el código, el laboratorio fabricante o la categoría. El contador dinámico se actualiza al instante: "Mostrando **12** de 45 medicamentos". |
 | 8 | El personal hace clic en el botón verde "Exportar a Excel" ubicado en la cabecera del módulo. | |
 | 9 | | El sistema recopila la lista de medicamentos filtrados (o todo el catálogo en caso de no haber búsquedas activas) y genera en memoria del navegador una estructura de archivo Excel (`.xlsx`) con las columnas ordenadas. |
-| 10 | | El sistema inicia automáticamente la descarga del archivo en el navegador del usuario con el nombre `inventario_mopgimed_completo.xlsx`. |
+| 10 | | El sistema inicia automáticamente la descarga del archivo en el navegador del usuario con el nombre `inventario_sipgimed_completo.xlsx`. |
 | 11 | El personal abre el archivo descargado en su computadora para validar los datos e incorporarlos a su hoja de cálculo local. | |
 
 ---

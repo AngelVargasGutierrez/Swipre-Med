@@ -1,8 +1,8 @@
-@startuml Robustez_CU014_Codigo_MOPGIMED
+@startuml Robustez_CU014_Codigo_SIPGIMED
 
 left to right direction
 
-title "Diagrama de Robustez — CU014 (fiel al código)\nGenerar Reporte General de Medicamentos · RF-014 · MOPGIMED"
+title "Diagrama de Robustez — CU014 (fiel al código)\nGenerar Reporte General de Medicamentos · RF-014 · SIPGIMED"
 
 skinparam {
   backgroundColor    #FFFFFF
@@ -69,7 +69,7 @@ package "Control  —  Backend (Node.js)" as PKG_CB {
 
 package "Entidad  —  Datos" as PKG_E {
   entity "E1 — state: resumen, medicamentos\nEstado React" as E1
-  entity "E2 — Base de Datos\nMySQL" as E2
+  entity "E2 — Archivos .xlsx\nREPORTES DATA" as E2
 }
 
 ACTOR --> B1 : 1. Selecciona tipo (por defecto)
@@ -80,7 +80,7 @@ ACTOR --> B2 : 4. Modifica fechas (Visual)
 B3 --> C2 : 5. Al montar componente
 C2 --> C4 : 6. Petición GET /api/reportes/resumen
 C2 --> C5 : 7. Petición GET /api/medicamentos
-C4 --> E2 : 8. Calcula sumatorias
+C4 --> E2 : 8. Extrae sumatorias de Excel
 C5 --> E2 : 9. Obtiene inventario
 E2 --> C4 : 10. Datos Resumen
 E2 --> C5 : 11. Lista Medicamentos
@@ -92,6 +92,6 @@ E1 --> B4 : 15. Dibuja tarjetas y tabla
 ACTOR --> B5 : 16. Clic 'Exportar a Excel'
 B5 --> C3 : 17. handleExportExcel()
 C3 --> E1 : 18. Lee medicamentos[]
-C3 --> ACTOR : 19. Descarga Reporte_MOPGIMED...xlsx
+C3 --> ACTOR : 19. Descarga Reporte_SIPGIMED...xlsx
 
 @enduml

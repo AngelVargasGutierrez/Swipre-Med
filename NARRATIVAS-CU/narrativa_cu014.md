@@ -11,7 +11,7 @@
 | **Requisito ID (RF)** | RF-014 |
 | **Versión** | 1.0 |
 | **Descripción** | El sistema ofrece filtros combinables disponibles en el módulo de Vencimientos que permiten acotar el listado de medicamentos próximos a vencer o vencidos. Los filtros disponibles son: laboratorio fabricante, mes de vencimiento y año de vencimiento. El personal puede aplicar uno o más filtros simultáneamente para consultar, por ejemplo, los medicamentos de un laboratorio específico que vencen en un mes determinado. Al limpiar los filtros, la lista vuelve a mostrar todos los vencimientos sin restricciones. |
-| **Precondición** | El usuario debe haber iniciado sesión en MOPGIMED con cualquier rol válido. El módulo de Vencimientos debe estar activo y con medicamentos listados. |
+| **Precondición** | El usuario debe haber iniciado sesión en SIPGIMED con cualquier rol válido. El módulo de Vencimientos debe estar activo y con medicamentos listados. |
 | **Postcondición** | La lista de vencimientos se actualiza mostrando únicamente los medicamentos que cumplen con los filtros aplicados. No se realizan cambios en la base de datos. |
 
 ---

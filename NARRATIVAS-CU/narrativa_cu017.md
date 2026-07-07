@@ -11,7 +11,7 @@
 | **Requisito ID (RF)** | RF-017 |
 | **Versión** | 1.0 |
 | **Descripción** | El sistema permite generar reportes generales del inventario de medicamentos que consolidan la información del stock: nombre del medicamento, laboratorio, categoría, stock actual, stock mínimo, estado (Normal/Bajo/Crítico), costo de compra, precio de venta y fecha de vencimiento. El reporte puede generarse para el inventario completo o con los filtros definidos por el usuario. Una vez generado, el reporte puede visualizarse en pantalla y descargarse en formato Excel. |
-| **Precondición** | El usuario debe haber iniciado sesión en MOPGIMED con rol Administrador o Jefatura. Deben existir medicamentos registrados en el sistema. |
+| **Precondición** | El usuario debe haber iniciado sesión en SIPGIMED con rol Administrador o Jefatura. Deben existir medicamentos registrados en el sistema. |
 | **Postcondición** | El reporte general queda generado y disponible para visualización en pantalla y descarga. No se realizan cambios en el inventario. |
 
 ---

@@ -1,8 +1,8 @@
-@startuml Robustez_CU017_Codigo_MOPGIMED
+@startuml Robustez_CU017_Codigo_SIPGIMED
 
 left to right direction
 
-title "Diagrama de Robustez — CU017 (fiel al código)\nVisualizar Dashboard Analítico (Operativo + Inteligente ML) · RF-017 · MOPGIMED"
+title "Diagrama de Robustez — CU017 (fiel al código)\nVisualizar Dashboard Analítico (Operativo + Inteligente ML) · RF-017 · SIPGIMED"
 
 skinparam {
   backgroundColor    #FFFFFF
@@ -90,7 +90,8 @@ C2 --> C4 : 11. GET /api/analytics
 C4 --> C5 : 12. Envía histórico a HuggingFace
 C5 --> E3 : 13. Inferencia de Red Neuronal
 E3 --> C5 : 14. JSON con predicción
-C5 --> C4 : 15. Devuelve predicción al backend
+C5 --> C4 : 15. Devuelve predicción
+C4 --> C4 : 15b. (Fallback) Heurística si API falla
 C4 --> E2 : 16. Retorna JSON Insights y Predicción
 C4 --> C2 : 17. Responde 200 OK
 C2 --> B4 : 18. Dibuja AreaChart y Tarjetas IA

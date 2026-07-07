@@ -1,8 +1,8 @@
-@startuml Robustez - CU007 Exportar Excel MOPGIMED
+@startuml Robustez - CU007 Exportar Excel SIPGIMED
 
 top to bottom direction
 
-title "Diagrama de Robustez — CU007: Listar Medicamentos (Buscador + Exportar Excel) (RF-007)\nMOPGIMED · Sistema Inteligente de Inventario Farmacéutico"
+title "Diagrama de Robustez — CU007: Listar Medicamentos (Buscador + Exportar Excel) (RF-007)\nSIPGIMED · Sistema Inteligente de Inventario Farmacéutico"
 
 skinparam {
   backgroundColor    #FFFFFF
@@ -73,7 +73,7 @@ package "Entidad — Información guardada en el sistema" as PKG_E {
 package "Frontera — Pantallas que ve el personal" as PKG_B {
   boundary "Barra de Herramientas\n──────────────\nContiene los botones principales:\nExportar a Excel y Nuevo" as B1
   boundary "Contador de Medicamentos\nen Pantalla\n──────────────\nMuestra la cantidad visible actual\n(ej. Mostrando X de Y)" as B2
-  boundary "Archivo Excel Descargado\n──────────────\nEl archivo físico guardado en la PC:\ninventario_mopgimed_completo.xlsx" as B3
+  boundary "Archivo Excel Descargado\n──────────────\nEl archivo físico guardado en la PC:\ninventario_sipgimed_completo.xlsx" as B3
   B1 -[hidden]down-> B2
   B2 -[hidden]down-> B3
 }
@@ -109,7 +109,7 @@ B1    --> C1  : 4. Llama a la función para exportar
 C1    --> E2  : 5. Lee la lista de medicamentos filtrados visibles
 E2    --> C1  : 6. Devuelve el arreglo filtrado con la data
 C1    --> C2  : 7. Mapea columnas, agrega formato S/ y envía datos
-C2    --> C2  : 8. Transforma JSON a celdas y auto-ajusta anchos
+C2    --> C2  : 8. Transforma los datos a celdas y auto-ajusta anchos
 C2    --> C3  : 9. Crea y organiza el libro de Excel
 C3    --> B3  : 10. Escribe el archivo en disco y descarga
 B3    --> ACTOR : 11. Archivo descargado listo para abrir

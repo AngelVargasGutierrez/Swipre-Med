@@ -34,7 +34,7 @@ export default function Login() {
           <div className="login-logo-icon">
             <AlertTriangle size={34} color="white" />
           </div>
-          <h1>MOPGIMED</h1>
+          <h1>SIPGIMED</h1>
           <p>Sistema de Gestión de Inventario Farmacéutico</p>
         </div>
 

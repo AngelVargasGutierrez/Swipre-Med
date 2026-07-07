@@ -1,14 +1,14 @@
 -- ============================================================
---  MOPGIMED — Script completo de base de datos MySQL
+--  SIPGIMED — Script completo de base de datos MySQL
 --  Ejecutar en phpMyAdmin, MySQL Workbench o consola
 -- ============================================================
 
-DROP DATABASE IF EXISTS `mopgimed`;
-CREATE DATABASE `mopgimed`
+DROP DATABASE IF EXISTS `sipgimed`;
+CREATE DATABASE `sipgimed`
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
-USE `mopgimed`;
+USE `sipgimed`;
 
 -- ============================================================
 --  TABLAS
@@ -131,10 +131,10 @@ CREATE TABLE `historial_acciones` (
 
 -- USUARIOS
 INSERT INTO `users` (`username`,`password`,`role`,`name`,`role_label`,`email`,`estado`,`created_at`) VALUES
-('admin',     'admin123',    'admin',    'Juan Pérez',        'Administrador', 'juan.perez@mopgimed.com',       'Activo',   '2024-01-14'),
-('farmacia',  'farmacia123', 'farmacia', 'María González',    'Farmacia',      'maria.gonzalez@mopgimed.com',   'Activo',   '2024-02-09'),
-('jefatura',  'jefatura123', 'jefatura', 'Carlos Rodríguez',  'Jefatura',      'carlos.rodriguez@mopgimed.com', 'Activo',   '2024-01-19'),
-('ana.lopez', 'ana123',      'farmacia', 'Ana López',         'Farmacia',      'ana.lopez@mopgimed.com',        'Inactivo', '2023-11-30');
+('admin',     'admin123',    'admin',    'Juan Pérez',        'Administrador', 'juan.perez@sipgimed.com',       'Activo',   '2024-01-14'),
+('farmacia',  'farmacia123', 'farmacia', 'María González',    'Farmacia',      'maria.gonzalez@sipgimed.com',   'Activo',   '2024-02-09'),
+('jefatura',  'jefatura123', 'jefatura', 'Carlos Rodríguez',  'Jefatura',      'carlos.rodriguez@sipgimed.com', 'Activo',   '2024-01-19'),
+('ana.lopez', 'ana123',      'farmacia', 'Ana López',         'Farmacia',      'ana.lopez@sipgimed.com',        'Inactivo', '2023-11-30');
 
 -- MEDICAMENTOS
 INSERT INTO `medicamentos`

@@ -1,6 +1,6 @@
-@startuml Robustez_CU012_Codigo_MOPGIMED
+@startuml Robustez_CU012_Codigo_SIPGIMED
 top to bottom direction
-title "Diagrama de Robustez — CU012: Listar medicamentos prioritarios (RF-012)\nMOPGIMED · Fiel al Código"
+title "Diagrama de Robustez — CU012: Listar medicamentos prioritarios (RF-012)\nSIPGIMED · Fiel al Código"
 
 skinparam {
   backgroundColor    #FFFFFF

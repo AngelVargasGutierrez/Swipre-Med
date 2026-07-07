@@ -1,8 +1,8 @@
-@startuml Robustez - CU008 Filtrar Laboratorio MOPGIMED
+@startuml Robustez - CU008 Filtrar Laboratorio SIPGIMED
 
 top to bottom direction
 
-title "Diagrama de Robustez — CU008: Filtrar Listado de Medicamentos (RF-008)\nMOPGIMED · Sistema Inteligente de Inventario Farmacéutico"
+title "Diagrama de Robustez — CU008: Filtrar Listado de Medicamentos (RF-008)\nSIPGIMED · Sistema Inteligente de Inventario Farmacéutico"
 
 skinparam {
   backgroundColor    #FFFFFF

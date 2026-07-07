@@ -1,4 +1,4 @@
-@startuml Secuencia_CU007_Codigo_MOPGIMED
+@startuml Secuencia_CU007_Codigo_SIPGIMED
 
 skinparam {
   backgroundColor    #FFFFFF
@@ -13,7 +13,7 @@ skinparam {
   BoxPadding         10
 }
 
-title "Diagrama de Secuencia — CU007 (fiel al código)\nListar Medicamentos (Buscador + Exportar Excel) · RF-007 · MOPGIMED"
+title "Diagrama de Secuencia — CU007 (fiel al código)\nListar Medicamentos (Buscador + Exportar Excel) · RF-007 · SIPGIMED"
 
 ' ═══════════════════════════════════════════
 ' PARTICIPANTES
@@ -62,7 +62,7 @@ XLSX --> MED : workbook
 MED -> MED : Ajusta ancho de columnas\n(worksheet['!cols'])
 
 MED -> XLSX : XLSX.utils.book_append_sheet(workbook, worksheet, "Inventario")
-MED -> XLSX : XLSX.writeFile(workbook, "inventario_mopgimed_completo.xlsx")
+MED -> XLSX : XLSX.writeFile(workbook, "inventario_sipgimed_completo.xlsx")
 XLSX -> ACTOR : Inicia descarga del archivo en el navegador
 deactivate XLSX
 

@@ -124,10 +124,10 @@ export const PREDICCIONES_CRITICAS = [
 
 /* ── Users management ───────────────────────────── */
 export const SYSTEM_USERS = [
-  { id:1, nombre:'Juan Pérez',       username:'@admin',      email:'juan.perez@mopgimed.com',       rol:'Administrador', estado:'Activo',   fecha:'14/1/2024'  },
-  { id:2, nombre:'María González',   username:'@farmacia',   email:'maria.gonzalez@mopgimed.com',   rol:'Farmacia',      estado:'Activo',   fecha:'9/2/2024'   },
-  { id:3, nombre:'Carlos Rodríguez', username:'@jefatura',   email:'carlos.rodriguez@mopgimed.com', rol:'Jefatura',      estado:'Activo',   fecha:'19/1/2024'  },
-  { id:4, nombre:'Ana López',        username:'@ana.lopez',  email:'ana.lopez@mopgimed.com',        rol:'Farmacia',      estado:'Inactivo', fecha:'30/11/2023' },
+  { id:1, nombre:'Juan Pérez',       username:'@admin',      email:'juan.perez@sipgimed.com',       rol:'Administrador', estado:'Activo',   fecha:'14/1/2024'  },
+  { id:2, nombre:'María González',   username:'@farmacia',   email:'maria.gonzalez@sipgimed.com',   rol:'Farmacia',      estado:'Activo',   fecha:'9/2/2024'   },
+  { id:3, nombre:'Carlos Rodríguez', username:'@jefatura',   email:'carlos.rodriguez@sipgimed.com', rol:'Jefatura',      estado:'Activo',   fecha:'19/1/2024'  },
+  { id:4, nombre:'Ana López',        username:'@ana.lopez',  email:'ana.lopez@sipgimed.com',        rol:'Farmacia',      estado:'Inactivo', fecha:'30/11/2023' },
 ];
 
 export const HISTORIAL_ACCIONES = [

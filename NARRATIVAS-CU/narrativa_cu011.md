@@ -6,12 +6,12 @@
 |---|---|
 | **Caso de uso** | UC-011 – Consultar Medicamento |
 | **Actores** | Personal Autorizado (Administrador, Farmacia, Jefatura) |
-| **Propósito** | Permitir al personal buscar y visualizar la información de disponibilidad y precio de venta de los medicamentos registrados en el inventario de MOPGIMED. |
+| **Propósito** | Permitir al personal buscar y visualizar la información de disponibilidad y precio de venta de los medicamentos registrados en el inventario de SIPGIMED. |
 | **Tipo** | Obligatorio (X) / Opcional ( ) |
 | **Requisito ID (RF)** | RF-011 |
 | **Versión** | 1.0 |
 | **Descripción** | El sistema permite a cualquier usuario autenticado consultar la información de los medicamentos del inventario sin realizar ningún cambio. El personal puede buscar un medicamento por nombre, laboratorio o categoría, y visualizar su ficha completa con datos de disponibilidad (stock actual, stock mínimo y estado del semáforo) y precio de venta. La consulta es de solo lectura y no requiere permisos de edición. |
-| **Precondición** | El usuario debe haber iniciado sesión en MOPGIMED con cualquier rol válido. Deben existir medicamentos registrados en el sistema. |
+| **Precondición** | El usuario debe haber iniciado sesión en SIPGIMED con cualquier rol válido. Deben existir medicamentos registrados en el sistema. |
 | **Postcondición** | El personal visualiza la información del medicamento consultado. No se realizan cambios en la base de datos. |
 
 ---

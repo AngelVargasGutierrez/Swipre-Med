@@ -1,6 +1,6 @@
-@startuml Secuencia CU005 MOPGIMED
+@startuml Secuencia CU005 SIPGIMED
 
-title "Diagrama de Secuencia — CU005: Registrar Medicamento Nuevo con Asistencia IA (RF-005)\nMOPGIMED · Sistema Inteligente de Inventario Farmacéutico"
+title "Diagrama de Secuencia — CU005: Registrar Medicamento Nuevo con Asistencia IA (RF-005)\nSIPGIMED · Sistema Inteligente de Inventario Farmacéutico"
 
 autonumber
 

@@ -1,8 +1,8 @@
-@startuml MOPGIMED Diagrama de Componentes SAD
+@startuml SIPGIMED Diagrama de Componentes SAD
 
 left to right direction
 
-title "MOPGIMED — Diagrama de Componentes\nDocumento de Arquitectura de Software (SAD)"
+title "SIPGIMED — Diagrama de Componentes\nDocumento de Arquitectura de Software (SAD)"
 
 skinparam {
   backgroundColor          #FFFFFF

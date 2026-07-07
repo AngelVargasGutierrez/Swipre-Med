@@ -11,7 +11,7 @@
 | **Requisito ID (RF)** | RF-005 |
 | **Versión** | 1.0 |
 | **Descripción** | El sistema provee un asistente inteligente que sugiere nombres y categorías durante la catalogación de una nueva patente médica. Si el producto no existe, permite al personal escribir libremente los datos para dar de alta tanto la ficha técnica del medicamento en el catálogo como su primer lote físico. |
-| **Precondición** | El usuario debe estar autenticado en MOPGIMED y contar con permisos de edición de catálogo. |
+| **Precondición** | El usuario debe estar autenticado en SIPGIMED y contar con permisos de edición de catálogo. |
 | **Postcondición** | El nuevo medicamento se añade al catálogo general y queda disponible para futuras consultas y movimientos de inventario. |
 
 ---

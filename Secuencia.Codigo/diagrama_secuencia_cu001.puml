@@ -1,6 +1,6 @@
 @startuml CU001_IniciarSesion_Codigo
 
-title "CU001 — Iniciar Sesión (RF-001) · fiel al código\nMOPGIMED · Sistema Inteligente de Inventario Farmacéutico"
+title "CU001 — Iniciar Sesión (RF-001) · fiel al código\nSIPGIMED · Sistema Inteligente de Inventario Farmacéutico"
 
 autonumber
 

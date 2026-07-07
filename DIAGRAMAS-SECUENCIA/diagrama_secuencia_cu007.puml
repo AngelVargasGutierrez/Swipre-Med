@@ -1,6 +1,6 @@
-@startuml Secuencia CU007 MOPGIMED
+@startuml Secuencia CU007 SIPGIMED
 
-title "Diagrama de Secuencia — CU007: Listar Medicamentos (Buscador + Exportar Excel) (RF-007)\nMOPGIMED · Sistema Inteligente de Inventario Farmacéutico"
+title "Diagrama de Secuencia — CU007: Listar Medicamentos (Buscador + Exportar Excel) (RF-007)\nSIPGIMED · Sistema Inteligente de Inventario Farmacéutico"
 
 autonumber
 
@@ -74,7 +74,7 @@ C1 -> C2 : Crea un libro de trabajo de Excel vacío
 C2 --> C1 : Devuelve el libro de trabajo nuevo
 C1 -> C1 : Mide el largo de los textos y auto-ajusta el ancho de las columnas
 C1 -> C2 : Adjunta la hoja de cálculo al libro con el nombre "Inventario"
-C1 -> C2 : Solicita generar y guardar el archivo físico "inventario_mopgimed_completo.xlsx"
+C1 -> C2 : Solicita generar y guardar el archivo físico "inventario_sipgimed_completo.xlsx"
 C2 -> B3 : Envía el archivo generado al navegador
 deactivate C2
 B3 -> ACTOR : El navegador inicia la descarga del archivo Excel en la PC del usuario

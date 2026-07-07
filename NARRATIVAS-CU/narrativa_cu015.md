@@ -6,12 +6,12 @@
 |---|---|
 | **Caso de uso** | UC-015 – Visualizar Bandeja de Notificaciones |
 | **Actores** | Personal Autorizado (Administrador, Farmacia, Jefatura) |
-| **Propósito** | Permitir al personal del hospital consultar las alertas generadas automáticamente por el sistema MOPGIMED relacionadas con el estado del stock, vencimientos próximos y otros eventos relevantes del inventario farmacéutico. |
+| **Propósito** | Permitir al personal del hospital consultar las alertas generadas automáticamente por el sistema SIPGIMED relacionadas con el estado del stock, vencimientos próximos y otros eventos relevantes del inventario farmacéutico. |
 | **Tipo** | Obligatorio (X) / Opcional ( ) |
 | **Requisito ID (RF)** | RF-015 |
 | **Versión** | 1.0 |
 | **Descripción** | El sistema dispone de una Bandeja de Notificaciones accesible desde el ícono de campana en la barra superior de cualquier pantalla del sistema. Desde allí el personal puede ver el listado de alertas activas ordenadas por nivel de urgencia, con información del medicamento afectado y la descripción del evento. El personal puede marcar las notificaciones como leídas una vez que ha tomado las acciones necesarias. |
-| **Precondición** | El usuario debe haber iniciado sesión en MOPGIMED con cualquier rol válido. Deben existir notificaciones generadas por el sistema en la base de datos. |
+| **Precondición** | El usuario debe haber iniciado sesión en SIPGIMED con cualquier rol válido. Deben existir notificaciones generadas por el sistema en la base de datos. |
 | **Postcondición** | El personal visualiza las alertas activas del sistema. Las notificaciones marcadas como leídas quedan registradas como revisadas en la base de datos. |
 
 ---

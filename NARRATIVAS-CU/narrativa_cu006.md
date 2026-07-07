@@ -6,12 +6,12 @@
 |---|---|
 | **Caso de uso** | UC-006 – Registrar Medicamento |
 | **Actores** | Personal Autorizado (Administrador, Farmacia) |
-| **Propósito** | Permitir al personal autorizado incorporar nuevos medicamentos al inventario de MOPGIMED mediante el registro completo de su información correspondiente. |
+| **Propósito** | Permitir al personal autorizado incorporar nuevos medicamentos al inventario de SIPGIMED mediante el registro completo de su información correspondiente. |
 | **Tipo** | Obligatorio (X) / Opcional ( ) |
 | **Requisito ID (RF)** | RF-006 |
 | **Versión** | 1.0 |
 | **Descripción** | El sistema permite al personal registrar nuevos medicamentos en el inventario completando un formulario con todos los campos requeridos: código único, nombre del medicamento, laboratorio fabricante, número de lote, stock actual, stock mínimo, costo unitario, precio de venta, fecha de vencimiento, número de registro sanitario y categoría terapéutica. Al guardar, el sistema valida los datos, calcula automáticamente el estado del stock (Normal, Bajo o Crítico) y registra la acción en el Historial de Actividad. |
-| **Precondición** | El personal debe haber iniciado sesión en MOPGIMED con rol Administrador o Farmacia. El medicamento a registrar no debe existir previamente en el sistema. |
+| **Precondición** | El personal debe haber iniciado sesión en SIPGIMED con rol Administrador o Farmacia. El medicamento a registrar no debe existir previamente en el sistema. |
 | **Postcondición** | El nuevo medicamento queda guardado en la tabla "Fichas de Medicamentos" con su estado de stock calculado automáticamente. La acción queda registrada en el Historial de Actividad. |
 
 ---

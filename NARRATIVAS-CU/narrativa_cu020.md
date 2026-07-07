@@ -6,12 +6,12 @@
 |---|---|
 | **Caso de uso** | UC-020 – Filtrar Reportes por Tiempo |
 | **Actores** | Administrador, Jefatura |
-| **Propósito** | Permitir al personal autorizado consultar reportes del sistema MOPGIMED según rangos de tiempo definidos, para obtener información del inventario acotada a períodos específicos de análisis. |
+| **Propósito** | Permitir al personal autorizado consultar reportes del sistema SIPGIMED según rangos de tiempo definidos, para obtener información del inventario acotada a períodos específicos de análisis. |
 | **Tipo** | Obligatorio (X) / Opcional ( ) |
 | **Requisito ID (RF)** | RF-020 |
 | **Versión** | 1.0 |
 | **Descripción** | El sistema ofrece filtros temporales en el módulo de Reportes que permiten definir el período de análisis para cualquier tipo de reporte: general de medicamentos, ingresos y salidas, o mayor rotación. Los rangos disponibles incluyen períodos predefinidos (hoy, última semana, mes actual, trimestre actual, año actual) y un rango personalizado donde el personal puede ingresar una fecha de inicio y una fecha de fin específicas. Al aplicar el filtro, el sistema actualiza el reporte mostrando únicamente los datos del período seleccionado. |
-| **Precondición** | El usuario debe haber iniciado sesión en MOPGIMED con rol Administrador o Jefatura. El módulo de Reportes debe estar activo con al menos un tipo de reporte seleccionado. |
+| **Precondición** | El usuario debe haber iniciado sesión en SIPGIMED con rol Administrador o Jefatura. El módulo de Reportes debe estar activo con al menos un tipo de reporte seleccionado. |
 | **Postcondición** | El reporte se actualiza mostrando los datos correspondientes al período de tiempo definido por el personal. No se realizan cambios en la base de datos del inventario. |
 
 ---

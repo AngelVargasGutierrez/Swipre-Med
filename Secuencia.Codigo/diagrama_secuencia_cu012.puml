@@ -1,5 +1,5 @@
-@startuml Secuencia_CU012_Codigo_MOPGIMED
-title "Diagrama de Secuencia — CU012 (fiel al código)\nListar medicamentos prioritarios · RF-012 · MOPGIMED"
+@startuml Secuencia_CU012_Codigo_SIPGIMED
+title "Diagrama de Secuencia — CU012 (fiel al código)\nListar medicamentos prioritarios · RF-012 · SIPGIMED"
 
 skinparam {
   backgroundColor    #FFFFFF

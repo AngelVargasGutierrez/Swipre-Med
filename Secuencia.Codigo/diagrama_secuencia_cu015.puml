@@ -1,6 +1,6 @@
-@startuml Secuencia_CU015_Codigo_MOPGIMED
+@startuml Secuencia_CU015_Codigo_SIPGIMED
 
-title "Diagrama de Secuencia — CU015 (fiel al código)\nGenerar Reporte de Ingresos y Salidas · RF-015 · MOPGIMED"
+title "Diagrama de Secuencia — CU015 (fiel al código)\nGenerar Reporte de Ingresos y Salidas · RF-015 · SIPGIMED"
 
 skinparam {
   backgroundColor    #FFFFFF
@@ -41,7 +41,7 @@ UI -> API : getMovimientos()
 activate API
 API -> CTRL : GET /api/reportes/movimientos
 activate CTRL
-CTRL --> API : JSON (movimientos mock)
+CTRL -> "Archivos Excel" as DB : Parsea REPORTES DATA\nDB --> CTRL : Filas procesadas\nCTRL --> API : JSON (Datos Reales)
 deactivate CTRL
 API --> UI : Promise.resolve(movs)
 deactivate API

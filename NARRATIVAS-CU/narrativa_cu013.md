@@ -11,7 +11,7 @@
 | **Requisito ID (RF)** | RF-013 |
 | **Versión** | 1.0 |
 | **Descripción** | El sistema muestra un semáforo de stock que clasifica cada medicamento automáticamente según la relación entre su stock actual y su stock mínimo: **Normal** (stock mayor al mínimo, indicador verde), **Bajo** (stock menor al mínimo pero mayor al 50% del mismo, indicador amarillo) y **Crítico** (stock igual o menor al 50% del mínimo, indicador rojo). Este semáforo es visible en la Lista de Medicamentos y en el Panel Principal del sistema, permitiendo una identificación visual rápida de los medicamentos que requieren atención. |
-| **Precondición** | El usuario debe haber iniciado sesión en MOPGIMED con cualquier rol válido. Deben existir medicamentos registrados con stock actual y stock mínimo definidos. |
+| **Precondición** | El usuario debe haber iniciado sesión en SIPGIMED con cualquier rol válido. Deben existir medicamentos registrados con stock actual y stock mínimo definidos. |
 | **Postcondición** | El personal visualiza los indicadores del semáforo actualizados. No se realizan cambios en la base de datos. |
 
 ---

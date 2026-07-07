@@ -24,4 +24,4 @@ app.get('*', (req, res) => {
 });
 
 const PORT = process.env.PORT || 3001;
-app.listen(PORT, () => console.log(`MOPGIMED Backend → http://localhost:${PORT}`));
+app.listen(PORT, () => console.log(`SIPGIMED Backend → http://localhost:${PORT}`));

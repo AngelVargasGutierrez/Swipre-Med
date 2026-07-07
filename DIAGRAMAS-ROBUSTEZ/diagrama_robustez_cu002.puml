@@ -1,8 +1,8 @@
-@startuml Robustez - CU002 Gestionar Usuarios MOPGIMED
+@startuml Robustez - CU002 Gestionar Usuarios SIPGIMED
 
 top to bottom direction
 
-title "Diagrama de Robustez — CU002: Gestionar Usuarios y Asignar Rol (RF-002)\nMOPGIMED · Sistema Inteligente de Inventario Farmacéutico"
+title "Diagrama de Robustez — CU002: Gestionar Usuarios y Asignar Rol (RF-002)\nSIPGIMED · Sistema Inteligente de Inventario Farmacéutico"
 
 skinparam {
   backgroundColor    #FFFFFF

@@ -6,7 +6,7 @@
 |---|---|
 | **Caso de uso** | UC-001 – Iniciar Sesión |
 | **Actores** | Personal del Hospital (Administrador, Jefatura, Farmacia) |
-| **Propósito** | Permitir al personal autenticarse en MOPGIMED y acceder a los módulos según su cargo asignado. |
+| **Propósito** | Permitir al personal autenticarse en SIPGIMED y acceder a los módulos según su cargo asignado. |
 | **Tipo** | Obligatorio (X) / Opcional ( ) |
 | **Requisito ID (RF)** | RF-001 |
 | **Versión** | 1.0 |
@@ -20,10 +20,10 @@
 
 | # | Usuario | Sistema |
 |---|---|---|
-| 1 | El personal ingresa la ruta del sistema MOPGIMED en su navegador web. | |
+| 1 | El personal ingresa la ruta del sistema SIPGIMED en su navegador web. | |
 | 2 | | El sistema carga la interfaz gráfica y muestra la **Pantalla de Inicio de Sesión**. El diseño presenta un fondo de pantalla ocupando toda la ventana con un degradado suave que va de tonos rosados claro en la parte superior a rojizos en la parte inferior. En el centro exacto de la pantalla se despliega una tarjeta blanca flotante con bordes fuertemente redondeados y una sombra sutil para darle relieve. |
 | 3 | | Dentro de la tarjeta blanca, en la parte superior central, el sistema muestra el isotipo de la aplicación: un cuadrado color rojo vivo con esquinas redondeadas que contiene en su interior un ícono de triángulo de advertencia delineado en blanco. |
-| 4 | | Inmediatamente debajo del isotipo, el sistema muestra el texto "**MOPGIMED**" en letras mayúsculas, tamaño grande, negrita y color rojo oscuro. Debajo de este, muestra el subtítulo "Sistema de Gestión de Inventario Farmacéutico" en una fuente gris más pequeña y delgada. |
+| 4 | | Inmediatamente debajo del isotipo, el sistema muestra el texto "**SIPGIMED**" en letras mayúsculas, tamaño grande, negrita y color rojo oscuro. Debajo de este, muestra el subtítulo "Sistema de Gestión de Inventario Farmacéutico" en una fuente gris más pequeña y delgada. |
 | 5 | | Debajo del encabezado del logo, el sistema muestra el título de la sección "**Iniciar Sesión**" alineado a la izquierda, en texto oscuro y tamaño mediano-grande. |
 | 6 | | A continuación, el sistema despliega el formulario de ingreso con dos secciones verticales:<br>1. La etiqueta "Usuario" en texto oscuro pequeño, seguida de una caja de texto con fondo blanco y borde gris claro.<br>2. La etiqueta "Contraseña", seguida de una caja de texto similar que muestra el texto guía (placeholder) "Ingrese su contraseña" y contiene el ícono de un ojo en el extremo derecho (para mostrar/ocultar los caracteres). |
 | 7 | | Debajo de los campos, el sistema renderiza un botón ancho que ocupa todo el largo del formulario. Este botón tiene un color de fondo degradado rojo oscuro y muestra el texto "Iniciar Sesión" centrado, en color blanco y negrita. |

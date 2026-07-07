@@ -1,8 +1,8 @@
-@startuml Robustez_CU004_Codigo_MOPGIMED
+@startuml Robustez_CU004_Codigo_SIPGIMED
 
 left to right direction
 
-title "Diagrama de Robustez — CU004 (fiel al código)\nRegistrar Lote de Medicamento Existente · RF-004 · MOPGIMED"
+title "Diagrama de Robustez — CU004 (fiel al código)\nRegistrar Lote de Medicamento Existente · RF-004 · SIPGIMED"
 
 skinparam {
   backgroundColor    #FFFFFF

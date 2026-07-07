@@ -11,7 +11,7 @@
 | **Requisito ID (RF)** | RF-009 |
 | **Versión** | 1.0 |
 | **Descripción** | El sistema permite abrir un formulario de edición para cualquier medicamento seleccionado de la lista. Tras modificar los campos técnicos (tales como precio de venta, costo unitario, stock mínimo o número de lote) y presionar "Guardar cambios", el sistema realiza la actualización en la base de datos MySQL, recalculando el estado de stock (semáforo) en tiempo real y registrando el movimiento de auditoría. |
-| **Precondición** | El usuario debe estar autenticado en MOPGIMED con permisos de edición (Logística, Jefatura o Administrador) y el medicamento debe estar registrado previamente. |
+| **Precondición** | El usuario debe estar autenticado en SIPGIMED con permisos de edición (Logística, Jefatura o Administrador) y el medicamento debe estar registrado previamente. |
 | **Postcondición** | La ficha del medicamento se actualiza en la base de datos MySQL, refrescando inmediatamente la información en las tablas y pantallas del sistema. |
 
 ---

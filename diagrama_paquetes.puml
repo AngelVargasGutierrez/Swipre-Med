@@ -1,8 +1,8 @@
-@startuml MOPGIMED Diagrama de Paquetes
+@startuml SIPGIMED Diagrama de Paquetes
 
 top to bottom direction
 
-title "MOPGIMED — Diagrama de Paquetes\nTiempo de Análisis"
+title "SIPGIMED — Diagrama de Paquetes\nTiempo de Análisis"
 
 skinparam {
   backgroundColor #FFFFFF
@@ -26,7 +26,7 @@ skinparam {
   ArrowFontColor #64748B
 }
 
-package "MOPGIMED  ·  Sistema Inteligente de Inventario Farmacéutico" as ROOT {
+package "SIPGIMED  ·  Sistema Inteligente de Inventario Farmacéutico" as ROOT {
 
   ' ═══════════════════════════════════════════
   '  BLOQUE 1 — Pantallas

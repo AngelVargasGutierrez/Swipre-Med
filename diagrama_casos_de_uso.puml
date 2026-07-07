@@ -1,6 +1,6 @@
-@startuml DiagramaCasosDeUso MOPGIMED
+@startuml DiagramaCasosDeUso SIPGIMED
 
-title "Diagrama de Casos de Uso — MOPGIMED\nSistema Inteligente de Inventario Farmacéutico"
+title "Diagrama de Casos de Uso — SIPGIMED\nSistema Inteligente de Inventario Farmacéutico"
 
 left to right direction
 

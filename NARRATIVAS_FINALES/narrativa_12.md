@@ -11,7 +11,7 @@
 | **Requisito ID (RF)** | RF-012 |
 | **Versión** | 3.0 |
 | **Descripción** | Al iniciar sesión, el sistema despliega un Popup indicando si existen medicamentos críticos. Posteriormente, el usuario puede acceder a las vistas dedicadas (`/semaforo/stock` o `/semaforo/vencimiento`) desde el Dashboard, donde se lista exclusivamente a los medicamentos que ameritan prioridad, resaltados con etiquetas de colores (Badges). |
-| **Precondición** | El usuario debe estar autenticado en MOPGIMED y deben existir productos en el inventario. |
+| **Precondición** | El usuario debe estar autenticado en SIPGIMED y deben existir productos en el inventario. |
 | **Postcondición** | El usuario es notificado mediante el Popup y puede revisar la tabla especializada con los medicamentos prioritarios. |
 
 ---

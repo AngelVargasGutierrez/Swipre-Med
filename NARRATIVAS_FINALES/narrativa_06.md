@@ -11,7 +11,7 @@
 | **Requisito ID (RF)** | RF-006 |
 | **Versión** | 1.0 |
 | **Descripción** | El personal de Caja Farmacia puede realizar consultas rápidas en el inventario mediante el buscador de autocompletado inteligente. El sistema le muestra de inmediato el stock actual, precio de venta, fecha de vencimiento y lote, sin permitirle realizar ninguna modificación ni borrado físico en el catálogo (modo de lectura restrictivo). |
-| **Precondición** | El personal debe haber iniciado sesión en MOPGIMED con rol Caja Farmacia o superior. |
+| **Precondición** | El personal debe haber iniciado sesión en SIPGIMED con rol Caja Farmacia o superior. |
 | **Postcondición** | Se muestra la información consultada en pantalla de forma exitosa sin alterar ningún dato en la base de datos MySQL. |
 
 ---

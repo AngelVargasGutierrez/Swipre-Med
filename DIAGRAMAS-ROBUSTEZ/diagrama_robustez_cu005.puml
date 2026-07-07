@@ -1,8 +1,8 @@
-@startuml Robustez - CU005 Registrar Medicamento IA MOPGIMED
+@startuml Robustez - CU005 Registrar Medicamento IA SIPGIMED
 
 top to bottom direction
 
-title "Diagrama de Robustez — CU005: Registrar Medicamento Nuevo con Asistencia IA (RF-005)\nMOPGIMED · Sistema Inteligente de Inventario Farmacéutico"
+title "Diagrama de Robustez — CU005: Registrar Medicamento Nuevo con Asistencia IA (RF-005)\nSIPGIMED · Sistema Inteligente de Inventario Farmacéutico"
 
 skinparam {
   backgroundColor    #FFFFFF

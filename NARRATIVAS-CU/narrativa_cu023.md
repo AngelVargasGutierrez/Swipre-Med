@@ -6,12 +6,12 @@
 |---|---|
 | **Caso de uso** | UC-023 – Visualizar Dashboard Analítico |
 | **Actores** | Administrador, Jefatura |
-| **Propósito** | Permitir al personal autorizado acceder a un panel de control visual con indicadores generales del inventario farmacéutico, que incluye gráficos, resúmenes y métricas actualizadas que apoyan la gestión y supervisión del inventario de MOPGIMED. |
+| **Propósito** | Permitir al personal autorizado acceder a un panel de control visual con indicadores generales del inventario farmacéutico, que incluye gráficos, resúmenes y métricas actualizadas que apoyan la gestión y supervisión del inventario de SIPGIMED. |
 | **Tipo** | Obligatorio (X) / Opcional ( ) |
 | **Requisito ID (RF)** | RF-023 |
 | **Versión** | 1.0 |
 | **Descripción** | El sistema presenta un Dashboard Analítico que consolida en una sola pantalla los principales indicadores del inventario: distribución del stock por estado (Normal, Bajo, Crítico) mediante gráfico de torta, evolución del inventario en el tiempo con gráfico de líneas, medicamentos más dispensados del período con gráfico de barras, resumen de vencimientos próximos y cantidad de alertas activas. Los datos del dashboard se actualizan en tiempo real cada vez que se registran movimientos o cambios en el inventario. |
-| **Precondición** | El usuario debe haber iniciado sesión en MOPGIMED con rol Administrador o Jefatura. Deben existir medicamentos registrados y movimientos en el historial. |
+| **Precondición** | El usuario debe haber iniciado sesión en SIPGIMED con rol Administrador o Jefatura. Deben existir medicamentos registrados y movimientos en el historial. |
 | **Postcondición** | El personal visualiza el dashboard con todos los indicadores actualizados. No se realizan cambios en la base de datos. |
 
 ---

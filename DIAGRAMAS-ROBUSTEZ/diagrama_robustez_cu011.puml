@@ -1,6 +1,6 @@
-@startuml Robustez_CU011_Codigo_MOPGIMED
+@startuml Robustez_CU011_Negocio_SIPGIMED
 top to bottom direction
-title "Diagrama de Robustez — CU011: Visualizar gráficos analíticos (RF-011)\nMOPGIMED · Fiel al Código"
+title "Diagrama de Robustez — CU011 (Lenguaje Natural)\nVisualizar gráficos analíticos y predictivos · SIPGIMED"
 
 skinparam {
   backgroundColor    #FFFFFF
@@ -10,8 +10,6 @@ skinparam {
   defaultFontColor   #1E293B
   ArrowColor         #B91C1C
   ArrowThickness     1.5
-  ArrowFontSize      9
-  ArrowFontColor     #475569
 }
 
 skinparam actor {
@@ -19,28 +17,24 @@ skinparam actor {
   BackgroundColor    #FFF1F2
   FontColor          #7F1D1D
   FontStyle          Bold
-  FontSize           11
 }
 
 skinparam boundary {
   BorderColor        #1D4ED8
   BackgroundColor    #EFF6FF
   FontColor          #1E3A8A
-  FontSize           10
 }
 
 skinparam control {
   BorderColor        #B45309
   BackgroundColor    #FFFBEB
   FontColor          #78350F
-  FontSize           10
 }
 
 skinparam entity {
   BorderColor        #065F46
   BackgroundColor    #ECFDF5
   FontColor          #064E3B
-  FontSize           10
 }
 
 skinparam package {
@@ -51,44 +45,38 @@ skinparam package {
   FontColor          #334155
 }
 
-actor "Usuario\n(Admin / Jefatura)" as ACTOR
+actor "Jefatura / Administrador" as ACTOR
 
-package "Entidad — Base de Datos (MySQL)" as PKG_E {
-  entity "Tablas: medicamentos,\nmovimientos, categorias\n──────────────────────\nDatos fuente" as E1
-  entity "Query Results\n──────────────────────\nAgrupaciones SQL" as E2
-  E1 -[hidden]right-> E2
+package "Entidad — Información del sistema" as PKG_E {
+  entity "Base de Datos Central\n──────────────────────\nHistorial de inventario" as E1
+  entity "Motor de IA (Hugging Face)\n──────────────────────\nPredicciones" as E2
 }
 
-package "Frontera — Frontend (React)" as PKG_B {
-  boundary "Dashboard.jsx\n(Vistas de Gráficos)\n──────────────\nRenderiza <BarChart>, <PieChart>" as B1
-  boundary "Dashboard.jsx\n(Manejo Error)\n──────────────\nMuestra 'Error al cargar'" as B2
-  B1 -[hidden]down-> B2
+package "Frontera — Pantallas visuales" as PKG_B {
+  boundary "Dashboard Analítico\n──────────────\nGráficos e Indicadores" as B1
+  boundary "Notificación de Error\n──────────────\nMensaje visual" as B2
 }
 
-package "Control — Backend y API" as PKG_C {
-  control "api.getDashboard()\n──────────────\nLlamada fetch GET /api/dashboard" as C1
-  control "dashboardController.js\n──────────────\nControlador Express" as C2
-  control "dashboardModel.js\n──────────────\nLlamadas a la BD" as C3
-  C1 -[hidden]down-> C2
-  C2 -[hidden]down-> C3
+package "Control — Procesamiento" as PKG_C {
+  control "Cargar Datos del Dashboard\n──────────────\nInicia recolección" as C1
+  control "Consolidar Estadísticas\n──────────────\nAgrupa métricas" as C2
+  control "Analizar Tendencias Futuras\n──────────────\nAplica predicción" as C3
 }
 
 PKG_E -[hidden]down-> PKG_B
 PKG_B -[hidden]right-> PKG_C
 
-ACTOR --> B1  : 1. Navega a /dashboard
-B1    --> C1  : 2. useEffect dispara carga
-C1    --> C2  : 3. HTTP GET /api/dashboard
-C2    --> C3  : 4. Solicita KPIs y series temporales
-C3    --> E1  : 5. Ejecuta queries (COUNT, SUM)
-E1    --> E2  : 6. Agrupa resultados
-E2    --> C3  : 7. Retorna filas
-C3    --> C2  : 8. Formatea y consolida JSON
-
-C2    --> C1  : 9a. [Éxito] res.json(data)
-C1    --> B1  : 10a. [Éxito] Actualiza estado (setData) y\ndibuja gráficos
-
-C2    --> C1  : 9b. [Fallo] res.status(500)
-C1    --> B2  : 10b. [Fallo] Atrapa error (catch)
-B2    --> ACTOR : 11. Renderiza error visual
+ACTOR --> B1  : 1. Ingresa a la pantalla principal
+B1    --> C1  : 2. Solicita indicadores clave
+C1    --> C2  : 3. Inicia cálculo de KPIs
+C2    --> E1  : 4. Extrae movimientos e inventario
+E1    --> C2  : 5. Retorna historial consolidado
+C2    --> C3  : 6. Solicita análisis predictivo
+C3    --> E2  : 7. Consulta modelo inteligente
+E2    --> C3  : 8. Retorna matrices predictivas
+C3    --> C3  : 8b. [Fallback] Calcula heurística si IA falla
+C3    --> C2  : 9. Integra proyecciones con estadísticas
+C2    --> B1  : 10a. [Éxito] Dibuja gráficos dinámicos
+C2    --> B2  : 10b. [Fallo] Muestra error de carga
+B2    --> ACTOR : 11. Visualiza mensaje de error
 @enduml

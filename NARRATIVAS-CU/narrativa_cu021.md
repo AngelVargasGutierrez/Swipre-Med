@@ -11,7 +11,7 @@
 | **Requisito ID (RF)** | RF-021 |
 | **Versión** | 1.0 |
 | **Descripción** | El sistema analiza el historial de movimientos y consumo del inventario para identificar los medicamentos que han tenido la mayor cantidad de salidas (dispensaciones, ventas o consumo registrado) en el período seleccionado. La lista de mayor rotación se muestra ordenada de mayor a menor cantidad de unidades con salida, indicando para cada medicamento: nombre, laboratorio, categoría, cantidad total de salidas en el período, stock actual y estado del semáforo. Esta información apoya la planificación de compras y el control del inventario. |
-| **Precondición** | El usuario debe haber iniciado sesión en MOPGIMED con cualquier rol válido. Deben existir registros de movimientos y consumo en el historial del sistema. |
+| **Precondición** | El usuario debe haber iniciado sesión en SIPGIMED con cualquier rol válido. Deben existir registros de movimientos y consumo en el historial del sistema. |
 | **Postcondición** | El personal visualiza el listado de medicamentos de mayor rotación ordenado por cantidad de salidas. No se realizan cambios en la base de datos. |
 
 ---

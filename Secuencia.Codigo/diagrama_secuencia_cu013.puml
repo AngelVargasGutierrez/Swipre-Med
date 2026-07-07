@@ -1,6 +1,6 @@
-@startuml Secuencia_CU013_Codigo_MOPGIMED
+@startuml Secuencia_CU013_Codigo_SIPGIMED
 
-title "Diagrama de Secuencia — CU013 (fiel al código)\nGenerar Reporte General · RF-013 · MOPGIMED"
+title "Diagrama de Secuencia — CU013 (fiel al código)\nGenerar Reporte General · RF-013 · SIPGIMED"
 
 skinparam {
   backgroundColor    #FFFFFF

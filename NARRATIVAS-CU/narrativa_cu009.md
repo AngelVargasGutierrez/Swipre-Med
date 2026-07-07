@@ -6,12 +6,12 @@
 |---|---|
 | **Caso de uso** | UC-009 – Ingresar Metadatos del Medicamento |
 | **Actores** | Personal Autorizado (Administrador, Farmacia) |
-| **Propósito** | Permitir al personal registrar la información operativa del medicamento, como el costo de compra, número de lote, cantidad de stock ingresado y fecha de vencimiento, completando así la ficha del medicamento en el inventario de MOPGIMED. |
+| **Propósito** | Permitir al personal registrar la información operativa del medicamento, como el costo de compra, número de lote, cantidad de stock ingresado y fecha de vencimiento, completando así la ficha del medicamento en el inventario de SIPGIMED. |
 | **Tipo** | Obligatorio (X) / Opcional ( ) |
 | **Requisito ID (RF)** | RF-009 |
 | **Versión** | 1.0 |
 | **Descripción** | El sistema permite al personal ingresar y actualizar los datos operativos de cada medicamento registrado: número de lote del proveedor, cantidad de unidades recibidas y registradas como stock actual, costo unitario de compra, precio de venta y fecha de vencimiento del lote. Estos metadatos son fundamentales para el control del inventario, el cálculo del valor del stock y la gestión de vencimientos. Pueden ingresarse al momento del registro inicial del medicamento o actualizarse al recibir un nuevo lote. |
-| **Precondición** | El personal debe haber iniciado sesión en MOPGIMED con rol Administrador o Farmacia. Debe estar en el Formulario del Medicamento, ya sea en modo "Registro" o en modo "Edición". |
+| **Precondición** | El personal debe haber iniciado sesión en SIPGIMED con rol Administrador o Farmacia. Debe estar en el Formulario del Medicamento, ya sea en modo "Registro" o en modo "Edición". |
 | **Postcondición** | Los metadatos del medicamento quedan guardados en la ficha correspondiente dentro de la tabla "Fichas de Medicamentos". La acción queda registrada en el Historial de Actividad. |
 
 ---

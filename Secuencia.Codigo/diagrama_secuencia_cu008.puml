@@ -1,4 +1,4 @@
-@startuml Secuencia_CU008_Codigo_MOPGIMED
+@startuml Secuencia_CU008_Codigo_SIPGIMED
 
 skinparam {
   backgroundColor    #FFFFFF
@@ -13,7 +13,7 @@ skinparam {
   BoxPadding         10
 }
 
-title "Diagrama de Secuencia — CU008 (fiel al código)\nFiltrar Listado de Medicamentos · RF-008 · MOPGIMED"
+title "Diagrama de Secuencia — CU008 (fiel al código)\nFiltrar Listado de Medicamentos · RF-008 · SIPGIMED"
 
 ' ═══════════════════════════════════════════
 ' PARTICIPANTES
