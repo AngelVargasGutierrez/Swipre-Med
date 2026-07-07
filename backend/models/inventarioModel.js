@@ -1,4 +1,5 @@
 const pool = require('../db/connection');
+const { autoCategorizar } = require('../services/categoriaService');
 
 function fmtFecha(dateVal) {
   if (!dateVal) return '';
@@ -6,37 +7,72 @@ function fmtFecha(dateVal) {
   return `${String(d.getUTCDate()).padStart(2,'0')}/${String(d.getUTCMonth()+1).padStart(2,'0')}/${d.getUTCFullYear()}`;
 }
 
-async function findAll() {
-  const [rows] = await pool.execute(
-    'SELECT id,codigo,nombre,laboratorio,lote,stock,stock_min,costo_unit,precio_venta,vencimiento,r_sanitario,estado,categoria FROM medicamentos ORDER BY nombre'
-  );
-  return rows.map(m => ({
+function mapRow(m) {
+  let lab = (m.laboratorio || '').trim();
+  if (!lab || lab.toLowerCase().includes('genérico') || lab.toLowerCase().includes('generico')) {
+    if (m.nombre && m.nombre.includes('-')) {
+      lab = m.nombre.split('-').pop().trim();
+    }
+  }
+
+  const cleanStr = (s) => (s && s.toLowerCase().trim() === 'desconocido') ? '' : s;
+  let cat = cleanStr(m.categoria);
+  const catLow = cat.toLowerCase();
+  if (!cat || catLow === 'general' || catLow === 'sin categoría') {
+    cat = autoCategorizar(m.nombre);
+  }
+
+  const stockNum = parseInt(m.stock) || 0;
+  const minNum = parseInt(m.stock_min) || 0;
+  let estadoVivo = 'Normal';
+  if (stockNum <= minNum * 0.5) estadoVivo = 'Crítico';
+  else if (stockNum < minNum) estadoVivo = 'Bajo';
+
+  return {
     id:          m.id,
     codigo:      m.codigo,
     nombre:      m.nombre,
-    laboratorio: m.laboratorio,
-    lote:        m.lote,
-    stock:       m.stock,
-    stockMin:    m.stock_min,
+    laboratorio: cleanStr(lab),
+    lote:        cleanStr(m.lote),
+    stock:       stockNum,
+    stockMin:    minNum,
     costoUnit:   parseFloat(m.costo_unit),
     precioVenta: parseFloat(m.precio_venta),
     vencimiento: fmtFecha(m.vencimiento),
-    rSanitario:  m.r_sanitario,
-    estado:      m.estado,
-    categoria:   m.categoria,
-  }));
+    rSanitario:  cleanStr(m.r_sanitario),
+    estado:      estadoVivo,
+    categoria:   cat,
+  };
+}
+
+async function findAll() {
+  const [rows] = await pool.execute('SELECT * FROM medicamentos ORDER BY nombre');
+  return rows.map(mapRow);
 }
 
 async function getTotales() {
-  const [[row]] = await pool.execute(`
-    SELECT
-      COUNT(*) AS total,
-      SUM(CASE WHEN estado='Crítico' THEN 1 ELSE 0 END) AS criticos,
-      SUM(CASE WHEN estado='Bajo'    THEN 1 ELSE 0 END) AS bajos,
-      SUM(CASE WHEN vencimiento IS NOT NULL AND vencimiento <= DATE_ADD(CURDATE(), INTERVAL 30 DAY) THEN 1 ELSE 0 END) AS por_vencer
-    FROM medicamentos
-  `);
-  return row;
+  const [rows] = await pool.execute('SELECT * FROM medicamentos');
+  const hoy = new Date();
+  const en30Dias = new Date();
+  en30Dias.setDate(hoy.getDate() + 30);
+
+  let criticos = 0, bajos = 0, porVencer = 0;
+  for (const m of rows) {
+    if (m.stock <= m.stock_min * 0.5) criticos++;
+    else if (m.stock < m.stock_min) bajos++;
+
+    if (m.vencimiento) {
+      const vDate = new Date(m.vencimiento);
+      if (vDate <= en30Dias) porVencer++;
+    }
+  }
+
+  return {
+    total: rows.length,
+    criticos,
+    bajos,
+    por_vencer: porVencer
+  };
 }
 
 module.exports = { findAll, getTotales };
