@@ -1,31 +1,60 @@
 const pool = require('../db/connection');
 
+async function getAllMedData() {
+  const [rows] = await pool.execute('SELECT * FROM medicamentos');
+  return rows;
+}
+
 async function getStats() {
-  const [[row]] = await pool.execute(`
-    SELECT
-      COUNT(*)                                                                  AS total_medicamentos,
-      SUM(CASE WHEN stock <= stock_min * 0.5 THEN 1 ELSE 0 END)                 AS stock_critico,
-      SUM(CASE WHEN stock > stock_min * 0.5 AND stock < stock_min THEN 1 ELSE 0 END) AS stock_bajo,
-      SUM(CASE WHEN vencimiento IS NOT NULL
-               AND vencimiento <= DATE_ADD(CURDATE(), INTERVAL 30 DAY) THEN 1 ELSE 0 END) AS por_vencer,
-      SUM(stock * costo_unit)                                                   AS valor_inventario
-    FROM medicamentos
-  `);
-  return row;
+  const rows = await getAllMedData();
+  const hoy = new Date();
+  const en30Dias = new Date();
+  en30Dias.setDate(hoy.getDate() + 30);
+
+  let critico = 0, bajo = 0, porVencer = 0, valor = 0;
+  for (const m of rows) {
+    if (m.stock <= m.stock_min * 0.5) critico++;
+    else if (m.stock < m.stock_min) bajo++;
+
+    if (m.vencimiento) {
+      const vDate = new Date(m.vencimiento);
+      if (vDate <= en30Dias) porVencer++;
+    }
+
+    valor += (m.stock * parseFloat(m.costo_unit || 0));
+  }
+
+  return {
+    total_medicamentos: rows.length,
+    stock_critico: critico,
+    stock_bajo: bajo,
+    por_vencer: porVencer,
+    valor_inventario: valor
+  };
 }
 
 async function getStockPorCategoria() {
-  const [rows] = await pool.execute(
-    'SELECT categoria, SUM(stock) AS stock FROM medicamentos GROUP BY categoria ORDER BY categoria'
-  );
-  return rows;
+  const rows = await getAllMedData();
+  const map = {};
+  for (const m of rows) {
+    let cat = (m.categoria || '').trim();
+    if (!cat || cat.toLowerCase() === 'desconocido') cat = 'Sin Categoría';
+    map[cat] = (map[cat] || 0) + (parseInt(m.stock) || 0);
+  }
+  return Object.entries(map)
+    .map(([categoria, stock]) => ({ categoria, stock }))
+    .sort((a, b) => b.stock - a.stock);
 }
 
 async function getEstadoStock() {
-  const [rows] = await pool.execute(
-    'SELECT estado, COUNT(*) AS total FROM medicamentos GROUP BY estado'
-  );
-  return rows;
+  const rows = await getAllMedData();
+  const map = { Crítico: 0, Bajo: 0, Normal: 0 };
+  for (const m of rows) {
+    if (m.stock <= m.stock_min * 0.5) map.Crítico++;
+    else if (m.stock < m.stock_min) map.Bajo++;
+    else map.Normal++;
+  }
+  return Object.entries(map).map(([estado, total]) => ({ estado, total }));
 }
 
 async function getMovimientosSemana() {
