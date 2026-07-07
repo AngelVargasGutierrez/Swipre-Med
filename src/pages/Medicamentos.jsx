@@ -208,7 +208,16 @@ export default function Medicamentos({ onNuevo }) {
   }, []);
 
   function elegirVariante(v) {
-    const lab = v.laboratorio || labFilter || '';
+    let lab = v.laboratorio || labFilter || '';
+    if (!lab && v.nombre) {
+      const match = v.nombre.match(/\(([^)]+)\)$/);
+      if (match) {
+        let extr = match[1];
+        if (extr.includes('-')) extr = extr.split('-').pop();
+        lab = extr.trim();
+      }
+    }
+
     setSeleccion(v);
     setSearch(v.nombre);
     setForm({
