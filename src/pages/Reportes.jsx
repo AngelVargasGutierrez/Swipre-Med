@@ -70,9 +70,9 @@ export default function Reportes() {
           'Stock Actual': m.stock,
           'Stock Mínimo': m.stockMin || 10,
           'Estado Stock': m.estado,
-          'Costo Unitario ($)': parseFloat(costo),
-          'Precio Venta ($)': parseFloat(precio),
-          'Valor Inventario ($)': (m.stock * parseFloat(costo)).toFixed(2),
+          'Costo Unitario (S/)': parseFloat(costo),
+          'Precio Venta (S/)': parseFloat(precio),
+          'Valor Inventario (S/)': (m.stock * parseFloat(costo)).toFixed(2),
           'Vencimiento': m.vencimiento ? new Date(m.vencimiento).toLocaleDateString() : 'N/A'
         };
       });
@@ -238,13 +238,13 @@ export default function Reportes() {
           </div>
 
           {/* Summary row */}
-          <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:16, marginBottom:24 }}>
-            {[
-              { label:'Total Medicamentos', value: resumen.totalProductos,                  color:'#b91c1c' },
-              { label:'Valor Inventario',   value:`$${parseFloat(resumen.valorInventario).toFixed(2)}`, color:'#059669' },
-              { label:'Valor de Venta',     value:`$${parseFloat(resumen.valorVenta).toFixed(2)}`,      color:'#d97706' },
-              { label:'Ganancia Estimada',  value:`$${parseFloat(resumen.gananciaEstimada).toFixed(2)}`,color:'#7c3aed' },
-            ].map(s => (
+            <div className="summary-grid" style={{ padding:16, display:'grid', gridTemplateColumns:'repeat(auto-fit, minmax(150px, 1fr))', gap:16 }}>
+              {[
+                { label:'Total Medicamentos', value:resumen.totalProductos, color:'#b91c1c' },
+                { label:'Valor Inventario',   value:`S/ ${parseFloat(resumen.valorInventario).toFixed(2)}`, color:'#059669' },
+                { label:'Valor de Venta',     value:`S/ ${parseFloat(resumen.valorVenta).toFixed(2)}`,      color:'#d97706' },
+                { label:'Ganancia Estimada',  value:`S/ ${parseFloat(resumen.gananciaEstimada).toFixed(2)}`,color:'#7c3aed' },
+              ].map((s, i) => (
               <div key={s.label} style={{
                 background:'linear-gradient(135deg,#f8faff,#eff6ff)',
                 borderRadius:12, padding:16, textAlign:'center',
@@ -296,9 +296,9 @@ export default function Reportes() {
                     <td style={{ fontSize:12 }}>{m.laboratorio}</td>
                     <td style={{ fontFamily:'monospace', fontSize:11 }}>{m.lote}</td>
                     <td style={{ fontWeight:700 }}>{m.stock}</td>
-                    <td>${m.costoUnit.toFixed(2)}</td>
-                    <td>${m.precioVenta.toFixed(2)}</td>
-                    <td style={{ fontWeight:700, color:'#b91c1c' }}>${(m.stock * m.costoUnit).toFixed(2)}</td>
+                    <td>S/ {m.costoUnit.toFixed(2)}</td>
+                    <td>S/ {m.precioVenta.toFixed(2)}</td>
+                    <td style={{ fontWeight:700, color:'#b91c1c' }}>S/ {(m.stock * m.costoUnit).toFixed(2)}</td>
                     <td>
                       <span className={`badge ${m.estado==='Normal'?'green':m.estado==='Bajo'?'yellow':'red'}`}>
                         {m.estado}

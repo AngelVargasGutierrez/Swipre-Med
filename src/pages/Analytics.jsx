@@ -143,23 +143,32 @@ export default function Analytics() {
         </div>
 
         <div className="chart-card" style={{ background: '#f8fafc' }}>
-          <div className="chart-title" style={{ marginBottom: '16px' }}>Predicciones Críticas (Quiebre de Stock)</div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            {prediccionesCriticas?.map((p, idx) => (
-              <div key={idx} style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '16px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-                  <div style={{ fontWeight: 700, fontSize: '15px' }}>{p.nombre}</div>
-                  <span className={`badge ${p.prioridad === 'Alta' ? 'red' : 'yellow'}`}>Prioridad {p.prioridad}</span>
-                </div>
-                <div style={{ fontSize: '13px', color: '#64748b', marginBottom: '12px' }}>
-                  <div>Stock Actual: <span style={{ fontWeight: 600, color: '#334155' }}>{p.stockActual} u.</span></div>
-                  <div>Quiebre estimado: <span style={{ fontWeight: 600, color: '#b91c1c' }}>{p.fechaPredicha}</span></div>
-                </div>
-                <button className="btn btn-primary" style={{ width: '100%', background: '#8b5cf6', borderColor: '#8b5cf6', display: 'flex', justifyContent: 'center', gap: '8px' }}>
-                  <Lightbulb size={16} /> Ordenar {p.ordenar} unidades
-                </button>
-              </div>
-            ))}
+          <div className="chart-title" style={{ marginBottom: '16px' }}>Sugerencia de Pedidos (Mensual/Anual)</div>
+          <div className="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Medicamento</th>
+                  <th>Stock Actual</th>
+                  <th>Fecha de Quiebre</th>
+                  <th>Cantidad a Pedir</th>
+                </tr>
+              </thead>
+              <tbody>
+                {prediccionesCriticas?.map((p, idx) => (
+                  <tr key={idx}>
+                    <td style={{ fontWeight: 600 }}>{p.nombre}</td>
+                    <td style={{ fontWeight: 700 }}>{p.stockActual} u.</td>
+                    <td style={{ color: '#b91c1c', fontWeight: 600 }}>{p.fechaPredicha}</td>
+                    <td>
+                      <span className="badge green" style={{ fontSize: 13 }}>
+                        + {p.ordenar} u.
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </div>

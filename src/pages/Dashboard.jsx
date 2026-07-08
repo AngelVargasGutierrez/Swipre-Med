@@ -94,7 +94,7 @@ export default function Dashboard() {
         <div className="stat-card green">
           <div className="stat-icon green"><DollarSign size={24} /></div>
           <div>
-            <div className="stat-value green">${parseFloat(stats.valorInventario).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2})}</div>
+            <div className="stat-value green">S/ {parseFloat(stats.valorInventario).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2})}</div>
             <div className="stat-label">Valor Total</div>
             <div className="stat-sub">Inventario valorizado</div>
           </div>
@@ -180,8 +180,8 @@ export default function Dashboard() {
               <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
               <XAxis type="number" tick={{ fontSize:11 }} />
               <YAxis dataKey="nombre" type="category" tick={{ fontSize:10 }} width={140} />
-              <Tooltip formatter={v => `$${v}`} />
-              <Bar dataKey="valor" fill="url(#hBarGrad)" radius={[0,5,5,0]} name="Valor $" />
+              <Tooltip formatter={v => `S/ ${v}`} />
+              <Bar dataKey="valor" fill="url(#hBarGrad)" radius={[0,5,5,0]} name="Valor S/" />
             </BarChart>
           </ResponsiveContainer>
         </div>
