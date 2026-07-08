@@ -18,7 +18,9 @@ function mapRow(m) {
 
   const cleanStr = (s) => (s && s.toLowerCase().trim() === 'desconocido') ? '' : s;
   let cat = cleanStr(m.categoria);
-  if (!cat) cat = autoCategorizar(m.nombre);
+  if (!cat || cat.toLowerCase().includes('general') || cat.toLowerCase().includes('otros')) {
+    cat = autoCategorizar(m.nombre);
+  }
 
   const stockNum = parseInt(m.stock) || 0;
   const minNum = parseInt(m.stock_min) || 0;
