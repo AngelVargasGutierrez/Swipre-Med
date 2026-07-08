@@ -32,7 +32,11 @@ function filtrarInventario(medicamentos, query, sugerenciasIA = []) {
 
 async function getAll(req, res) {
   try {
-    res.json(await medicamentoModel.findAll());
+    const filterParams = {};
+    if (req.query.categoria) {
+      filterParams.categoria = req.query.categoria;
+    }
+    res.json(await medicamentoModel.findAll(filterParams));
   } catch (err) { res.status(500).json({ error: err.message }); }
 }
 

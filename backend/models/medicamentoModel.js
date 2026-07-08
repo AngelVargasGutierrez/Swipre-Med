@@ -49,8 +49,18 @@ function calcEstado(stock, stockMin) {
   return 'Normal';
 }
 
-async function findAll() {
-  const [rows] = await pool.execute('SELECT * FROM medicamentos ORDER BY nombre');
+async function findAll(filterParams = {}) {
+  let query = 'SELECT * FROM medicamentos';
+  let queryParams = [];
+
+  if (filterParams.categoria) {
+    query += ' WHERE categoria = ?';
+    queryParams.push(filterParams.categoria);
+  }
+
+  query += ' ORDER BY nombre';
+  
+  const [rows] = await pool.execute(query, queryParams);
   return rows.map(mapRow);
 }
 

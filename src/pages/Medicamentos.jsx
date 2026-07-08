@@ -107,7 +107,10 @@ export default function Medicamentos({ onNuevo }) {
   const puedeEditar = ['admin', 'almacen', 'logistica'].includes(user?.role);
   
   const [loading, setLoading] = useState(true);
+  const [loadingLista, setLoadingLista] = useState(false);
   const [medicamentos, setMedicamentos] = useState([]);
+  const [categorias, setCategorias] = useState([]);
+  const [categoriaSeleccionada, setCategoriaSeleccionada] = useState('');
 
   const [search, setSearch] = useState('');
   const [labFilter, setLabFilter] = useState('');
@@ -147,13 +150,28 @@ export default function Medicamentos({ onNuevo }) {
   const inputRef = useRef(null);
 
   const recargar = useCallback(
-    () => api.getMedicamentos().then(data => { setMedicamentos(data); return data; }),
+    (cat) => {
+      if (!cat) {
+        setMedicamentos([]);
+        return Promise.resolve([]);
+      }
+      return api.getMedicamentos(cat).then(data => { setMedicamentos(data); return data; });
+    },
     []
   );
 
   useEffect(() => {
-    recargar().finally(() => setLoading(false));
-  }, [recargar]);
+    api.getCategorias().then(data => setCategorias(data)).finally(() => setLoading(false));
+  }, []);
+
+  useEffect(() => {
+    if (categoriaSeleccionada) {
+      setLoadingLista(true);
+      recargar(categoriaSeleccionada).finally(() => setLoadingLista(false));
+    } else {
+      setMedicamentos([]);
+    }
+  }, [categoriaSeleccionada, recargar]);
 
   useEffect(() => {
     if (seleccion && !seleccion.laboratorio && labFilter) {
@@ -313,7 +331,7 @@ export default function Medicamentos({ onNuevo }) {
         });
         setMsgOk('Medicamento registrado correctamente en la base de datos.');
       }
-      await recargar();
+      await recargar(categoriaSeleccionada);
       limpiarSeleccion();
       setSearch('');
       setLabFilter('');
@@ -676,16 +694,38 @@ export default function Medicamentos({ onNuevo }) {
       {/* Título y Tabla Principal del Inventario */}
       <div className="section-header" style={{ marginTop: '2rem', marginBottom: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <h2 className="section-title">Inventario General</h2>
-        <span style={{ fontSize: '0.9rem', color: '#64748b', fontWeight: '500', backgroundColor: '#f1f5f9', padding: '4px 12px', borderRadius: '99px' }}>
-          Mostrando <strong>{medicamentosFiltrados.length}</strong> de {medicamentos.length} medicamentos
-        </span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+          <select
+            className="ia-combobox-input"
+            style={{ width: 'auto', minWidth: '200px', height: '36px', padding: '0 12px', borderRadius: '8px', border: '1px solid #e2e8f0', outline: 'none', appearance: 'auto' }}
+            value={categoriaSeleccionada}
+            onChange={(e) => setCategoriaSeleccionada(e.target.value)}
+          >
+            <option value="">-- Seleccione Categoría --</option>
+            {categorias.map(c => <option key={c} value={c}>{c}</option>)}
+          </select>
+          <span style={{ fontSize: '0.9rem', color: '#64748b', fontWeight: '500', backgroundColor: '#f1f5f9', padding: '4px 12px', borderRadius: '99px' }}>
+            Mostrando <strong>{medicamentosFiltrados.length}</strong> medicamentos
+          </span>
+        </div>
       </div>
 
       <div className="table-container">
-        {medicamentosFiltrados.length === 0 ? (
+        {loadingLista ? (
+          <div style={{ textAlign: 'center', padding: '3rem', color: '#94a3b8' }}>
+            <Loader2 size={48} style={{ margin: '0 auto 1rem auto', opacity: 0.5, animation: 'spin 1s linear infinite' }} />
+            <style>{`@keyframes spin { 100% { transform: rotate(360deg); } }`}</style>
+            Cargando medicamentos...
+          </div>
+        ) : !categoriaSeleccionada ? (
+          <div style={{ textAlign: 'center', padding: '3rem', color: '#94a3b8' }}>
+            <Filter size={48} style={{ margin: '0 auto 1rem auto', opacity: 0.5 }} />
+            Seleccione una categoría para cargar los medicamentos.
+          </div>
+        ) : medicamentosFiltrados.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '3rem', color: '#94a3b8' }}>
             <Box size={48} style={{ margin: '0 auto 1rem auto', opacity: 0.5 }} />
-            {search.trim() ? 'No se encontraron medicamentos con ese criterio de búsqueda.' : 'No hay medicamentos registrados en el sistema.'}
+            {search.trim() ? 'No se encontraron medicamentos con ese criterio de búsqueda.' : 'No hay medicamentos en esta categoría.'}
           </div>
         ) : (
           <table className="data-table">
@@ -772,7 +812,7 @@ export default function Medicamentos({ onNuevo }) {
         medicamento={medicamentoEditar}
         onClose={() => setMedicamentoEditar(null)}
         onUpdated={() => {
-          recargar();
+          recargar(categoriaSeleccionada);
           setMedicamentoEditar(null);
           setToastMsg('¡Medicamento guardado exitosamente!');
           setTimeout(() => setToastMsg(''), 3000);

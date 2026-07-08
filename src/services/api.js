@@ -48,7 +48,11 @@ export const api = {
   getDashboard: () => req('/dashboard'),
 
   /* Medicamentos */
-  getMedicamentos:    ()     => req('/medicamentos'),
+  getMedicamentos:    (categoria) => {
+    const params = new URLSearchParams();
+    if (categoria) params.set('categoria', categoria);
+    return req(`/medicamentos${params.toString() ? '?' + params.toString() : ''}`);
+  },
   buscarMedicamentosIA: (q, laboratorio = '') => {
     const params = new URLSearchParams({ q });
     if (laboratorio) params.set('laboratorio', laboratorio);
