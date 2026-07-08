@@ -21,4 +21,8 @@ function autoCategorizar(nombre) {
   return 'Otros / General';
 }
 
-module.exports = { autoCategorizar };
+function getTodasCategorias() {
+  return [...Object.keys(CATEGORIAS_KEYWORDS), 'Otros / General'];
+}
+
+module.exports = { autoCategorizar, getTodasCategorias };

@@ -6,7 +6,7 @@ function fmtFecha(dateVal) {
   return `${String(d.getUTCDate()).padStart(2,'0')}/${String(d.getUTCMonth()+1).padStart(2,'0')}/${d.getUTCFullYear()}`;
 }
 
-const { autoCategorizar } = require('../services/categoriaService');
+const { autoCategorizar, getTodasCategorias } = require('../services/categoriaService');
 
 function mapRow(m) {
   let lab = (m.laboratorio || '').trim();
@@ -50,18 +50,14 @@ function calcEstado(stock, stockMin) {
 }
 
 async function findAll(filterParams = {}) {
-  let query = 'SELECT * FROM medicamentos';
-  let queryParams = [];
+  const [rows] = await pool.execute('SELECT * FROM medicamentos ORDER BY nombre');
+  let mapped = rows.map(mapRow);
 
   if (filterParams.categoria) {
-    query += ' WHERE categoria = ?';
-    queryParams.push(filterParams.categoria);
+    mapped = mapped.filter(m => m.categoria === filterParams.categoria);
   }
 
-  query += ' ORDER BY nombre';
-  
-  const [rows] = await pool.execute(query, queryParams);
-  return rows.map(mapRow);
+  return mapped;
 }
 
 async function findById(id) {
@@ -113,7 +109,9 @@ async function getCategorias() {
   const [rows] = await pool.execute(
     'SELECT DISTINCT categoria FROM medicamentos WHERE categoria IS NOT NULL ORDER BY categoria'
   );
-  return rows.map(r => r.categoria);
+  const dbCats = rows.map(r => r.categoria);
+  const todas = new Set([...getTodasCategorias(), ...dbCats]);
+  return [...todas].sort();
 }
 
 async function registrarLote(id, data) {
