@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { FileText, TrendingUp, RotateCcw, Download } from 'lucide-react';
+import { FileText, TrendingUp, RotateCcw, Download, ChevronDown, Loader2 } from 'lucide-react';
 import { api } from '../services/api';
 import Loader from '../components/Loader';
 import * as XLSX from 'xlsx';
@@ -15,16 +15,32 @@ export default function Reportes() {
   const [fechaDesde, setFechaDesde] = useState('2026-04-01');
   const [fechaHasta, setFechaHasta] = useState('2026-04-15');
   const [resumen,    setResumen]    = useState(null);
+  const [categorias, setCategorias] = useState([]);
+  const [categoriaSeleccionada, setCategoriaSeleccionada] = useState('');
   const [medicamentos, setMedicamentos] = useState([]);
   const [movimientos, setMovimientos] = useState([]);
   const [rotacion,    setRotacion]    = useState([]);
   const [loading,    setLoading]    = useState(true);
+  const [loadingList, setLoadingList] = useState(false);
 
   useEffect(() => {
-    Promise.all([api.getReporteResumen(), api.getMedicamentos(), api.getMovimientos(), api.getReporteRotacion()])
-      .then(([res, meds, movs, rot]) => { setResumen(res); setMedicamentos(meds); setMovimientos(movs); setRotacion(rot); })
+    Promise.all([api.getReporteResumen(), api.getCategorias(), api.getMovimientos(), api.getReporteRotacion()])
+      .then(([res, cats, movs, rot]) => { setResumen(res); setCategorias(cats); setMovimientos(movs); setRotacion(rot); })
       .finally(() => setLoading(false));
   }, []);
+
+  useEffect(() => {
+    if (tipo !== 'general') return;
+    if (!categoriaSeleccionada) {
+      setMedicamentos([]);
+      return;
+    }
+    setLoadingList(true);
+    api.getMedicamentos(categoriaSeleccionada)
+      .then(data => setMedicamentos(data))
+      .catch(err => console.error(err))
+      .finally(() => setLoadingList(false));
+  }, [categoriaSeleccionada, tipo]);
 
   // -- Parche de Precios Matemáticos --
   const getCostoReal = (codigo) => {
@@ -155,12 +171,31 @@ export default function Reportes() {
         </div>
       </div>
 
-      {/* ── Date filters ────────────────────────────── */}
+      {/* ── Filtros ────────────────────────────── */}
       <div className="card" style={{ marginBottom:20 }}>
         <div className="form-section-title" style={{ borderBottom:'none', paddingBottom:0, marginBottom:16 }}>
-          Filtros de Fecha
+          Filtros y Controles
         </div>
         <div style={{ display:'flex', gap:16, alignItems:'flex-end', flexWrap:'wrap' }}>
+          {tipo === 'general' && (
+            <div className="form-group" style={{ marginBottom:0, minWidth:250 }}>
+              <label className="form-label">Filtrar por Categoría</label>
+              <div style={{ position:'relative' }}>
+                <select 
+                  className="form-input" 
+                  style={{ appearance:'none', cursor:'pointer' }}
+                  value={categoriaSeleccionada}
+                  onChange={e => setCategoriaSeleccionada(e.target.value)}
+                >
+                  <option value="">Seleccione una categoría...</option>
+                  {categorias.map(c => (
+                    <option key={c} value={c}>{c}</option>
+                  ))}
+                </select>
+                <ChevronDown size={16} color="#94a3b8" style={{ position:'absolute', right:12, top:10, pointerEvents:'none' }} />
+              </div>
+            </div>
+          )}
           <div className="form-group" style={{ marginBottom:0 }}>
             <label className="form-label">Fecha Desde</label>
             <input
@@ -192,6 +227,11 @@ export default function Reportes() {
         <div className="card">
           <div className="form-section-title" style={{ borderBottom:'2px solid #f1f5f9', paddingBottom:12 }}>
             Reporte General de Inventario
+            {categoriaSeleccionada && (
+              <span style={{ fontSize:12, fontWeight:400, color:'#94a3b8', marginLeft:12 }}>
+                Categoría: {categoriaSeleccionada}
+              </span>
+            )}
             <span style={{ fontSize:12, fontWeight:400, color:'#94a3b8', marginLeft:12 }}>
               Período: {fechaDesde.split('-').reverse().join('/')} - {fechaHasta.split('-').reverse().join('/')}
             </span>
@@ -217,7 +257,21 @@ export default function Reportes() {
           </div>
 
           <div className="table-container">
-            <table>
+            {loadingList ? (
+              <div style={{ padding:40, textAlign:'center' }}>
+                <Loader2 className="spinning" size={32} color="#94a3b8" style={{ margin:'0 auto', display:'block' }} />
+                <div style={{ marginTop:16, color:'#64748b' }}>Cargando datos de la categoría...</div>
+              </div>
+            ) : !categoriaSeleccionada ? (
+              <div style={{ padding:40, textAlign:'center', color:'#94a3b8' }}>
+                Seleccione una categoría para cargar el detalle de inventario
+              </div>
+            ) : medicamentos.length === 0 ? (
+              <div style={{ padding:40, textAlign:'center', color:'#94a3b8' }}>
+                No hay medicamentos en esta categoría.
+              </div>
+            ) : (
+              <table>
               <thead>
                 <tr>
                   <th>Código</th>
@@ -254,6 +308,7 @@ export default function Reportes() {
                 ))}
               </tbody>
             </table>
+            )}
           </div>
         </div>
       )}
