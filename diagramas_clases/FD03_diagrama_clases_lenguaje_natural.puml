@@ -1,0 +1,213 @@
+@startuml
+title Diagrama de Clases (Lenguaje Natural) - SIPGIMED / SWIPRE-MED\nActualizado según el código vigente
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam packageStyle rectangle
+skinparam class {
+  BackgroundColor<<Entidad>> #FFF59D
+  BorderColor<<Entidad>> #F9A825
+  BackgroundColor<<Gestor>> #AED581
+  BorderColor<<Gestor>> #33691E
+  BackgroundColor<<Acceso>> #90CAF9
+  BorderColor<<Acceso>> #0D47A1
+  BackgroundColor<<Servicio>> #FFCC80
+  BorderColor<<Servicio>> #E65100
+  BackgroundColor<<Externo>> #F48FB1
+  BorderColor<<Externo>> #880E4F
+}
+
+package "Entidades del negocio" {
+  class Usuario <<Entidad>> {
+    nombre de usuario
+    contraseña
+    nombre completo
+    rol
+    correo
+    estado (Activo / Inactivo)
+    fecha de creación
+  }
+  class Medicamento <<Entidad>> {
+    código
+    nombre
+    laboratorio
+    número de lote
+    stock actual
+    stock mínimo
+    costo unitario
+    precio de venta
+    fecha de vencimiento
+    registro sanitario
+    estado del semáforo (Normal / Bajo / Crítico)
+    categoría
+  }
+  class "Notificación" as Notif <<Entidad>> {
+    tipo
+    título
+    descripción
+    fecha
+    color
+    leída
+    prioridad
+  }
+  class "Historial de Acción" as Historial <<Entidad>> {
+    fecha
+    usuario
+    acción
+    módulo
+    detalle
+  }
+}
+
+package "Gestores (Controladores)" {
+  class "Gestor de Autenticación" as GAut <<Gestor>> {
+    +Iniciar sesión()
+  }
+  class "Gestor de Usuarios" as GUsu <<Gestor>> {
+    +Listar usuarios e historial()
+    +Crear usuario()
+    +Actualizar usuario()
+    +Activar o desactivar usuario()
+    +Eliminar usuario()
+  }
+  class "Gestor de Medicamentos" as GMed <<Gestor>> {
+    +Listar medicamentos()
+    +Consultar un medicamento()
+    +Registrar medicamento nuevo()
+    +Registrar lote()
+    +Modificar medicamento()
+    +Eliminar medicamento()
+    +Listar laboratorios()
+    +Listar categorías()
+    +Buscar con IA()
+    +Sugerir medicamentos con IA()
+    +Obtener presentaciones con IA()
+  }
+  class "Gestor de Inventario" as GInv <<Gestor>> {
+    +Consultar inventario y totales()
+  }
+  class "Gestor del Tablero Principal" as GTab <<Gestor>> {
+    +Obtener resumen del tablero()
+  }
+  class "Gestor de Notificaciones" as GNot <<Gestor>> {
+    +Listar notificaciones()
+    +Marcar como leída()
+    +Marcar todas como leídas()
+  }
+  class "Gestor de Análisis" as GAna <<Gestor>> {
+    +Obtener datos analíticos y predictivos()
+  }
+  class "Gestor de Reportes" as GRep <<Gestor>> {
+    +Generar reporte general()
+    +Generar reporte de ingresos y salidas()
+    +Generar reporte de mayor rotación()
+  }
+}
+
+package "Acceso a datos (Modelos)" {
+  class "Modelo de Usuarios" as MUsu <<Acceso>> {
+    +Validar credenciales()
+    +Listar usuarios()
+    +Crear / Actualizar / Eliminar()
+    +Cambiar estado()
+    +Contar administradores()
+    +Menú permitido por rol
+  }
+  class "Modelo de Medicamentos" as MMed <<Acceso>> {
+    +Listar / Buscar por id()
+    +Crear / Actualizar / Eliminar()
+    +Registrar lote()
+    +Listar laboratorios y categorías()
+    -Calcular estado del semáforo()
+  }
+  class "Modelo de Inventario" as MInv <<Acceso>> {
+    +Listar inventario()
+    +Calcular totales()
+  }
+  class "Modelo del Tablero" as MTab <<Acceso>> {
+    +Calcular indicadores()
+    +Stock por categoría()
+    +Estado del stock()
+    +Movimientos de la semana()
+    +Top 5 por valor()
+    +Alertas pendientes()
+  }
+  class "Modelo de Notificaciones" as MNot <<Acceso>> {
+    +Listar()
+    +Marcar leída(s)()
+  }
+  class "Modelo de Análisis" as MAna <<Acceso>> {
+    +Predecir demanda por producto()
+    +Comparativa mensual con pronóstico()
+    +Tendencias por categoría()
+    +Predicciones críticas()
+    +Valor por categoría()
+  }
+  class "Modelo de Reportes" as MRep <<Acceso>> {
+    +Resumen del inventario()
+    +Resumen por categoría()
+    +Listar historial()
+    +Registrar acción()
+  }
+}
+
+package "Servicios de apoyo" {
+  class "Servicio de Alertas" as SAle <<Servicio>> {
+    +Generar alertas automáticas()
+  }
+  class "Servicio de Categorías" as SCat <<Servicio>> {
+    +Asignar categoría automática()
+    +Listar categorías conocidas()
+  }
+  class "Servicio de Sugerencias con IA" as SGem <<Servicio>> {
+    +Generar sugerencias farmacéuticas()
+    +Generar variantes farmacéuticas()
+  }
+  class "Utilidades de Texto" as UTxt <<Servicio>> {
+    +Normalizar texto()
+    +Filtrar inventario()
+  }
+  class "Catálogo de Respaldo" as CRes <<Servicio>> {
+    +Buscar localmente()
+    +Buscar variantes()
+  }
+}
+
+package "Servicios externos" {
+  class "Gemini (Google IA)" as Gem <<Externo>>
+  class "Servicio de Predicción IA (Python)" as IA <<Externo>> {
+    +Predecir demanda próxima semana()
+  }
+}
+
+GAut ..> MUsu : valida con
+GAut ..> MRep : registra auditoría en
+GUsu ..> MUsu : administra con
+GUsu ..> MRep : registra auditoría en
+GMed ..> MMed
+GMed ..> MRep : registra auditoría en
+GMed ..> SGem
+GMed ..> CRes : respaldo si falla la IA
+GMed ..> UTxt
+GInv ..> MInv
+GTab ..> MTab
+GTab ..> SAle
+GNot ..> MNot
+GNot ..> SAle
+GAna ..> MAna
+GRep ..> MRep
+MMed ..> SCat
+MInv ..> SCat
+MTab ..> SCat
+SGem ..> Gem : consulta
+MAna ..> IA : solicita predicciones
+
+MUsu "1" --> "*" Usuario
+MMed "1" --> "*" Medicamento
+MNot "1" --> "*" Notif
+MRep "1" --> "*" Historial
+SAle ..> Medicamento : revisa
+SAle ..> Notif : crea
+Usuario "1" -- "*" Historial : genera
+@enduml

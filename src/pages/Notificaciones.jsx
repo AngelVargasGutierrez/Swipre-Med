@@ -1,8 +1,18 @@
+/*
+ * ARCHIVO: src/pages/Notificaciones.jsx
+ * PARA QUÉ SIRVE: Pantalla "Centro de alertas": lista las notificaciones automáticas del sistema
+ * (stock crítico o bajo, medicamentos por vencer, etc.), permite filtrarlas (todas / no leídas /
+ * alta prioridad) y marcarlas como leídas.
+ *
+ * NOTA: en esta versión esta página no está enlazada en el menú ni en las rutas de App.jsx;
+ * las alertas se ven resumidas en el Dashboard.
+ */
 import { useState, useEffect } from 'react';
 import { AlertTriangle, Clock, Package, CheckCircle, Bell } from 'lucide-react';
 import { api } from '../services/api';
 import Loader from '../components/Loader';
 
+// Relaciona cada tipo de notificación con el ícono que se dibuja.
 const ICON_MAP = {
   'stock-critico': AlertTriangle,
   'vencimiento':   Clock,
@@ -11,36 +21,44 @@ const ICON_MAP = {
   'inventario':    CheckCircle,
 };
 
+// Componente de la pantalla. No recibe datos: los pide al servidor al abrirse.
 export default function Notificaciones() {
+  // Datos que recuerda: la lista de notificaciones, el filtro activo y si aún está cargando.
   const [items,   setItems]   = useState([]);
   const [filter,  setFilter]  = useState('all');
   const [loading, setLoading] = useState(true);
 
+  // Al abrir la pantalla se piden las notificaciones al servidor (el servidor las actualiza antes de responder).
   useEffect(() => {
     api.getNotificaciones().then(setItems).finally(() => setLoading(false));
   }, []);
 
   if (loading) return <Loader />;
 
+  // Conteos para las tarjetas y pestañas: notificaciones sin leer y de prioridad alta.
   const noLeidas = items.filter(n => !n.leida);
   const altaPrio = items.filter(n => n.prioridad === 'High');
 
+  // Lista que realmente se muestra, según la pestaña elegida.
   const filtered = items.filter(n => {
     if (filter === 'noLeidas') return !n.leida;
     if (filter === 'alta')     return n.prioridad === 'High';
     return true;
   });
 
+  // Marca una notificación como leída: avisa al servidor y actualiza la lista en pantalla sin recargar.
   async function marcarLeida(id) {
     await api.marcarLeida(id);
     setItems(prev => prev.map(n => n.id === id ? { ...n, leida: true } : n));
   }
 
+  // Marca todas las notificaciones como leídas (servidor y pantalla).
   async function marcarTodas() {
     await api.marcarTodas();
     setItems(prev => prev.map(n => ({ ...n, leida: true })));
   }
 
+  // Pestañas de filtro con su contador entre paréntesis.
   const tabs = [
     { key:'all',      label:`Todas (${items.length})` },
     { key:'noLeidas', label:`No Leídas (${noLeidas.length})` },

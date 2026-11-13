@@ -1,18 +1,32 @@
+/*
+ * ARCHIVO: src/pages/Login.jsx
+ * PARA QUÉ SIRVE: Pantalla de inicio de sesión (RF-001). Pide usuario y contraseña, los envía al
+ * servidor para validarlos y, si son correctos, deja entrar al sistema. Si no, muestra un mensaje
+ * de error. También incluye un cuadro con credenciales de prueba para demostración.
+ *
+ * TÉRMINOS: "Estado (useState)" = datos que la pantalla recuerda y que, al cambiar, hacen que se
+ * vuelva a dibujar (por ejemplo, lo que se escribe en el campo de usuario).
+ */
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { Eye, EyeOff, AlertTriangle } from 'lucide-react';
 
+// Componente de la pantalla de Login. No recibe datos; usa la función "login" del contexto de autenticación.
 export default function Login() {
   const { login } = useAuth();
+  // Datos que la pantalla recuerda: lo escrito en el formulario, si la contraseña es visible, el mensaje de error y si está "cargando".
   const [form, setForm]       = useState({ username: '', password: '' });
   const [showPass, setShowPass] = useState(false);
   const [error, setError]     = useState('');
   const [loading, setLoading] = useState(false);
 
+  // Se ejecuta al pulsar "Iniciar Sesión": valida las credenciales con el servidor. Si fallan, muestra el error y vuelve a habilitar el formulario.
   async function handleSubmit(e) {
+    // Evita que el navegador recargue la página al enviar el formulario (comportamiento por defecto).
     e.preventDefault();
     setLoading(true);
     setError('');
+    // Se quitan espacios sobrantes del usuario antes de enviarlo. "ok" es true si el servidor aceptó las credenciales.
     const ok = await login(form.username.trim(), form.password);
     if (!ok) {
       setError('Usuario o contraseña incorrectos.');
@@ -20,6 +34,7 @@ export default function Login() {
     }
   }
 
+  // Actualiza el campo que se está escribiendo y borra el mensaje de error anterior.
   function handleChange(field, value) {
     setForm(f => ({ ...f, [field]: value }));
     setError('');

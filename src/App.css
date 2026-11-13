@@ -1,3 +1,9 @@
+/*
+ * ARCHIVO: src/App.css
+ * PARA QUÉ SIRVE: Estilos sobrantes de la plantilla inicial de Vite/React (contador, logos, etc.).
+ * Ningún archivo de la aplicación lo importa actualmente, por lo que NO afecta cómo se ve el sistema.
+ * Los estilos reales están en src/index.css.
+ */
 .counter {
   font-size: 16px;
   padding: 5px 10px;

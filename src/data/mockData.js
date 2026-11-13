@@ -1,3 +1,12 @@
+/*
+ * ARCHIVO: src/data/mockData.js
+ * PARA QUÉ SIRVE: Datos de EJEMPLO ("mock") escritos directamente en el código: usuarios, menús,
+ * medicamentos, gráficos, alertas, etc. Se usaron en las primeras versiones, cuando la pantalla aún no
+ * estaba conectada al servidor. Actualmente ningún archivo de la aplicación lo importa: todos los datos
+ * reales vienen del servidor y de la base de datos. Se conserva como referencia y para pruebas visuales.
+ *
+ * ADVERTENCIA: contiene contraseñas de prueba; no usar este archivo en un sistema real.
+ */
 export const USERS = {
   admin:    { username: 'admin',    password: 'admin123',    role: 'admin',    name: 'Juan Pérez',       roleLabel: 'Administrador' },
   farmacia: { username: 'farmacia', password: 'farmacia123', role: 'farmacia', name: 'María González',   roleLabel: 'Farmacia'      },

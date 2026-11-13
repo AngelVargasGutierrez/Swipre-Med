@@ -1,3 +1,6 @@
+# ARCHIVO: huggingface_deployment/requirements.txt
+# PARA QUÉ SIRVE: Lista de librerías de Python que necesita el servicio de IA: fastapi (servicio web),
+# uvicorn (servidor), transformers y torch (modelo de IA) y pydantic (validación de datos).
 fastapi
 uvicorn
 transformers

@@ -1,28 +1,41 @@
+/*
+ * ARCHIVO: src/pages/ControlInventario.jsx
+ * PARA QUÉ SIRVE: Pantalla "Control de Inventario". Muestra una tabla con todos los medicamentos, su
+ * stock, el estado del stock (Normal, Bajo, Crítico), la fecha de vencimiento y los días que faltan.
+ * Tiene 3 tarjetas resumen y pestañas para filtrar: Todos, Críticos/Vencidos, Stock Bajo y Por Vencer
+ * (vencen en 90 días o menos).
+ */
 import { useState, useEffect } from 'react';
 import { api } from '../services/api';
 import { AlertTriangle, Package, Calendar } from 'lucide-react';
 import Loader from '../components/Loader';
 
+// Fecha de hoy (se calcula una vez al cargar el archivo; sirve de referencia para contar días).
 const TODAY = new Date();
 
+// Convierte un texto DD/MM/AAAA en una fecha. Devuelve null si no hay fecha.
 function parseFecha(str) {
   if (!str) return null;
   const [d, m, y] = str.split('/').map(Number);
   return new Date(y, m - 1, d);
 }
 
+// Calcula cuántos días faltan para el vencimiento (negativo = ya venció; 9999 = no tiene fecha). 86 400 000 = milisegundos que tiene un día.
 function diasRestantes(vencimiento) {
   const fecha = parseFecha(vencimiento);
   if (!fecha) return 9999;
   return Math.round((fecha - TODAY) / 86400000);
 }
 
+// Componente de la pantalla. No recibe datos: los pide al servidor al abrirse.
 export default function ControlInventario() {
+  // Datos que recuerda: lista de medicamentos, totales, estado de carga y pestaña activa.
   const [medicamentos, setMedicamentos] = useState([]);
   const [totals,       setTotals]       = useState({});
   const [loading,      setLoading]      = useState(true);
   const [activeTab,    setActiveTab]    = useState('all');
 
+  // Al abrir la pantalla se pide el inventario al servidor.
   useEffect(() => {
     api.getInventario()
       .then(data => { setMedicamentos(data.medicamentos); setTotals(data.totals); })
@@ -31,6 +44,7 @@ export default function ControlInventario() {
 
   if (loading) return <Loader />;
 
+  // Grupos usados en las tarjetas y pestañas: críticos, bajos, vencidos y por vencer (entre 0 y 90 días).
   const criticos  = medicamentos.filter(m => m.estado === 'Crítico');
   const bajos     = medicamentos.filter(m => m.estado === 'Bajo');
   const vencidos  = medicamentos.filter(m => diasRestantes(m.vencimiento) < 0);
@@ -39,6 +53,7 @@ export default function ControlInventario() {
     return dias >= 0 && dias <= 90;
   });
 
+  // Lista que realmente se muestra en la tabla, según la pestaña elegida.
   const filtered = medicamentos.filter(m => {
     if (activeTab === 'critico') return m.estado === 'Crítico' || diasRestantes(m.vencimiento) < 0;
     if (activeTab === 'bajo')    return m.estado === 'Bajo';
@@ -46,6 +61,7 @@ export default function ControlInventario() {
     return true;
   });
 
+  // Pestañas de filtro con su contador y su color.
   const tabs = [
     { key:'all',    label:`Todos (${medicamentos.length})`, style:'blue'   },
     { key:'critico',label:`Críticos/Vencidos (${criticos.length + vencidos.length})`,  style:'red'    },

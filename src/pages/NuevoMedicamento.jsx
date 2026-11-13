@@ -1,21 +1,37 @@
+/*
+ * ARCHIVO: src/pages/NuevoMedicamento.jsx
+ * PARA QUÉ SIRVE: Pantalla "Registrar Inventario" (RF-004 y RF-005). Tiene dos modos (pestañas):
+ * (1) "Existente": elegir un laboratorio y un medicamento ya registrado y agregarle un LOTE nuevo
+ * (suma stock); (2) "Nuevo con IA": dar de alta un medicamento nuevo, donde la Inteligencia Artificial
+ * (Gemini) sugiere el nombre completo, la categoría, el laboratorio y el stock mínimo a partir de una
+ * palabra escrita por la persona.
+ *
+ * TÉRMINOS: "Lote" = tanda de unidades con la misma fecha de vencimiento. "Stock mínimo" = cantidad
+ * por debajo de la cual hay que reponer.
+ */
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Search, CheckCircle, FlaskConical, Sparkles } from 'lucide-react';
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 
+// Formulario de lote en blanco.
 const LOTE_EMPTY = {
   lote: '', vencimiento: '', costoUnit: '',
   precioVenta: '', stockMin: '', stockInicial: '', rSanitario: '',
 };
 
+// Normaliza un texto (sin espacios sobrantes y en minúsculas) para compararlo sin que importe cómo se escribió.
 const norm = (s) => (s || '').trim().toLowerCase();
 
+// Componente de la pantalla. No recibe datos: los pide al servidor al abrirse.
 export default function NuevoMedicamento() {
   const { user } = useAuth();
   const navigate = useNavigate();
+  // Función para volver a la página anterior.
   const onBack = () => navigate(-1);
 
+  // Pestaña activa: "existente" (agregar lote) o "nuevo" (alta con IA).
   const [modo, setModo] = useState('existente'); // 'existente' | 'nuevo'
 
   // ==========================================
@@ -45,6 +61,7 @@ export default function NuevoMedicamento() {
   const [saving, setSaving] = useState(false);
   const [ok,     setOk]       = useState(false);
 
+  // Al abrir se piden a la vez los laboratorios y los medicamentos existentes (para las listas y sugerencias).
   useEffect(() => {
     Promise.all([api.getLaboratorios(), api.getMedicamentos()])
       .then(([labs, meds]) => {
@@ -55,6 +72,7 @@ export default function NuevoMedicamento() {
   }, []);
 
   // ====== LOGICA: MODO EXISTENTE ======
+  // Devuelve hasta 6 medicamentos del laboratorio elegido cuyo nombre contenga lo escrito. Sin laboratorio elegido no devuelve nada (primero se elige el laboratorio).
   const getMatches = useCallback((query) => {
     if (!labSelected) return [];
     const q = query.trim().toLowerCase();
@@ -65,12 +83,14 @@ export default function NuevoMedicamento() {
       ).slice(0, 6);
   }, [labSelected, existentes]);
 
+  // Muestra u oculta la lista desplegable de sugerencias y avisa si no hubo coincidencias.
   const showSuggestions = useCallback((matches, query = '') => {
     setSuggestions(matches);
     setShowDropdown(matches.length > 0);
     setNoResults(matches.length === 0 && !!labSelected && query.trim().length > 0);
   }, [labSelected]);
 
+  // Al cambiar de laboratorio se reinicia la búsqueda y la selección de medicamento.
   function handleLabChange(e) {
     const lab = e.target.value.trim();
     setLabSelected(lab);
@@ -81,6 +101,7 @@ export default function NuevoMedicamento() {
     setMedSelected(null);
   }
 
+  // Mientras la persona escribe el nombre se actualizan las sugerencias.
   function handleMedSearch(e) {
     const val = e.target.value;
     setMedSearch(val);
@@ -92,6 +113,7 @@ export default function NuevoMedicamento() {
     showSuggestions(matches, val);
   }
 
+  // Al elegir una sugerencia queda seleccionado ese medicamento y se cierra la lista.
   function selectSuggestion(m) {
     setMedSelected(m);
     setMedSearch(m.nombre);
@@ -100,6 +122,7 @@ export default function NuevoMedicamento() {
     setNoResults(false);
   }
 
+  // Guarda el lote nuevo del medicamento existente: valida (hay medicamento elegido, lote y vencimiento, stock inicial mayor a 0), convierte la fecha a DD/MM/AAAA y lo envía. Si sale bien, muestra confirmación y regresa al listado.
   async function submitExistente(e) {
     e.preventDefault();
     if (!medSelected) return alert('Selecciona un medicamento de las sugerencias.');
@@ -125,6 +148,7 @@ export default function NuevoMedicamento() {
   }
 
   // ====== LOGICA: MODO NUEVO CON IA ======
+  // Botón "Sugerir con IA": consulta a Gemini con lo escrito y, si hay respuesta, autocompleta nombre, categoría, laboratorio y stock mínimo con la primera sugerencia. Si no hay, pide ingresar los datos a mano.
   async function handleSugerirIA() {
     if (!medNuevo.nombre.trim()) return alert('Escribe al menos una palabra para buscar con IA');
     setBuscandoIA(true);
@@ -155,6 +179,7 @@ export default function NuevoMedicamento() {
     }
   }
 
+  // Guarda un medicamento NUEVO: valida los datos obligatorios, genera un código automático (GEN- + últimos 6 dígitos de la hora actual) y lo envía junto con el rol de quien lo registra, para que el servidor verifique el permiso.
   async function submitNuevo(e) {
     e.preventDefault();
     if (!medNuevo.nombre || !medNuevo.categoria || !medNuevo.laboratorio) {
@@ -190,6 +215,7 @@ export default function NuevoMedicamento() {
   }
 
 
+  // Pantalla de éxito: se muestra tras guardar y, a los 1.8 segundos, se regresa automáticamente.
   if (ok) {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: 340, gap: 18 }}>

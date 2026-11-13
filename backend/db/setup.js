@@ -1,3 +1,16 @@
+/*
+ * ARCHIVO: backend/db/setup.js
+ * PARA QUÉ SIRVE: Prepara la base de datos desde cero. Crea la base "sipgimed", todas
+ * sus tablas (usuarios, medicamentos, notificaciones, reportes, etc.) y carga los datos
+ * iniciales de ejemplo (usuarios de prueba, 20 medicamentos, alertas, historial).
+ * Se ejecuta UNA vez al instalar el sistema con: npm run setup  (o node db/setup.js).
+ *
+ * ADVERTENCIA: al ejecutarlo BORRA los datos que ya existan en esas tablas y los
+ * reemplaza por los de ejemplo. No usarlo sobre una base con datos reales.
+ *
+ * TÉRMINOS: "Tabla" = hoja ordenada de la base de datos (filas y columnas).
+ * "Script" = archivo que ejecuta una serie de pasos automáticamente.
+ */
 /**
  * SIPGIMED — Setup completo de base de datos MySQL
  * Ejecutar: node db/setup.js
@@ -7,6 +20,7 @@
 require('dotenv').config({ path: require('path').join(__dirname, '../.env') });
 const mysql = require('mysql2/promise');
 
+// Datos de conexión: en la nube (Heroku) llegan en una sola dirección; en local se arman con el archivo .env.
 const cfg = process.env.JAWSDB_URL || {
   host:     process.env.DB_HOST || 'localhost',
   port:     parseInt(process.env.DB_PORT) || 3306,
@@ -15,10 +29,12 @@ const cfg = process.env.JAWSDB_URL || {
 };
 const DB = process.env.DB_NAME || 'sipgimed';
 
+// Función principal: ejecuta en orden todos los pasos de la instalación.
 async function run() {
   const conn = await mysql.createConnection(cfg);
   console.log('✅ Conectado a MySQL');
 
+  // En Heroku la base ya viene creada por el proveedor, por eso este paso se omite allí.
   /* ── Crear base de datos (Omitir en Heroku) ──────────────── */
   if (!process.env.JAWSDB_URL) {
     await conn.query(`CREATE DATABASE IF NOT EXISTS \`${DB}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`);
@@ -29,6 +45,7 @@ async function run() {
   }
 
   /* ── Crear tablas ─────────────────────────────────── */
+  // Tabla de USUARIOS: quién puede entrar al sistema, con qué rol y si está activo.
   await conn.execute(`
     CREATE TABLE IF NOT EXISTS users (
       id         INT AUTO_INCREMENT PRIMARY KEY,
@@ -43,6 +60,7 @@ async function run() {
     )
   `);
 
+  // Tabla de MEDICAMENTOS: datos del producto, lote, stock, stock mínimo, precios, vencimiento y registro sanitario.
   await conn.execute(`
     CREATE TABLE IF NOT EXISTS medicamentos (
       id           INT AUTO_INCREMENT PRIMARY KEY,
@@ -61,6 +79,7 @@ async function run() {
     )
   `);
 
+  // Tabla de NOTIFICACIONES: alertas del sistema (stock bajo, por vencer, etc.) y si ya fueron leídas.
   await conn.execute(`
     CREATE TABLE IF NOT EXISTS notificaciones (
       id        INT AUTO_INCREMENT PRIMARY KEY,
@@ -74,6 +93,7 @@ async function run() {
     )
   `);
 
+  // Tabla de MOVIMIENTOS DE LA SEMANA: entradas y salidas por día (para el gráfico del Dashboard).
   await conn.execute(`
     CREATE TABLE IF NOT EXISTS movimientos_semana (
       id       INT AUTO_INCREMENT PRIMARY KEY,
@@ -83,6 +103,7 @@ async function run() {
     )
   `);
 
+  // Tabla de COMPARATIVA MENSUAL: ventas y compras por mes (base de la predicción de IA).
   await conn.execute(`
     CREATE TABLE IF NOT EXISTS comparativa_mensual (
       id      INT AUTO_INCREMENT PRIMARY KEY,
@@ -92,6 +113,7 @@ async function run() {
     )
   `);
 
+  // Tabla de PREDICCIÓN DE DEMANDA: datos de ejemplo usados si la IA no responde.
   await conn.execute(`
     CREATE TABLE IF NOT EXISTS prediccion_demanda (
       id         INT AUTO_INCREMENT PRIMARY KEY,
@@ -101,6 +123,7 @@ async function run() {
     )
   `);
 
+  // Tabla de TENDENCIAS: cuánto sube o baja cada categoría de medicamentos.
   await conn.execute(`
     CREATE TABLE IF NOT EXISTS tendencias (
       id        INT AUTO_INCREMENT PRIMARY KEY,
@@ -110,6 +133,7 @@ async function run() {
     )
   `);
 
+  // Tabla de PREDICCIONES CRÍTICAS: medicamentos próximos a agotarse y cuánto conviene pedir.
   await conn.execute(`
     CREATE TABLE IF NOT EXISTS predicciones_criticas (
       id             INT AUTO_INCREMENT PRIMARY KEY,
@@ -121,6 +145,7 @@ async function run() {
     )
   `);
 
+  // Tabla de ALERTAS: avisos mostrados en el Dashboard.
   await conn.execute(`
     CREATE TABLE IF NOT EXISTS alertas (
       id          INT AUTO_INCREMENT PRIMARY KEY,
@@ -131,6 +156,7 @@ async function run() {
     )
   `);
 
+  // Tabla de HISTORIAL DE ACCIONES: registro de quién hizo qué y cuándo (auditoría).
   await conn.execute(`
     CREATE TABLE IF NOT EXISTS historial_acciones (
       id      INT AUTO_INCREMENT PRIMARY KEY,
@@ -144,6 +170,7 @@ async function run() {
 
   console.log('✅ Tablas creadas');
 
+  // Se vacían las tablas antes de cargar los datos de ejemplo (así el script se puede repetir sin duplicar filas).
   /* ── Limpiar datos anteriores ────────────────────── */
   const tablas = [
     'historial_acciones','alertas','predicciones_criticas','tendencias',
@@ -153,6 +180,7 @@ async function run() {
   for (const t of tablas) await conn.execute(`DELETE FROM \`${t}\``);
   console.log('✅ Datos anteriores eliminados');
 
+  // Usuarios de ejemplo, uno por rol, para poder probar el sistema (la contraseña de prueba de cada uno aparece aquí).
   /* ── Insertar USERS ──────────────────────────────── */
   await conn.execute(`
     INSERT INTO users (username,password,role,name,role_label,email,estado,created_at) VALUES
@@ -164,6 +192,7 @@ async function run() {
     ('logistica','logistica123','logistica','Ana Logística','Logística',    'logistica@sipgimed.com',       'Activo',  '2024-05-11')
   `);
 
+  // 20 medicamentos de ejemplo con distintos niveles de stock (Normal, Bajo, Crítico) para ver los semáforos funcionando.
   /* ── Insertar MEDICAMENTOS ───────────────────────── */
   await conn.execute(`
     INSERT INTO medicamentos
@@ -191,6 +220,7 @@ async function run() {
     ('FARM-ALL002','Cetirizina 10mg',            'AllergyPharma',   'CET-2024-001', 350,100,0.60,1.50, '2027-03-31','RSS-020-2024','Normal', 'Antihistamínicos')
   `);
 
+  // Notificaciones de ejemplo (algunas leídas y otras no).
   /* ── Insertar NOTIFICACIONES ─────────────────────── */
   await conn.execute(`
     INSERT INTO notificaciones (tipo,titulo,descripcion,fecha,color,leida,prioridad) VALUES
@@ -201,6 +231,7 @@ async function run() {
     ('inventario',   'Inventario Q1 2026',    'El inventario trimestral Q1 2026 fue completado. 20 medicamentos verificados.', '01/4/2026',          'green', 1,'Low')
   `);
 
+  // Entradas y salidas de ejemplo para cada día de la semana.
   /* ── Insertar MOVIMIENTOS SEMANA ─────────────────── */
   await conn.execute(`
     INSERT INTO movimientos_semana (dia,entradas,salidas) VALUES
@@ -208,6 +239,7 @@ async function run() {
     ('Jue',80,60),('Vie',40,45),('Sáb',10,25),('Dom', 0,15)
   `);
 
+  // Ventas y compras de ejemplo de los últimos 7 meses.
   /* ── Insertar COMPARATIVA MENSUAL ────────────────── */
   await conn.execute(`
     INSERT INTO comparativa_mensual (mes,ventas,compras) VALUES
@@ -215,6 +247,7 @@ async function run() {
     ('Ene', 900,1100),('Feb',1300,1350),('Mar',1450,1500),('Abr',1500,1700)
   `);
 
+  // Valores reales y predichos de ejemplo (vacíos = aún no ocurrió).
   /* ── Insertar PREDICCIÓN DEMANDA ─────────────────── */
   await conn.execute(`
     INSERT INTO prediccion_demanda (mes,real_val,prediccion) VALUES
@@ -222,6 +255,7 @@ async function run() {
     ('Abr',NULL,455),('May',NULL,462),('Jun',NULL,478)
   `);
 
+  // Tendencias de ejemplo por categoría (porcentaje de cambio).
   /* ── Insertar TENDENCIAS ─────────────────────────── */
   await conn.execute(`
     INSERT INTO tendencias (categoria,cambio,positivo) VALUES
@@ -232,6 +266,7 @@ async function run() {
     ('Antihipertensivos',12,1)
   `);
 
+  // Predicciones de agotamiento de ejemplo.
   /* ── Insertar PREDICCIONES CRÍTICAS ──────────────── */
   await conn.execute(`
     INSERT INTO predicciones_criticas (nombre,stock_actual,fecha_predicha,ordenar,prioridad) VALUES
@@ -240,6 +275,7 @@ async function run() {
     ('Ibuprofeno 400mg', 250, '4/6/2026', 200,'Media')
   `);
 
+  // Alertas de ejemplo para el Dashboard.
   /* ── Insertar ALERTAS ────────────────────────────── */
   await conn.execute(`
     INSERT INTO alertas (titulo,descripcion,fecha,color) VALUES
@@ -248,6 +284,7 @@ async function run() {
     ('Stock Bajo',            'Salbutamol 100mcg stock bajo (150 unidades)',         '15/4/2026, 9:00:00','yellow')
   `);
 
+  // Historial de ejemplo con acciones de distintos usuarios.
   /* ── Insertar HISTORIAL ACCIONES ─────────────────── */
   await conn.execute(`
     INSERT INTO historial_acciones (fecha,usuario,accion,modulo,detalle) VALUES
@@ -264,6 +301,7 @@ async function run() {
   console.log('   Ahora ejecuta: npm start   (desde la carpeta backend/)');
 }
 
+// Se ejecuta la función principal; si algo falla (por ejemplo, contraseña de MySQL incorrecta) se muestra el motivo y se termina el programa.
 run().catch(err => {
   console.error('❌ Error en setup:', err.message);
   console.error('   Verifica usuario/contraseña en backend/.env');

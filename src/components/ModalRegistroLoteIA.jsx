@@ -1,16 +1,33 @@
+/*
+ * ARCHIVO: src/components/ModalRegistroLoteIA.jsx
+ * PARA QUÉ SIRVE: Ventana emergente para REGISTRAR UN LOTE NUEVO de un medicamento que ya
+ * existe (RF-004), asistida por IA. Funciona en 2 pasos: (1) la IA propone las presentaciones
+ * (tableta, jarabe, etc.) del medicamento buscado y la persona elige una que esté en el catálogo;
+ * (2) completa los datos del lote (número, vencimiento, costos, stock) y se guarda.
+ *
+ * TÉRMINOS: "Lote" = tanda de unidades de un medicamento con una misma fecha de vencimiento.
+ * "Props" = datos que la página le entrega al componente.
+ *
+ * NOTA: en esta versión ninguna página importa este componente; el alta de lotes se hace desde
+ * "Registrar Inventario" (NuevoMedicamento.jsx) y desde el buscador de Medicamentos.jsx.
+ */
 import { useState, useEffect } from 'react';
 import { X, Package, CheckCircle } from 'lucide-react';
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 
+// Valores iniciales (vacíos) del formulario del lote.
 const LOTE_EMPTY = {
   lote: '', vencimiento: '', costoUnit: '',
   precioVenta: '', stockMin: '', stockInicial: '', rSanitario: '',
 };
 
+// Recibe: "nombreBase" (texto buscado, por ejemplo "paracetamol"), "onClose" (cerrar la ventana) y "onSuccess" (avisar a la página que se registró el lote para que recargue datos).
 export default function ModalRegistroLoteIA({ nombreBase, onClose, onSuccess }) {
   const { user } = useAuth();
+  // "paso" indica en qué etapa está la ventana: "variantes" (elegir presentación) o "lote" (llenar datos).
   const [paso, setPaso] = useState('variantes');
+  // Datos que la ventana recuerda: lista de presentaciones, estado de carga, errores, la presentación elegida, el formulario del lote y si se está guardando.
   const [variantes, setVariantes] = useState([]);
   const [loadingVar, setLoadingVar] = useState(true);
   const [errorVar, setErrorVar] = useState('');
@@ -19,6 +36,7 @@ export default function ModalRegistroLoteIA({ nombreBase, onClose, onSuccess }) 
   const [saving, setSaving] = useState(false);
   const [errorLote, setErrorLote] = useState('');
 
+  // Al abrir la ventana (o si cambia el texto buscado) se piden al servidor las presentaciones sugeridas por la IA.
   useEffect(() => {
     setLoadingVar(true);
     setErrorVar('');
@@ -28,10 +46,12 @@ export default function ModalRegistroLoteIA({ nombreBase, onClose, onSuccess }) 
       .finally(() => setLoadingVar(false));
   }, [nombreBase]);
 
+  // Actualiza un solo campo del formulario del lote.
   function setField(field, value) {
     setLote(f => ({ ...f, [field]: value }));
   }
 
+  // Al elegir una presentación: solo se permite si ya existe en el catálogo (porque un lote se agrega a un medicamento existente). Si existe, se precargan stock mínimo, precios y registro sanitario para ahorrar escritura y se pasa al paso 2.
   function elegirVariante(v) {
     if (!v.enInventario || !v.medicamentoId) {
       setErrorVar(
@@ -52,6 +72,7 @@ export default function ModalRegistroLoteIA({ nombreBase, onClose, onSuccess }) 
     setPaso('lote');
   }
 
+  // Al pulsar "Registrar lote": valida los datos (lote y vencimiento obligatorios; costo y stock mayores a 0) y, si están bien, los envía al servidor.
   async function handleRegistrarLote(e) {
     e.preventDefault();
     if (!seleccion?.medicamentoId) return;
@@ -73,6 +94,7 @@ export default function ModalRegistroLoteIA({ nombreBase, onClose, onSuccess }) 
     setSaving(true);
     setErrorLote('');
     try {
+      // La fecha del campo viene como AAAA-MM-DD y el sistema la guarda como DD/MM/AAAA, por eso se invierte el orden.
       const vencFmt = vencimiento.split('-').reverse().join('/');
       await api.registrarLote(seleccion.medicamentoId, {
         lote: loteNum,
@@ -82,6 +104,7 @@ export default function ModalRegistroLoteIA({ nombreBase, onClose, onSuccess }) 
         stockMin: parseInt(stockMin, 10) || 0,
         stockInicial: parseInt(stockInicial, 10),
         rSanitario: lote.rSanitario,
+        // Se envía quién registra el lote para dejarlo en el historial de acciones.
         usuario: user?.name || user?.username || 'Sistema',
       });
       onSuccess?.();

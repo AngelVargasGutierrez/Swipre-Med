@@ -1,19 +1,33 @@
+-- ARCHIVO: database/sipgimed.sql
+-- PARA QUÉ SIRVE: Script SQL que crea desde cero la base de datos "sipgimed" de MySQL: sus 9 tablas
+-- (usuarios, medicamentos, notificaciones, movimientos, comparativa mensual, predicción de demanda,
+-- tendencias, predicciones críticas, alertas e historial de acciones) y carga datos iniciales de ejemplo.
+-- Equivale a ejecutar "npm run setup" (backend/db/setup.js), pero se importa directamente en phpMyAdmin,
+-- MySQL Workbench o la consola de MySQL.
+-- 
+-- ADVERTENCIA: la primera instrucción (DROP DATABASE) BORRA la base "sipgimed" si ya existía.
+-- 
+-- TÉRMINOS: "SQL" = lenguaje para crear y consultar bases de datos. "Tabla" = hoja con filas y columnas.
 -- ============================================================
 --  SIPGIMED — Script completo de base de datos MySQL
 --  Ejecutar en phpMyAdmin, MySQL Workbench o consola
 -- ============================================================
 
+-- Se elimina la base anterior (si existe) para empezar limpio.
 DROP DATABASE IF EXISTS `sipgimed`;
+-- Se crea la base con codificación utf8mb4, que admite tildes, ñ y símbolos.
 CREATE DATABASE `sipgimed`
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
+-- A partir de aquí todas las instrucciones se aplican a esta base.
 USE `sipgimed`;
 
 -- ============================================================
 --  TABLAS
 -- ============================================================
 
+-- Tabla USERS: personas que pueden entrar al sistema (usuario, contraseña, rol, estado).
 CREATE TABLE `users` (
   `id`         INT AUTO_INCREMENT PRIMARY KEY,
   `username`   VARCHAR(50)  NOT NULL UNIQUE,
@@ -28,6 +42,7 @@ CREATE TABLE `users` (
 
 -- ------------------------------------------------------------
 
+-- Tabla MEDICAMENTOS: catálogo y stock (código, nombre, laboratorio, lote, stock, stock mínimo, costo, precio, vencimiento, registro sanitario, estado, categoría).
 CREATE TABLE `medicamentos` (
   `id`           INT AUTO_INCREMENT PRIMARY KEY,
   `codigo`       VARCHAR(20)   NOT NULL UNIQUE,
@@ -46,6 +61,7 @@ CREATE TABLE `medicamentos` (
 
 -- ------------------------------------------------------------
 
+-- Tabla NOTIFICACIONES: alertas automáticas y si ya fueron leídas.
 CREATE TABLE `notificaciones` (
   `id`          INT AUTO_INCREMENT PRIMARY KEY,
   `tipo`        VARCHAR(50),
@@ -59,6 +75,7 @@ CREATE TABLE `notificaciones` (
 
 -- ------------------------------------------------------------
 
+-- Tabla MOVIMIENTOS_SEMANA: entradas y salidas por día (gráfico del Dashboard).
 CREATE TABLE `movimientos_semana` (
   `id`       INT AUTO_INCREMENT PRIMARY KEY,
   `dia`      VARCHAR(10),
@@ -68,6 +85,7 @@ CREATE TABLE `movimientos_semana` (
 
 -- ------------------------------------------------------------
 
+-- Tabla COMPARATIVA_MENSUAL: ventas y compras por mes.
 CREATE TABLE `comparativa_mensual` (
   `id`      INT AUTO_INCREMENT PRIMARY KEY,
   `mes`     VARCHAR(10),
@@ -77,6 +95,7 @@ CREATE TABLE `comparativa_mensual` (
 
 -- ------------------------------------------------------------
 
+-- Tabla PREDICCION_DEMANDA: valores reales y predichos de ejemplo.
 CREATE TABLE `prediccion_demanda` (
   `id`         INT AUTO_INCREMENT PRIMARY KEY,
   `mes`        VARCHAR(10),
@@ -86,6 +105,7 @@ CREATE TABLE `prediccion_demanda` (
 
 -- ------------------------------------------------------------
 
+-- Tabla TENDENCIAS: variación porcentual por categoría.
 CREATE TABLE `tendencias` (
   `id`       INT AUTO_INCREMENT PRIMARY KEY,
   `categoria` VARCHAR(100),
@@ -95,6 +115,7 @@ CREATE TABLE `tendencias` (
 
 -- ------------------------------------------------------------
 
+-- Tabla PREDICCIONES_CRITICAS: productos próximos a agotarse y cantidad sugerida a pedir.
 CREATE TABLE `predicciones_criticas` (
   `id`             INT AUTO_INCREMENT PRIMARY KEY,
   `nombre`         VARCHAR(200),
@@ -106,6 +127,7 @@ CREATE TABLE `predicciones_criticas` (
 
 -- ------------------------------------------------------------
 
+-- Tabla ALERTAS: avisos mostrados en el Dashboard.
 CREATE TABLE `alertas` (
   `id`          INT AUTO_INCREMENT PRIMARY KEY,
   `titulo`      VARCHAR(200),
@@ -116,6 +138,7 @@ CREATE TABLE `alertas` (
 
 -- ------------------------------------------------------------
 
+-- Tabla HISTORIAL_ACCIONES: auditoría de quién hizo qué y cuándo.
 CREATE TABLE `historial_acciones` (
   `id`      INT AUTO_INCREMENT PRIMARY KEY,
   `fecha`   VARCHAR(50),

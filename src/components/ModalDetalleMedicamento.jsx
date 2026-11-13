@@ -1,10 +1,18 @@
+/*
+ * ARCHIVO: src/components/ModalDetalleMedicamento.jsx
+ * PARA QUÉ SIRVE: Ventana emergente que muestra la FICHA de un medicamento (RF-006: consultar
+ * disponibilidad y precio): nombre, categoría, precio de venta, stock con su color de semáforo,
+ * lote, laboratorio y fecha de vencimiento. Es solo de lectura (no permite editar).
+ */
 import React from 'react';
 import { X, Pill, Building2, Package, Tag, Calendar, AlertTriangle } from 'lucide-react';
 
+// Recibe: "medicamento" (datos a mostrar; si es nulo no se dibuja) y "onClose" (función para cerrar la ventana).
 export default function ModalDetalleMedicamento({ medicamento, onClose }) {
   if (!medicamento) return null;
 
   // Lógica del semáforo para el stock
+  // Estado del stock: "Bajo" si está en el mínimo o menos pero hay unidades; "Crítico" si ya no queda ninguna (stock = 0). Esto define el color de la etiqueta.
   const isBajo = medicamento.stock <= (medicamento.stockMin || 10) && medicamento.stock > 0;
   const isCritico = medicamento.stock === 0;
 
@@ -39,6 +47,7 @@ export default function ModalDetalleMedicamento({ medicamento, onClose }) {
     });
   };
 
+  // Dibujo de la ventana: cabecera (nombre y categoría), cuerpo (aviso de stock agotado, precio destacado y cuadrícula de datos) y pie con el botón Cerrar.
   return (
     <div className="modal-overlay" onClick={onClose} style={{
       position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,

@@ -1,0 +1,184 @@
+@startuml
+title Diagrama de Clases - SWIPRE-MED (Backend Node.js / Express)
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam class {
+  BackgroundColor<<Controller>> #AED581
+  BorderColor<<Controller>> #33691E
+  BackgroundColor<<Model>> #90CAF9
+  BorderColor<<Model>> #0D47A1
+  BackgroundColor<<Service>> #FFCC80
+  BorderColor<<Service>> #E65100
+  BackgroundColor<<Util>> #E1BEE7
+  BorderColor<<Util>> #6A1B9A
+  BackgroundColor<<External>> #F48FB1
+  BorderColor<<External>> #880E4F
+}
+
+package "Controladores (controllers/ + routes/)" {
+  class authController <<Controller>>  {
+    +login(req,res)
+  }
+  class userController <<Controller>> {
+    +getAll(req,res)
+    +createUser(req,res)
+    +updateUser(req,res)
+    +toggleEstado(req,res)
+    +deleteUser(req,res)
+  }
+  class medicamentoController <<Controller>> {
+    +getAll()
+    +getOne()
+    +create()
+    +update()
+    +remove()
+    +getLaboratorios()
+    +getCategorias()
+    +getSugerenciasIA()
+    +getVariantesIA()
+    +buscarConIA()
+    +registrarLote()
+  }
+  class inventarioController <<Controller>>  {
+    +getInventario()
+  }
+  class dashboardController <<Controller>>  {
+    +getDashboard()
+  }
+  class notificacionController <<Controller>> {
+    +getAll()
+    +marcarLeida()
+    +marcarTodas()
+  }
+  class analyticsController <<Controller>>  {
+    +getAnalytics()
+  }
+  class reporteController <<Controller>> {
+    +getResumen()
+    +getMovimientos()
+    +getRotacion()
+  }
+}
+
+package "Modelos (models/)" {
+  class userModel <<Model>> {
+    +ROLE_MENUS : Object
+    +findByCredentials(username, password) : User
+    +findAll() : User[]
+    +getEstado(id)
+    +updateEstado(id, estado)
+    +create(data) : int
+    +update(id, data)
+    +remove(id)
+    +findByUsername(username)
+    +countAdmins() : int
+  }
+  class medicamentoModel <<Model>> {
+    -UMBRAL_CRITICO_PORCENTAJE : 0.5
+    -calcEstado(stock, stockMin) : String
+    -normalizarFechaParaBD(fecha) : String
+    -mapRow(fila) : Medicamento
+    +findAll(filtros) : Medicamento[]
+    +findById(id) : Medicamento
+    +create(data)
+    +update(id, data)
+    +remove(id)
+    +registrarLote(id, data)
+    +getLaboratorios()
+    +getCategorias()
+  }
+  class inventarioModel <<Model>> {
+    +findAll()
+    +getTotales()
+  }
+  class dashboardModel <<Model>> {
+    +getStats()
+    +getStockPorCategoria()
+    +getEstadoStock()
+    +getMovimientosSemana()
+    +getTop5Valor()
+    +getAlertas()
+  }
+  class notificacionModel <<Model>> {
+    +findAll()
+    +marcarLeida(id)
+    +marcarTodas()
+  }
+  class analyticsModel <<Model>> {
+    +getPrediccionDemanda()
+    +getComparativaMensual()
+    +getTendencias()
+    +getPrediccionesCriticas()
+    +getValorPorCategoria()
+  }
+  class reporteModel <<Model>> {
+    +getResumen()
+    +getPorCategoria()
+    +getHistorial()
+    +registrarAccion(usuario, accion, modulo, detalle)
+  }
+}
+
+package "Servicios y utilidades" {
+  class alertaService <<Service>>  {
+    +generarAlertas()
+  }
+  class categoriaService <<Service>> {
+    +autoCategorizar(nombre)
+    +getTodasCategorias()
+  }
+  class geminiService <<Service>> {
+    +generarSugerenciasFarmaceuticas(query)
+    +generarVariantesFarmaceuticas(base)
+  }
+  class textoUtils <<Util>> {
+    +norm(texto)
+    +filtrarInventario(lista, q, sugerencias)
+  }
+  class catalogoFallback <<Util>> {
+    +CATALOGO : Item[]
+    +buscarLocal(q, limite)
+    +buscarVariantes(base, limite)
+  }
+}
+
+package "Infraestructura y externos" {
+  class "db/connection (pool MySQL)" as pool <<Service>>
+  class "API Google Gemini" as gem <<External>>
+  class "api_ia.py (FastAPI /predict)" as ia <<External>>
+}
+
+authController ..> userModel
+authController ..> reporteModel
+userController ..> userModel
+userController ..> reporteModel
+medicamentoController ..> medicamentoModel
+medicamentoController ..> reporteModel
+medicamentoController ..> geminiService
+medicamentoController ..> catalogoFallback
+medicamentoController ..> textoUtils
+inventarioController ..> inventarioModel
+dashboardController ..> dashboardModel
+dashboardController ..> alertaService
+notificacionController ..> notificacionModel
+notificacionController ..> alertaService
+analyticsController ..> analyticsModel
+reporteController ..> reporteModel
+reporteController ..> pool
+
+medicamentoModel ..> categoriaService
+inventarioModel ..> categoriaService
+dashboardModel ..> categoriaService
+alertaService ..> pool
+userModel ..> pool
+medicamentoModel ..> pool
+inventarioModel ..> pool
+dashboardModel ..> pool
+notificacionModel ..> pool
+analyticsModel ..> pool
+reporteModel ..> pool
+geminiService ..> gem : HTTPS
+analyticsModel ..> ia : HTTP (axios)
+@enduml

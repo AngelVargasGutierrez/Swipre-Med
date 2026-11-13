@@ -1,14 +1,31 @@
+/*
+ * ARCHIVO: src/pages/Analytics.jsx
+ * PARA QUÉ SIRVE: Pantalla "Analytics Inteligente" (RF-011 y RF-016). Muestra gráficos y tablas
+ * predictivos: predicción de demanda por producto hecha por la IA, comparativa mensual de ventas y
+ * compras (con el mes siguiente pronosticado), tendencias de consumo por categoría y una tabla de
+ * sugerencia de pedidos con la fecha estimada en que se agotaría cada medicamento.
+ *
+ * NOTA: los tres recuadros de "Insights" de arriba (Insight del Día, Tendencia General, Alerta
+ * Predictiva) tienen texto fijo escrito en el código (salvo la cantidad de medicamentos de la alerta);
+ * no se calculan automáticamente.
+ *
+ * TÉRMINOS: "Predictivo" = que estima lo que probablemente ocurrirá. "Machine Learning (ML)" = técnica
+ * en la que un programa aprende de datos históricos para hacer estimaciones.
+ */
 import { useState, useEffect } from 'react';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, BarChart, Bar } from 'recharts';
 import { TrendingUp, AlertTriangle, Lightbulb, TrendingDown, ArrowUpRight, ArrowDownRight } from 'lucide-react';
 import { api } from '../services/api';
 import Loader from '../components/Loader';
 
+// Componente de la pantalla. No recibe datos: los pide al servidor al abrirse.
 export default function Analytics() {
+  // Datos que recuerda: la información analítica, si está cargando y si hubo un error.
   const [analytics, setAnalytics] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
+  // Al abrir la pantalla se piden todos los datos analíticos al servidor (que a su vez consulta a la IA).
   useEffect(() => {
     api.getAnalytics()
       .then(res => setAnalytics(res))
@@ -17,6 +34,7 @@ export default function Analytics() {
   }, []);
 
   if (loading) return <Loader />;
+  // Si algo falló (por ejemplo, el servidor de IA está apagado) se muestra un mensaje de error en vez de la pantalla.
   if (error || !analytics) {
     return (
       <div style={{ textAlign: 'center', marginTop: '100px' }}>
@@ -26,6 +44,7 @@ export default function Analytics() {
     );
   }
 
+  // Se separan los 4 conjuntos de datos que usa esta pantalla.
   const { prediccionDemanda, comparativaMensual, tendencias, prediccionesCriticas } = analytics;
 
   return (
@@ -63,6 +82,7 @@ export default function Analytics() {
         </div>
       </div>
 
+      {/* Izquierda: demanda real (stock actual) frente a la predicción de la IA. Derecha: ventas vs compras por mes, donde el último mes "(IA)" es pronóstico. */}
       {/* ── Gráficos de Inteligencia Artificial ──────── */}
       <div className="charts-grid" style={{ marginBottom: '24px' }}>
         <div className="chart-card">

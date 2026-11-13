@@ -1,3 +1,9 @@
+/*
+ * ARCHIVO: backend/data/catalogoFallback.js
+ * PARA QUÉ SIRVE: Es un pequeño catálogo de medicamentos guardado dentro del propio
+ * sistema. Se usa como "plan B" cuando la IA (Gemini) no está disponible (sin
+ * internet, sin cuota o sin clave), para que el buscador siga dando sugerencias.
+ */
 /** Respaldo local si Gemini no está disponible (cuota, red, clave). */
 const CATALOGO = [
   { nombre: 'Paracetamol 500 mg Tableta', categoria: 'Analgésicos', presentacion: 'Tableta 500 mg', fuente: 'Catálogo local' },
@@ -13,14 +19,25 @@ const CATALOGO = [
   { nombre: 'Acetaminofén 500 mg Jarabe', categoria: 'Analgésicos', presentacion: 'Jarabe 500 mg', fuente: 'Catálogo local' },
 ];
 
+/**
+ * Busca en el catálogo local los medicamentos cuyo nombre contenga el texto escrito.
+ * Recibe: el texto (query) y la cantidad máxima de resultados (limit, por defecto 6).
+ * Devuelve: lista de medicamentos del catálogo (vacía si no hay texto o coincidencias).
+ */
 function buscarLocal(query, limit = 6) {
   const q = (query || '').trim().toLowerCase();
   if (!q) return [];
   return CATALOGO.filter(x => x.nombre.toLowerCase().includes(q)).slice(0, limit);
 }
 
+/**
+ * Busca medicamentos "parecidos" a uno base usando su primera palabra (ej. "paracetamol").
+ * Recibe: el nombre base y un máximo de resultados (por defecto 8).
+ * Devuelve: lista de variantes del catálogo local.
+ */
 function buscarVariantes(nombreBase, limit = 8) {
   const base = (nombreBase || '').trim().toLowerCase();
+  // Solo se usa la primera palabra del texto como referencia de búsqueda.
   const palabra = base.split(/\s+/)[0];
   if (!palabra || palabra.length < 2) return [];
 

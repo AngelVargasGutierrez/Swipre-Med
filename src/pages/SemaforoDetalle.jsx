@@ -1,9 +1,16 @@
+/*
+ * ARCHIVO: src/pages/SemaforoDetalle.jsx
+ * PARA QUÉ SIRVE: Pantalla de detalle de los "semáforos" del Dashboard (RF-010). Según el tipo
+ * recibido, muestra la lista de medicamentos que requieren atención: (a) "stock": con stock bajo
+ * o crítico; (b) "vencimiento": que vencen dentro de 30 días o ya vencieron. Incluye un buscador.
+ */
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Box, AlertTriangle, Calendar, Search } from 'lucide-react';
 import { api } from '../services/api';
 import Loader from '../components/Loader';
 
+// Convierte una fecha en texto DD/MM/AAAA a una fecha que el programa puede comparar. Devuelve una fecha inválida si no hay dato.
 function parseDateFromDDMMYYYY(fechaStr) {
   if (!fechaStr) return new Date(NaN);
   if (fechaStr.includes('/')) {
@@ -15,22 +22,28 @@ function parseDateFromDDMMYYYY(fechaStr) {
   return new Date(fechaStr);
 }
 
+// Recibe: "tipo" = "stock" o "vencimiento" (indica qué semáforo mostrar).
 export default function SemaforoDetalle({ tipo }) {
   const navigate = useNavigate();
+  // Botón "Volver": regresa a la página anterior.
   const onBack = () => navigate(-1);
+  // Datos que recuerda: medicamentos filtrados, estado de carga y texto del buscador.
   const [medicamentos, setMedicamentos] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
 
+  // Al abrir (o cambiar de tipo) se piden todos los medicamentos y se dejan solo los que corresponden al semáforo elegido.
   useEffect(() => {
     api.getMedicamentos().then(data => {
       let filtrados = [];
       if (tipo === 'stock') {
+        // Stock: se toma cada medicamento cuyo stock sea igual o menor a su mínimo (si no tiene mínimo definido se usa 10).
         // Filtrar Críticos y Bajos
         filtrados = data.filter(m => m.stock <= (m.stockMin || 10));
       } else if (tipo === 'vencimiento') {
         // Filtrar próximos a vencer (30 días)
         const hoy = new Date();
+        // Fecha límite = hoy + 30 días.
         const limite = new Date();
         limite.setDate(hoy.getDate() + 30);
         filtrados = data.filter(m => {
@@ -53,6 +66,7 @@ export default function SemaforoDetalle({ tipo }) {
   const Icono = tipo === 'stock' ? AlertTriangle : Calendar;
   const colorTema = tipo === 'stock' ? '#ef4444' : '#f59e0b';
 
+  // Aplica el buscador por nombre sobre la lista ya filtrada.
   const mostrados = search.trim() 
     ? medicamentos.filter(m => m.nombre.toLowerCase().includes(search.toLowerCase()))
     : medicamentos;
@@ -109,6 +123,7 @@ export default function SemaforoDetalle({ tipo }) {
               {mostrados.map((m) => {
                 const stock = m.stock || 0;
                 const stockMin = m.stockMin || 10;
+                // Reglas de color: Crítico = sin unidades; Bajo = en el mínimo o menos.
                 const isCritico = stock === 0;
                 const isBajo = stock > 0 && stock <= stockMin;
                 
@@ -121,6 +136,7 @@ export default function SemaforoDetalle({ tipo }) {
                 } else {
                   const v = parseDateFromDDMMYYYY(m.vencimiento);
                   const hoy = new Date();
+                  // Vencimiento: si la fecha ya pasó = "Vencido" (rojo); si no, "Por vencer" (amarillo).
                   if (v < hoy) {
                     estadoClase = 'status-critical';
                     estadoTexto = 'Vencido';

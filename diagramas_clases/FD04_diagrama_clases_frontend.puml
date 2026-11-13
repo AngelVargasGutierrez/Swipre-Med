@@ -1,0 +1,158 @@
+@startuml
+title Diagrama de Clases - SWIPRE-MED (Frontend React / Vite)
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam class {
+  BackgroundColor<<Page>> #AED581
+  BorderColor<<Page>> #33691E
+  BackgroundColor<<Component>> #90CAF9
+  BorderColor<<Component>> #0D47A1
+  BackgroundColor<<Context>> #FFCC80
+  BorderColor<<Context>> #E65100
+  BackgroundColor<<Service>> #E1BEE7
+  BorderColor<<Service>> #6A1B9A
+  BackgroundColor<<Util>> #FFF59D
+  BorderColor<<Util>> #F9A825
+}
+
+package "Raíz" {
+  class App <<Component>>  {
+    +AppContent() : protege rutas por rol
+  }
+  class AuthProvider <<Context>> {
+    +user : Object
+    +login(username, password)
+    +logout()
+  }
+  class Sidebar <<Component>>  {
+    +render() : menú según rol
+  }
+}
+package "Páginas (src/pages)" {
+  class Login <<Page>> {
+    +handleSubmit()
+    +handleChange()
+  }
+  class Dashboard <<Page>>  {
+    +render() : semáforos y gráficos
+  }
+  class Medicamentos <<Page>> {
+    +cargarVariantes()
+    +elegirVariante()
+    +registrarMedicamento()
+    +recargar(categoria)
+    +onKeyDownBusqueda()
+  }
+  class NuevoMedicamento <<Page>> {
+    +submitExistente()
+    +handleSugerirIA()
+    +submitNuevo()
+  }
+  class ControlInventario <<Page>>  {
+    +render() : filtros por estado
+  }
+  class SemaforoDetalle <<Page>>  {
+    +tipo : stock | vencimiento
+  }
+  class Analytics <<Page>>  {
+    +render() : predicciones IA
+  }
+  class Reportes <<Page>>  {
+    +handleExportExcel()
+  }
+  class Usuarios <<Page>> {
+    +cargar()
+    +handleGuardar()
+    +toggleEstado()
+    +eliminarUsuario()
+  }
+  class Notificaciones <<Page>> {
+    +marcarLeida()
+    +marcarTodas()
+  }
+}
+package "Componentes (src/components)" {
+  class Loader <<Component>>
+  class ModalDetalleMedicamento <<Component>> {
+    +medicamento
+    +onClose
+  }
+  class ModalEditarMedicamento <<Component>> {
+    +validarFormularioEdicion()
+    +handleSave()
+  }
+  class ModalRegistroLoteIA <<Component>> {
+    +elegirVariante()
+    +handleRegistrarLote()
+  }
+}
+package "Servicios y utilidades" {
+  class api <<Service>> {
+    +login()
+    +getDashboard()
+    +getMedicamentos(categoria)
+    +buscarMedicamentosIA()
+    +getSugerenciasIA()
+    +getVariantesIA()
+    +createMedicamento()
+    +updateMedicamento()
+    +registrarLote()
+    +deleteMedicamento()
+    +getInventario()
+    +getNotificaciones()
+    +getAnalytics()
+    +getReporteResumen()
+    +getMovimientos()
+    +getReporteRotacion()
+    +getUsers()
+    +createUser()
+    +updateUser()
+    +toggleUserEstado()
+    +deleteUser()
+  }
+  class fechaUtils <<Util>>  {
+    +formatearFechaParaInput()
+  }
+  class medicamentoHelpers <<Util>> {
+    +hoyMasMeses()
+    +coincideConBusqueda()
+    +etiquetaMotor()
+  }
+}
+class "Backend REST /api/*" as be <<Service>>
+
+App ..> AuthProvider
+App ..> Sidebar
+App ..> Login
+App ..> Dashboard
+App ..> Medicamentos
+App ..> NuevoMedicamento
+App ..> ControlInventario
+App ..> SemaforoDetalle
+App ..> Analytics
+App ..> Reportes
+App ..> Usuarios
+Sidebar ..> AuthProvider
+Login ..> AuthProvider
+AuthProvider ..> api
+Medicamentos ..> ModalDetalleMedicamento
+Medicamentos ..> ModalEditarMedicamento
+Medicamentos ..> medicamentoHelpers
+ModalEditarMedicamento ..> fechaUtils
+ModalEditarMedicamento ..> api
+ModalRegistroLoteIA ..> api
+Dashboard ..> api
+Medicamentos ..> api
+NuevoMedicamento ..> api
+ControlInventario ..> api
+SemaforoDetalle ..> api
+Analytics ..> api
+Reportes ..> api
+Usuarios ..> api
+Notificaciones ..> api
+api ..> be : fetch (HTTP/JSON)
+note bottom of Notificaciones : Sin ruta en App.jsx actualmente
+note bottom of ModalRegistroLoteIA : No se usa actualmente
+@enduml

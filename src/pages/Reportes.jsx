@@ -1,16 +1,32 @@
+/*
+ * ARCHIVO: src/pages/Reportes.jsx
+ * PARA QUÉ SIRVE: Pantalla "Reportes" (RF-013, RF-014, RF-015). Permite elegir entre tres reportes:
+ * (1) Reporte General del inventario (se carga por categoría para no demorar), (2) Ingresos y Salidas,
+ * y (3) Mayor Rotación. Cada uno se puede EXPORTAR A EXCEL con el botón verde.
+ *
+ * NOTA: los reportes de "Ingresos y Salidas" y "Mayor Rotación" muestran datos de demostración que
+ * genera el servidor (ver reporteController.js); y los campos de fecha son decorativos: todavía no
+ * filtran los datos.
+ *
+ * TÉRMINOS: "XLSX" = librería que crea archivos de Excel. "Blob" = archivo creado en memoria que el
+ * navegador puede descargar.
+ */
 import { useState, useEffect } from 'react';
 import { FileText, TrendingUp, RotateCcw, Download, ChevronDown, Loader2 } from 'lucide-react';
 import { api } from '../services/api';
 import Loader from '../components/Loader';
 import * as XLSX from 'xlsx';
 
+// Los tres tipos de reporte disponibles, con su nombre, ícono y descripción corta.
 const TIPOS = [
   { key:'general',    label:'Reporte General',    icon:FileText,   desc:'Inventario completo con filtros'  },
   { key:'movimientos',label:'Ingresos y Salidas',  icon:TrendingUp, desc:'Movimientos de medicamentos'     },
   { key:'rotacion',   label:'Mayor Rotación',      icon:RotateCcw,  desc:'Medicamentos más dispensados'    },
 ];
 
+// Componente de la pantalla. No recibe datos: los pide al servidor al abrirse.
 export default function Reportes() {
+  // Datos que recuerda: tipo de reporte elegido, fechas, resumen, categorías, listas de datos y estados de carga.
   const [tipo,       setTipo]       = useState('general');
   const [fechaDesde, setFechaDesde] = useState('2026-04-01');
   const [fechaHasta, setFechaHasta] = useState('2026-04-15');
@@ -24,12 +40,14 @@ export default function Reportes() {
   const [loadingList, setLoadingList] = useState(false);
 
   useEffect(() => {
+    // Al abrir se piden a la vez el resumen, las categorías, los movimientos y la rotación (en paralelo, para cargar más rápido).
     Promise.all([api.getReporteResumen(), api.getCategorias(), api.getMovimientos(), api.getReporteRotacion()])
       .then(([res, cats, movs, rot]) => { setResumen(res); setCategorias(cats); setMovimientos(movs); setRotacion(rot); })
       .finally(() => setLoading(false));
   }, []);
 
   useEffect(() => {
+    // Cuando se cambia la categoría, se piden al servidor SOLO los medicamentos de esa categoría (no todos, para optimizar el tiempo de carga). Sin categoría elegida no se carga nada.
     if (tipo !== 'general') return;
     if (!categoriaSeleccionada) {
       setMedicamentos([]);
@@ -42,6 +60,7 @@ export default function Reportes() {
       .finally(() => setLoadingList(false));
   }, [categoriaSeleccionada, tipo]);
 
+  // Parche: si un medicamento tiene costo 1.00 (valor de relleno de la migración de datos), se calcula un costo "estimado" a partir de su código (siempre el mismo para el mismo código) y un precio de venta con 40 % de ganancia.
   // -- Parche de Precios Matemáticos --
   const getCostoReal = (codigo) => {
     if (!codigo) return 1.00;
@@ -51,6 +70,7 @@ export default function Reportes() {
   };
   const getPrecioVenta = (costo) => (parseFloat(costo) * 1.4).toFixed(2); // 40% de ganancia
 
+  // Exporta a Excel el reporte que se está viendo: arma las filas con columnas en español, crea el archivo .xlsx en memoria y lo descarga con un nombre que incluye la fecha y hora. Si no hay datos, no hace nada.
   const handleExportExcel = () => {
     let dataToExport = [];
     let sheetName = "";
@@ -126,6 +146,7 @@ export default function Reportes() {
     worksheet['!cols'] = colWidths;
 
     // Generar buffer en vez de archivo directo para evitar bug de navegadores sin extensión
+    // Se genera el archivo en memoria y se descarga mediante un enlace temporal (más compatible entre navegadores que guardar directamente).
     const excelBuffer = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
     const dataBlob = new Blob([excelBuffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
     const url = window.URL.createObjectURL(dataBlob);

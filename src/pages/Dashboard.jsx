@@ -1,3 +1,13 @@
+/*
+ * ARCHIVO: src/pages/Dashboard.jsx
+ * PARA QUÉ SIRVE: Pantalla principal del sistema (RF-010 y RF-016). Muestra de un vistazo el estado
+ * del inventario: tarjetas con totales (medicamentos, stock crítico, por vencer, valor total), gráficos
+ * (stock por categoría, estado del stock, movimientos de la semana, top 5 por valor), los "semáforos"
+ * de stock y de vencimientos con sus alertas, y una ventana de aviso si hay alertas críticas.
+ *
+ * TÉRMINOS: "Dashboard" = tablero con indicadores. "Semáforo" = código de colores: verde (normal),
+ * amarillo (bajo / por vencer) y rojo (crítico / vencido). "recharts" = librería que dibuja los gráficos.
+ */
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -8,8 +18,10 @@ import { Package, AlertTriangle, Calendar, DollarSign, Activity, Box, TrendingDo
 import { api } from '../services/api';
 import Loader from '../components/Loader';
 
+// Color de cada estado del stock en el gráfico circular: verde, amarillo y rojo.
 const ESTADO_COLORS = { Normal: '#10b981', Bajo: '#f59e0b', Crítico: '#ef4444' };
 
+// Dibuja el porcentaje dentro de cada porción del gráfico circular. No lo muestra si la porción es menor al 8 % (sería ilegible).
 const renderCustomLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, percent }) => {
   const RADIAN = Math.PI / 180;
   const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
@@ -23,12 +35,15 @@ const renderCustomLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, percent
   );
 };
 
+// Componente de la pantalla. No recibe datos: los pide al servidor al abrirse.
 export default function Dashboard() {
+  // Datos que recuerda: la información del dashboard, si está cargando y si se muestra la ventana de alerta.
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [showPopup, setShowPopup] = useState(false);
   const navigate = useNavigate();
 
+  // Al abrir la pantalla se piden los datos al servidor. Si hay alertas críticas, se muestra la ventana de aviso UNA sola vez por sesión del navegador (se controla con sessionStorage).
   useEffect(() => {
     api.getDashboard()
       .then(resDash => {
@@ -42,10 +57,12 @@ export default function Dashboard() {
   }, []);
 
   if (loading) return <Loader />;
+  // Si el servidor no respondió datos, se muestra un mensaje de error.
   if (!data) return <p style={{ color:'#ef4444' }}>Error al cargar datos.</p>;
 
   const { stats, stockPorCategoria, estadoStock, movimientosSemana, top5Valor, alertas } = data;
   
+  // Se preparan los datos de cada gráfico en el formato que espera la librería de gráficos.
   const pieData = estadoStock.map(e => ({
     name:  e.estado,
     value: e.total,
@@ -54,6 +71,7 @@ export default function Dashboard() {
 
   const barData = stockPorCategoria.map(c => ({ name: c.categoria, value: c.stock }));
 
+  // Totales de la semana: suma de todas las entradas y de todas las salidas.
   const entradas = movimientosSemana.reduce((s, m) => s + m.entradas, 0);
   const salidas  = movimientosSemana.reduce((s, m) => s + m.salidas, 0);
 
@@ -191,6 +209,7 @@ export default function Dashboard() {
       <div className="bottom-grid" style={{ marginTop: 24 }}>
         <div className="chart-card" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           
+          {/* Tarjeta del semáforo de STOCK: cuenta y lista (máximo 3) las alertas de stock; el botón lleva al detalle. */}
           {/* Semáforo de Stock */}
           <div style={{ border: '1px solid #e2e8f0', borderRadius: '12px', padding: '16px', background: '#fef2f2' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
@@ -225,6 +244,7 @@ export default function Dashboard() {
             </button>
           </div>
 
+          {/* Tarjeta del semáforo de VENCIMIENTOS: igual que la anterior, para medicamentos por vencer o vencidos. */}
           {/* Semáforo de Vencimientos */}
           <div style={{ border: '1px solid #e2e8f0', borderRadius: '12px', padding: '16px', background: '#fffbeb' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
